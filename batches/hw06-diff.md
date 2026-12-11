@@ -232,6 +232,8 @@
 
 ## 附录：15 题完整证明
 
+> 每一步都标注依据的逐步版见 `batches/hw06-stepwise.md`，其中引用的基础事实见 `foundations.md`。
+
 **(1)** 设 $\lvert G\rvert=2n$，$n$ 奇。由 Cauchy 定理，存在 $b\in G$，$\operatorname{ord}(b)=2$。令 $\lambda:G\to\operatorname{Sym}(G)\cong S_{2n}$，$\lambda_g(x)=gx$，这是单同态。$\lambda_b$ 没有不动点（$bx=x\Rightarrow b=e$），且 $\lambda_b^2=\mathrm{id}$，所以 $\lambda_b$ 是 $n$ 个不相交对换之积，$\mathrm{sgn}(\lambda_b)=(-1)^n=-1$。于是 $\varphi=\mathrm{sgn}\circ\lambda:G\to\{\pm1\}$ 是满同态，$N=\ker\varphi\trianglelefteq G$。由第一同构定理 $G/N\cong\{\pm1\}$，故 $[G:N]=2$。∎（G-17）
 
 **(2)** 设 $G$ 为有限 $p$-群，$\mathcal S$ 为 $G$ 的全体非正规子群。若 $H\in\mathcal S$，则 $gHg^{-1}$ 也不正规：若 $gHg^{-1}$ 正规，则 $H=g^{-1}(gHg^{-1})g=gHg^{-1}$ 也正规。所以 $G$ 通过共轭作用于 $\mathcal S$。$H$ 的轨道长为 $[G:N_G(H)]$，它整除 $\lvert G\rvert$，是 $p$ 的方幂；又 $H$ 不正规 ⇒ $N_G(H)\neq G$ ⇒ 轨道长 $\ge p$，因而被 $p$ 整除。$\mathcal S$ 是这些轨道的不交并，故 $p\mid\lvert\mathcal S\rvert$。∎（G-18）
