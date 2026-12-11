@@ -1,0 +1,321 @@
+# 基础事实库（foundations）
+
+> 用途：给 `batches/hwNN-stepwise.md` 中的逐步证明提供依据。每次引用都在括号里写出被引用的内容。
+> 第一部分 F-xx 是不在引理库中的基础小事实；第二部分是逐步证明中用作依据的库引理（逐步版）。
+
+## 0. 引用规则
+
+**可以直接引用、不再证明的内容**（引用时附一句内容）：
+
+- **定义**：群、子群、陪集、正规子群（对一切 $g$ 有 $gHg^{-1}=H$；只验证 $gHg^{-1}\subseteq H$ 对一切 $g$ 成立也够，因为对 $g^{-1}$ 使用它就得到反包含）、商群（运算 $(xN)(yN)=xyN$）、同态与同构（同构 = 保持乘法的双射）、群作用、轨道与稳定化子、正规化子 $N_G(H)=\{g:gHg^{-1}=H\}$、中心与中心化子、元素的阶（使 $x^n=e$ 的最小正整数 $n$）、Sylow $p$-子群（阶等于 $\lvert G\rvert$ 的 $p$-部分的子群）、外直积（逐分量运算）、内直积（$H,K\trianglelefteq G$，$H\cap K=\{e\}$，$HK=G$）、单群（没有非平凡真正规子群）。
+- **定义级常用事实**：子群判别法（非空且对 $xy^{-1}$ 封闭）；子群之交是子群；陪集划分（左陪集两两相等或不交、并起来是 $G$，每个陪集含 $\lvert H\rvert$ 个元素；右陪集同样成立）；陪集相等的判别（$aH=bH\iff a^{-1}b\in H$）；同态的核是正规子群、同态像是子群；同态单射 $\iff$ 核平凡；轨道划分（作用的轨道两两不交、并起来是整个集合）；交换群的子群都正规；消去律；指数律（$x^{m+n}=x^mx^n$，$(x^m)^n=x^{mn}$）。
+- **初等数论**：带余除法；Euclid 引理（$a\mid bc$ 且 $\gcd(a,b)=1$ ⇒ $a\mid c$）；算术基本定理（特别地，$p^n$ 的正因子只有 $p^j$，$0\le j\le n$）；$\gcd$、$\operatorname{lcm}$ 的基本性质（公倍数恰为 $\operatorname{lcm}$ 的倍数，$\gcd(m,n)=1\Rightarrow\operatorname{lcm}(m,n)=mn$）。
+- **具名定理**：Lagrange 定理（有限群中 $\lvert G\rvert=\lvert H\rvert[G:H]$）；第一同构定理（满同态 $\varphi:G\to H$ ⇒ $G/\ker\varphi\cong H$）；轨道-稳定化子定理（轨道长 $=[G:\operatorname{Stab}]$）；类方程；Cauchy 定理（素数 $p$ 整除 $\lvert G\rvert$ ⇒ $G$ 有 $p$ 阶元）；Sylow 第一定理（Sylow $p$-子群存在）；Sylow 第二定理（任意两个 Sylow $p$-子群共轭）；Sylow 第三定理（$\lvert G\rvert=p^am$，$p\nmid m$ ⇒ $n_p\mid m$ 且 $n_p\equiv1\pmod p$）；置换奇偶性定理（$\mathrm{sgn}$ 是同态，对换的符号为 $-1$）。
+
+**基础事实 F-xx**：上面没有列出、但证明中要用的小事实，下面逐条给出逐步证明。F-k 的证明只引用上面的内容和编号小于 k 的 F，所以没有循环论证。
+
+**书写格式**：每步一行陈述，下面一行【依据】。"直接计算"表示只用到数字或符号运算。
+
+---
+
+## 第一部分：基础事实
+
+### F-01 元素的阶
+**命题：** 设 $x\in G$ 的阶为有限的 $n$。(i) $x^m=e\iff n\mid m$；进而 $x^i=x^j\iff i\equiv j\pmod n$。(ii) $e,x,\dots,x^{n-1}$ 互不相同，且 $\langle x\rangle=\{e,x,\dots,x^{n-1}\}$，所以 $\lvert\langle x\rangle\rvert=\operatorname{ord}x$。(iii) 若 $G$ 有限，则 $G$ 中每个元素的阶都有限，且 $\operatorname{ord}x\mid\lvert G\rvert$。
+
+**证明：**
+1. 设 $x^m=e$，写 $m=qn+r$，$0\le r<n$。
+    - 【依据】带余除法。
+2. $x^r=x^m(x^n)^{-q}=e$。
+    - 【依据】指数律（$x^m=x^{qn}x^r$）；$x^n=e$。
+3. $r=0$，即 $n\mid m$。
+    - 【依据】阶的定义（$n$ 是使 $x^k=e$ 的最小正整数，而 $0\le r<n$）。
+4. 反之若 $n\mid m$，则 $x^m=(x^n)^{m/n}=e$。对 $m=i-j$ 使用 (i) 的前半，得 $x^i=x^j\iff i\equiv j\pmod n$。
+    - 【依据】指数律；$x^i=x^j\iff x^{i-j}=e$（两边右乘 $x^{-j}$）。
+5. 若 $0\le i<j<n$ 而 $x^i=x^j$，则 $n\mid j-i$，但 $0<j-i<n$，矛盾。所以 $e,x,\dots,x^{n-1}$ 互不相同。
+    - 【依据】第 4 步。
+6. $\langle x\rangle=\{x^k:k\in\mathbb Z\}$ 中每个 $x^k$ 都等于 $x^r$（$r$ 为 $k$ 除以 $n$ 的余数），所以 $\langle x\rangle=\{e,x,\dots,x^{n-1}\}$，$\lvert\langle x\rangle\rvert=n$。
+    - 【依据】循环子群的定义；第 4、5 步。
+7. 若 $G$ 有限，则 $x,x^2,x^3,\dots$ 不可能两两不同，故有 $i<j$ 使 $x^i=x^j$，于是 $x^{j-i}=e$，$x$ 的阶有限。
+    - 【依据】抽屉原理（$G$ 只有有限个元素）；消去律。
+8. $\operatorname{ord}x=\lvert\langle x\rangle\rvert$ 整除 $\lvert G\rvert$。
+    - 【依据】第 6 步；Lagrange 定理（子群的阶整除群的阶）。
+
+### F-02 共轭是自同构
+**命题：** 固定 $g\in G$，令 $c_g(x)=gxg^{-1}$。则 $c_g$ 是 $G$ 到自身的同构；$\operatorname{ord}(gxg^{-1})=\operatorname{ord}(x)$；若 $H\le G$，则 $gHg^{-1}\le G$ 且 $\lvert gHg^{-1}\rvert=\lvert H\rvert$。
+
+**证明：**
+1. $c_g(xy)=gxyg^{-1}=(gxg^{-1})(gyg^{-1})=c_g(x)c_g(y)$。
+    - 【依据】结合律；在 $x$ 与 $y$ 之间插入 $g^{-1}g=e$。
+2. $c_{g^{-1}}\circ c_g=\mathrm{id}=c_g\circ c_{g^{-1}}$，所以 $c_g$ 是双射。
+    - 【依据】直接计算：$g^{-1}(gxg^{-1})g=x$，$g(g^{-1}xg)g^{-1}=x$。
+3. $c_g$ 是同构。
+    - 【依据】第 1、2 步；同构的定义。
+4. 对任意正整数 $m$：$(gxg^{-1})^m=gx^mg^{-1}$，所以 $(gxg^{-1})^m=e\iff x^m=e$。
+    - 【依据】第 1 步反复使用；$c_g$ 是单射且 $c_g(e)=e$。
+5. $\operatorname{ord}(gxg^{-1})=\operatorname{ord}(x)$。
+    - 【依据】第 4 步：两者"使幂等于 $e$ 的正整数"构成同一个集合，所以最小元相同（阶的定义）。
+6. $gHg^{-1}=c_g(H)$ 是子群，且 $\lvert gHg^{-1}\rvert=\lvert H\rvert$。
+    - 【依据】同态像是子群；$c_g$ 是单射，所以限制在 $H$ 上是 $H\to gHg^{-1}$ 的双射。
+
+### F-03 指数为 2 的子群必正规
+**命题：** $H\le G$，$[G:H]=2$ ⇒ $H\trianglelefteq G$。
+
+**证明：**
+1. $H$ 的左陪集恰有两个：$H$ 与 $G\setminus H$。
+    - 【依据】$[G:H]=2$；陪集划分（左陪集两两相等或不交，并起来是 $G$），而 $H=eH$ 是其中之一。
+2. 设 $g\notin H$，则 $gH=G\setminus H$。
+    - 【依据】$g=ge\in gH$ 而 $g\notin H$，所以 $gH\neq H$；第 1 步。
+3. 对同一个 $g\notin H$：$Hg\cap H=\varnothing$，所以 $Hg\subseteq G\setminus H=gH$。
+    - 【依据】$g\in Hg$ 而 $g\notin H$，所以 $Hg\neq H$；陪集划分（右陪集两两相等或不交）；第 2 步。
+4. 对 $g\notin H$：$g^{-1}Hg\subseteq H$。
+    - 【依据】第 3 步 $Hg\subseteq gH$ 两边左乘 $g^{-1}$。
+5. 对 $g\in H$：$g^{-1}Hg\subseteq H$。
+    - 【依据】$H$ 对乘法与逆封闭（子群的定义）。
+6. $H\trianglelefteq G$。
+    - 【依据】第 4、5 步给出对一切 $g$ 有 $g^{-1}Hg\subseteq H$；$g$ 取遍 $G$ 时 $g^{-1}$ 也取遍 $G$；正规子群的定义（只验证包含即可）。
+
+### F-04 阶互素的子群交平凡
+**命题：** $H,K\le G$ 有限，$\gcd(\lvert H\rvert,\lvert K\rvert)=1$ ⇒ $H\cap K=\{e\}$。
+
+**证明：**
+1. $H\cap K$ 是 $H$ 的子群，也是 $K$ 的子群。
+    - 【依据】子群之交是子群。
+2. $\lvert H\cap K\rvert$ 同时整除 $\lvert H\rvert$ 与 $\lvert K\rvert$。
+    - 【依据】Lagrange 定理（子群的阶整除群的阶），分别在 $H$、$K$ 中使用。
+3. $\lvert H\cap K\rvert=1$，即 $H\cap K=\{e\}$。
+    - 【依据】第 2 步；$\gcd(\lvert H\rvert,\lvert K\rvert)=1$，公因数只能是 1。
+
+### F-05 素数阶群循环
+**命题：** $\lvert G\rvert=p$（素数）⇒ 对任一 $x\neq e$，$G=\langle x\rangle$。
+
+**证明：**
+1. $\operatorname{ord}x\in\{1,p\}$。
+    - 【依据】F-01（有限群中元素的阶整除群的阶）；$p$ 是素数。
+2. $\operatorname{ord}x\neq1$，所以 $\operatorname{ord}x=p$。
+    - 【依据】$x\neq e$，而阶为 1 意味着 $x^1=e$。
+3. $\lvert\langle x\rangle\rvert=p=\lvert G\rvert$，所以 $\langle x\rangle=G$。
+    - 【依据】F-01（$\lvert\langle x\rangle\rvert=\operatorname{ord}x$）；有限集的子集与它等大则相等。
+
+### F-06 $\mathbb Z_n$ 中元素的阶
+**命题：** 在 $\mathbb Z_n=\{0,1,\dots,n-1\}$（模 $n$ 加法）中，$\operatorname{ord}b=n/\gcd(b,n)$（约定 $\gcd(0,n)=n$）；$b$ 是生成元 $\iff\gcd(b,n)=1$。
+
+**证明：**
+1. 记 $d=\gcd(b,n)$，$n=dn'$，$b=db'$，则 $\gcd(n',b')=1$。
+    - 【依据】初等数论（除去最大公因数后两数互素）。
+2. 对正整数 $k$：$kb\equiv0\pmod n\iff n\mid kb\iff n'\mid kb'\iff n'\mid k$。
+    - 【依据】同余的定义；两边约去 $d$；Euclid 引理（$n'\mid kb'$ 且 $\gcd(n',b')=1$ ⇒ $n'\mid k$）。
+3. 使 $kb=0$ 的最小正整数 $k$ 是 $n'$，即 $\operatorname{ord}b=n/d$。
+    - 【依据】第 2 步；阶的定义（加法记号下是使 $kb=0$ 的最小正整数 $k$）。
+4. $b$ 生成 $\mathbb Z_n\iff\lvert\langle b\rangle\rvert=n\iff\operatorname{ord}b=n\iff d=1$。
+    - 【依据】F-01（$\lvert\langle b\rangle\rvert=\operatorname{ord}b$）；第 3 步。
+
+### F-07 无不动点的对合是不交对换之积
+**命题：** $X$ 为 $2n$ 元集，$\sigma\in\operatorname{Sym}(X)$，$\sigma^2=\mathrm{id}$ 且 $\sigma$ 没有不动点 ⇒ $\sigma$ 是 $n$ 个互不相交的对换之积。
+
+**证明：**
+1. 群 $\langle\sigma\rangle=\{\mathrm{id},\sigma\}$ 作用于 $X$，$x$ 的轨道是 $\{x,\sigma(x)\}$。
+    - 【依据】$\sigma^2=\mathrm{id}$；轨道的定义。
+2. 每条轨道恰有 2 个元素。
+    - 【依据】$\sigma(x)\neq x$（没有不动点）。
+3. 轨道把 $X$ 划分成 $2n/2=n$ 块：$\{x_1,\sigma(x_1)\},\dots,\{x_n,\sigma(x_n)\}$。
+    - 【依据】轨道划分（轨道两两不交、并起来是 $X$）；第 2 步。
+4. 令 $\tau=(x_1\ \sigma(x_1))\cdots(x_n\ \sigma(x_n))$，这些对换两两不交，且 $\tau$ 与 $\sigma$ 在每个点上取值相同，所以 $\sigma=\tau$。
+    - 【依据】第 3 步；不交对换各自只移动自己的两个点：对 $y=x_i$ 有 $\tau(y)=\sigma(x_i)=\sigma(y)$，对 $y=\sigma(x_i)$ 有 $\tau(y)=x_i=\sigma^2(x_i)=\sigma(y)$。
+
+### F-08 作用与到对称群的同态
+**命题：** (i) 群 $G$ 在集合 $X$ 上的作用给出同态 $\rho:G\to\operatorname{Sym}(X)$，$\rho(g)(x)=g\cdot x$。(ii) 左乘作用于 $G$ 本身给出单同态 $\lambda:G\to\operatorname{Sym}(G)$（左正则表示）。(iii) 设 $H\le G$，左乘作用 $g\cdot xH=gxH$ 定义良好；它给出的同态的核为 $K=\bigcap_{x\in G}xHx^{-1}$，且 $K\le H$，$K\trianglelefteq G$。
+
+**证明：**
+1. $\rho(g)$ 是双射，逆为 $\rho(g^{-1})$。
+    - 【依据】作用公理：$g\cdot(g^{-1}\cdot x)=(gg^{-1})\cdot x=e\cdot x=x$；另一侧 $g^{-1}\cdot(g\cdot x)=(g^{-1}g)\cdot x=x$。
+2. $\rho(gh)=\rho(g)\rho(h)$，所以 $\rho$ 是同态。
+    - 【依据】作用公理 $(gh)\cdot x=g\cdot(h\cdot x)$。
+3. 左乘 $g\cdot x=gx$ 满足作用公理，于是得到同态 $\lambda$。
+    - 【依据】$ex=x$；结合律 $(gh)x=g(hx)$；第 1、2 步。
+4. 若 $\lambda(g)=\mathrm{id}$，则 $g=ge=e$，所以 $\ker\lambda=\{e\}$，$\lambda$ 是单射。
+    - 【依据】把 $\lambda(g)$ 作用在 $e$ 上；同态单射 $\iff$ 核平凡。
+5. 若 $xH=yH$，则 $gxH=gyH$，所以 $g\cdot xH=gxH$ 定义良好；且 $e\cdot xH=xH$，$(gh)\cdot xH=g\cdot(hxH)$，满足作用公理。
+    - 【依据】陪集相等的判别（$xH=yH\iff x^{-1}y\in H$），而 $(gx)^{-1}(gy)=x^{-1}y$；结合律。
+6. $g\in\ker\iff$ 对一切 $x$ 有 $gxH=xH\iff$ 对一切 $x$ 有 $x^{-1}gx\in H\iff$ 对一切 $x$ 有 $g\in xHx^{-1}$。所以核为 $\bigcap_x xHx^{-1}$。
+    - 【依据】陪集相等的判别（取 $a=x$，$b=gx$：$xH=gxH\iff x^{-1}gx\in H$）。
+7. 取 $x=e$ 得 $K\subseteq H$；$K$ 是同态的核，所以 $K\trianglelefteq G$。
+    - 【依据】第 6 步；同态的核是正规子群。
+
+### F-09 正规化子
+**命题：** 设 $H\le G$。(i) $N_G(H)$ 是子群，$H\le N_G(H)$，且 $H\trianglelefteq N_G(H)$。(ii) $H\trianglelefteq G\iff N_G(H)=G$。(iii) $g\cdot K=gKg^{-1}$ 是 $G$ 在其全体子群构成的集合上的作用，且 $\operatorname{Stab}(H)=N_G(H)$。
+
+**证明：**
+1. $e\in N_G(H)$；若 $g,k\in N_G(H)$，则 $(gk)H(gk)^{-1}=g(kHk^{-1})g^{-1}=gHg^{-1}=H$，且 $g^{-1}Hg=g^{-1}(gHg^{-1})g=H$。所以 $N_G(H)$ 是子群。
+    - 【依据】正规化子的定义；$(gk)^{-1}=k^{-1}g^{-1}$；子群的定义（含 $e$、对乘法与逆封闭）。
+2. 对 $h\in H$：$hHh^{-1}\subseteq H$ 且 $h^{-1}Hh\subseteq H$；后者左乘 $h$、右乘 $h^{-1}$ 得 $H\subseteq hHh^{-1}$。所以 $hHh^{-1}=H$，$H\le N_G(H)$。
+    - 【依据】$H$ 对乘法与逆封闭。
+3. $H\trianglelefteq N_G(H)$。
+    - 【依据】第 2 步（$H$ 是 $N_G(H)$ 的子群）；正规化子的定义（$N_G(H)$ 中每个 $g$ 都满足 $gHg^{-1}=H$，这正是"$H$ 在 $N_G(H)$ 中正规"）。
+4. $H\trianglelefteq G\iff$ 对一切 $g$ 有 $gHg^{-1}=H\iff N_G(H)=G$。
+    - 【依据】正规子群的定义；正规化子的定义。
+5. 对子群 $K$，$gKg^{-1}$ 仍是子群；$e\cdot K=K$，$(gk)\cdot K=g(kKk^{-1})g^{-1}=g\cdot(k\cdot K)$。所以这是一个作用。
+    - 【依据】F-02（共轭把子群映成同阶子群）；作用的定义。
+6. $\operatorname{Stab}(H)=\{g:gHg^{-1}=H\}=N_G(H)$。
+    - 【依据】稳定化子的定义；正规化子的定义。
+
+### F-10 Sylow 子群的遗传与共轭
+**命题：** $G$ 有限，$P\in\mathrm{Syl}_p(G)$。(i) 若 $P\le H\le G$，则 $P\in\mathrm{Syl}_p(H)$。(ii) 对任意 $g\in G$，$gPg^{-1}\in\mathrm{Syl}_p(G)$。
+
+**证明：**
+1. 记 $\lvert G\rvert=p^am$，$p\nmid m$，则 $\lvert P\rvert=p^a$。
+    - 【依据】Sylow 子群的定义（阶等于 $\lvert G\rvert$ 的 $p$-部分）。
+2. $p^a\mid\lvert H\rvert$，且 $\lvert H\rvert\mid p^am$。
+    - 【依据】Lagrange 定理，分别用于 $P\le H$ 与 $H\le G$。
+3. $\lvert H\rvert$ 的 $p$-部分恰为 $p^a$。
+    - 【依据】若 $p^{a+1}\mid\lvert H\rvert$，则由第 2 步 $p^{a+1}\mid p^am$，即 $p\mid m$，矛盾；整除的传递性。
+4. $P\in\mathrm{Syl}_p(H)$。
+    - 【依据】第 1、3 步（$P\le H$ 且 $\lvert P\rvert$ 等于 $\lvert H\rvert$ 的 $p$-部分）；Sylow 子群的定义。
+5. $gPg^{-1}$ 是 $G$ 的子群且阶为 $p^a$，所以 $gPg^{-1}\in\mathrm{Syl}_p(G)$。
+    - 【依据】F-02（共轭把子群映成同阶子群）；Sylow 子群的定义。
+
+### F-11 Sylow 子群正规 ⇔ 唯一
+**命题：** $G$ 有限，$P\in\mathrm{Syl}_p(G)$，则 $P\trianglelefteq G\iff n_p=1$。
+
+**证明：**
+1. 设 $P\trianglelefteq G$，任取 $Q\in\mathrm{Syl}_p(G)$，则存在 $g$ 使 $Q=gPg^{-1}$。
+    - 【依据】Sylow 第二定理（任意两个 Sylow $p$-子群共轭）。
+2. $Q=gPg^{-1}=P$，所以 $\mathrm{Syl}_p(G)=\{P\}$，$n_p=1$。
+    - 【依据】$P$ 正规（正规子群的定义）。
+3. 反之设 $n_p=1$。对任意 $g$，$gPg^{-1}\in\mathrm{Syl}_p(G)=\{P\}$，所以 $gPg^{-1}=P$，$P\trianglelefteq G$。
+    - 【依据】F-10（Sylow 子群的共轭仍是 Sylow 子群）；正规子群的定义。
+
+### F-12 商群中元素的阶
+**命题：** $N\trianglelefteq G$，$x$ 的阶为有限的 $n$ ⇒ $\operatorname{ord}(xN)\mid n$。
+
+**证明：**
+1. $(xN)^n=x^nN=eN=N$。
+    - 【依据】商群运算 $(xN)(yN)=xyN$，对 $n$ 归纳；$x^n=e$。
+2. $\operatorname{ord}(xN)\mid n$。
+    - 【依据】F-01（$y^m=e\iff\operatorname{ord}y\mid m$），在群 $G/N$ 中对 $y=xN$ 使用（$N$ 是 $G/N$ 的单位元）。
+
+### F-13 交平凡时乘积表示唯一
+**命题：** $H,K\le G$，$H\cap K=\{e\}$。若 $hk=h'k'$（$h,h'\in H$，$k,k'\in K$），则 $h=h'$，$k=k'$。
+
+**证明：**
+1. $h'^{-1}h=k'k^{-1}$。
+    - 【依据】$hk=h'k'$ 两边左乘 $h'^{-1}$、右乘 $k^{-1}$。
+2. 这个元素属于 $H\cap K=\{e\}$。
+    - 【依据】左边属于 $H$，右边属于 $K$（子群对乘法与逆封闭）。
+3. $h=h'$，$k=k'$。
+    - 【依据】第 2 步：$h'^{-1}h=e$ 且 $k'k^{-1}=e$。
+
+### F-14 $n$ 阶循环群同构于 $\mathbb Z_n$
+**命题：** $G=\langle g\rangle$，$\lvert G\rvert=n$ ⇒ $\psi:\mathbb Z_n\to G$，$\psi(k)=g^k$ 是同构。
+
+**证明：**
+1. $\operatorname{ord}g=n$。
+    - 【依据】F-01（$\lvert\langle g\rangle\rvert=\operatorname{ord}g$）。
+2. $\psi$ 定义良好：$k\equiv k'\pmod n\Rightarrow g^k=g^{k'}$。
+    - 【依据】F-01（$g^i=g^j\iff i\equiv j\pmod{\operatorname{ord}g}$）。
+3. $\psi(k+k')=g^{k+k'}=g^kg^{k'}=\psi(k)\psi(k')$。
+    - 【依据】指数律；$\mathbb Z_n$ 中的加法是模 $n$ 加法，由第 2 步，取哪个代表元都不影响结果。
+4. $\psi$ 是单射；又 $\lvert\mathbb Z_n\rvert=\lvert G\rvert=n$，所以 $\psi$ 是双射，从而是同构。
+    - 【依据】F-01（$g^k=g^{k'}\Rightarrow k\equiv k'\pmod n$）；有限集之间、两边等大的单射是双射；同构的定义。
+
+---
+
+## 第二部分：库引理逐步版（用作依据的 G 编号）
+
+### G-06 正规且交平凡推逐元交换
+**命题：** $H,K\trianglelefteq G$，$H\cap K=\{e\}$ ⇒ 对一切 $h\in H$、$k\in K$，$hk=kh$。
+
+**证明：**
+1. 令 $c=hkh^{-1}k^{-1}$，则 $c=(hkh^{-1})k^{-1}\in K$。
+    - 【依据】$hkh^{-1}\in K$（$K$ 正规）；$K$ 对乘法封闭。
+2. 又 $c=h(kh^{-1}k^{-1})\in H$。
+    - 【依据】$kh^{-1}k^{-1}\in H$（$H$ 正规）；$H$ 对乘法封闭。
+3. $c\in H\cap K=\{e\}$，所以 $hkh^{-1}k^{-1}=e$，即 $hk=kh$。
+    - 【依据】第 1、2 步；等式两边右乘 $kh$。
+
+### G-08 内直积识别与子群乘积算阶公式
+**命题：** (a) $H,K\trianglelefteq G$，$H\cap K=\{e\}$，$HK=G$ ⇒ $\Phi:H\times K\to G$，$\Phi(h,k)=hk$ 是同构。(b) 对有限子群 $H,K$，集合 $HK=\{hk\}$ 满足 $\lvert HK\rvert=\lvert H\rvert\lvert K\rvert/\lvert H\cap K\rvert$。
+
+**证明：**
+1. $\Phi((h,k)(h',k'))=\Phi(hh',kk')=hh'kk'$。
+    - 【依据】外直积的逐分量运算。
+2. $\Phi(h,k)\Phi(h',k')=hkh'k'=hh'kk'$，所以 $\Phi$ 是同态。
+    - 【依据】G-06（交平凡的正规子群，元素彼此交换：$kh'=h'k$）；第 1 步。
+3. $\Phi$ 是满射。
+    - 【依据】$HK=G$。
+4. $\Phi$ 是单射。
+    - 【依据】F-13（交平凡时 $hk$ 的表示唯一）。
+5. $\Phi$ 是同构。这就证明了 (a)。
+    - 【依据】第 2–4 步；同构的定义。
+6. 对 (b)，考虑满射 $\mu:H\times K\to HK$，$\mu(h,k)=hk$。对 $t\in H\cap K$ 有 $\mu(ht,t^{-1}k)=hk$。
+    - 【依据】$HK$ 的定义；结合律与 $tt^{-1}=e$；$ht\in H$，$t^{-1}k\in K$。
+7. 反之若 $h'k'=hk$，令 $t=h^{-1}h'$，则 $t=kk'^{-1}\in H\cap K$，且 $h'=ht$，$k'=t^{-1}k$。
+    - 【依据】$h'k'=hk$ 两边左乘 $h^{-1}$、右乘 $k'^{-1}$ 得 $h^{-1}h'=kk'^{-1}$，左边在 $H$、右边在 $K$；再由 $t=kk'^{-1}$ 得 $k'=t^{-1}k$。
+8. 所以 $hk$ 的原像恰为 $\{(ht,t^{-1}k):t\in H\cap K\}$，共 $\lvert H\cap K\rvert$ 个。
+    - 【依据】第 6、7 步；不同的 $t$ 给出不同的 $ht$（消去律）。
+9. $\lvert H\rvert\lvert K\rvert=\lvert HK\rvert\cdot\lvert H\cap K\rvert$。
+    - 【依据】第 8 步：$H\times K$ 按 $\mu$ 的原像分成 $\lvert HK\rvert$ 块，每块 $\lvert H\cap K\rvert$ 个元素。
+
+### G-09 交换互素元素乘积阶引理
+**命题：** $ab=ba$，$\operatorname{ord}a=m$、$\operatorname{ord}b=n$ 有限且 $\gcd(m,n)=1$ ⇒ $\operatorname{ord}(ab)=mn$。
+
+**证明：**
+1. 对任意正整数 $k$：$(ab)^k=a^kb^k$。
+    - 【依据】对 $k$ 归纳：$(ab)^{k+1}=a^kb^k\,ab=a^k(b^ka)b=a^{k+1}b^{k+1}$，其中 $b^ka=ab^k$ 由 $ba=ab$ 反复使用得到。
+2. $(ab)^{mn}=(a^m)^n(b^n)^m=e$，所以 $s:=\operatorname{ord}(ab)$ 有限且 $s\mid mn$。
+    - 【依据】第 1 步；指数律；F-01（$y^t=e\iff\operatorname{ord}y\mid t$）。
+3. $a^s=b^{-s}$，它属于 $\langle a\rangle\cap\langle b\rangle$。
+    - 【依据】第 1 步给出 $a^sb^s=(ab)^s=e$，两边右乘 $b^{-s}$。
+4. $\langle a\rangle\cap\langle b\rangle=\{e\}$。
+    - 【依据】F-01（$\lvert\langle a\rangle\rvert=m$，$\lvert\langle b\rangle\rvert=n$）；F-04（阶互素的有限子群交平凡）。
+5. $a^s=e$ 且 $b^s=e$，所以 $m\mid s$ 且 $n\mid s$。
+    - 【依据】第 3、4 步；F-01。
+6. $mn\mid s$。
+    - 【依据】初等数论（$\gcd(m,n)=1$ 时 $\operatorname{lcm}(m,n)=mn$，公倍数是 $\operatorname{lcm}$ 的倍数）。
+7. $s=mn$。
+    - 【依据】第 2、6 步（$s$ 与 $mn$ 互相整除且都是正数）。
+
+### G-10 直积元素阶公式（第 (i) 部分）
+**命题：** $(g_1,g_2)\in G_1\times G_2$，$\operatorname{ord}g_1=m$、$\operatorname{ord}g_2=n$ 有限 ⇒ $\operatorname{ord}(g_1,g_2)=\operatorname{lcm}(m,n)$。
+
+**证明：**
+1. $(g_1,g_2)^k=(g_1^k,g_2^k)$。
+    - 【依据】外直积的逐分量运算，对 $k$ 归纳。
+2. $(g_1,g_2)^k=(e,e)\iff m\mid k$ 且 $n\mid k\iff\operatorname{lcm}(m,n)\mid k$。
+    - 【依据】第 1 步；F-01（$x^k=e\iff\operatorname{ord}x\mid k$）；初等数论（公倍数恰为 $\operatorname{lcm}$ 的倍数）。
+3. 使 $(g_1,g_2)^k=(e,e)$ 的最小正整数 $k$ 是 $\operatorname{lcm}(m,n)$。
+    - 【依据】第 2 步；阶的定义。
+
+### G-13 非平凡有限 $p$-群的中心非平凡（特例）
+**命题：** $\lvert G\rvert=p^n$，$n\ge1$ ⇒ $Z(G)\neq\{e\}$。
+
+**证明：**
+1. $\lvert G\rvert=\lvert Z(G)\rvert+\sum_i[G:C_G(x_i)]$，其中 $x_i$ 取遍不在中心里的共轭类的代表元。
+    - 【依据】类方程。
+2. 对每个 $i$：$C_G(x_i)\neq G$。
+    - 【依据】$x_i\notin Z(G)$，所以有某个 $g$ 与 $x_i$ 不交换，即 $g\notin C_G(x_i)$。
+3. 每个 $[G:C_G(x_i)]$ 是 $p$ 的正幂，被 $p$ 整除。
+    - 【依据】Lagrange（$[G:C_G(x_i)]$ 整除 $p^n$）；算术基本定理（$p^n$ 的正因子只有 $p^j$）；第 2 步（指数大于 1）。
+4. $p\mid\lvert Z(G)\rvert$。
+    - 【依据】第 1、3 步；$p\mid\lvert G\rvert$（因为 $n\ge1$）。
+5. $\lvert Z(G)\rvert\ge p>1$，所以 $Z(G)\neq\{e\}$。
+    - 【依据】$e\in Z(G)$ 给出 $\lvert Z(G)\rvert\ge1$；第 4 步。
+
+### G-04 商掉中心子群变循环推全群交换（含 $p^2$ 特例）
+**命题：** (a) $H\le Z(G)$ 且 $G/H$ 循环 ⇒ $G$ 交换。(b) $\lvert G\rvert=p^2$（$p$ 素数）⇒ $G$ 交换。
+
+**证明：**
+1. $H\trianglelefteq G$，所以 $G/H$ 有意义。
+    - 【依据】对 $h\in H\subseteq Z(G)$：$ghg^{-1}=hgg^{-1}=h$；正规子群的定义。
+2. 设 $G/H=\langle gH\rangle$。任意 $x\in G$ 可写成 $x=g^ih$，其中 $h\in H$。
+    - 【依据】循环群的定义（$xH=(gH)^i=g^iH$，商群运算）；陪集相等的判别（$g^iH=xH\iff(g^i)^{-1}x\in H$）。
+3. 任取 $x=g^ih$、$y=g^jh'$（$h,h'\in H$），则 $xy=g^ihg^jh'=g^{i+j}hh'$，$yx=g^jh'g^ih=g^{i+j}h'h=g^{i+j}hh'$。
+    - 【依据】$h,h'\in Z(G)$ 与一切元素交换；指数律。
+4. $xy=yx$，所以 $G$ 交换。这就证明了 (a)。
+    - 【依据】第 3 步。
+5. 对 (b)：$\lvert Z(G)\rvert\in\{p,p^2\}$。
+    - 【依据】G-13（非平凡有限 $p$-群的中心非平凡）；中心是子群；Lagrange（$\lvert Z(G)\rvert$ 整除 $p^2$）。
+6. 若 $\lvert Z(G)\rvert=p^2$，则 $Z(G)=G$，$G$ 交换。
+    - 【依据】中心的定义。
+7. 若 $\lvert Z(G)\rvert=p$，则 $\lvert G/Z(G)\rvert=p$，$G/Z(G)$ 循环，由 (a) 得 $G$ 交换。
+    - 【依据】Lagrange；F-05（素数阶群循环）；第 1–4 步（取 $H=Z(G)$）。
