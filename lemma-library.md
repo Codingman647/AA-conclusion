@@ -1,14 +1,15 @@
-# 抽象代数中层引理库（v0.2 群论基础版）
+# 抽象代数中层引理库（v0.2.1 群论基础版）
 
 > 使用说明：每条包含精确条件、核心复现锚点及已有反例备注。后续做 Diff 时：若发现更一般形式请 `[UPGRADE]`；若补全缺失的边界反例、隐藏验证细节或新触发场景请 `[PATCH]`；若已覆盖请 `[SKIP]`。
 > 本文件即下一批作业的【现有引理库索引】。每批的完整卡片与证明在 `batches/` 目录。标记 *（v0.2 补丁）* 的子条目来自第六次作业。
+> 约定：①"$p$-群"默认指有限 $p$-群（阶为 $p^n$），涉及无限群时另行注明。②反例标为"反例"或"典型反例"时只表示足以否定删条件后的命题，不声称最小。③压缩索引时必须保留有限性、非平凡性、素数互异等全部条件。
 
 ## [证正规 / 群作用]
 - **G-01 最小素因子指标必正规**：有限群 $G$ 中，若 $[G:H]=p$ 且 $p$ 是整除 $|G|$ 的最小素数，则 $H \trianglelefteq G$。
   - *锚点*：左乘作用在 $G/H$ 得同态 $\varphi: G \to S_p$，核 $K \le H$；$[G:K]$ 同整除 $|G|$ 与 $p!$，结合 $\gcd(|G|,(p-1)!)=1$ 迫使 $[G:K]=p$，故 $K=H$。
 - **G-02 指标阶乘判别法**：有限群 $G$ 中，若 $[G:H]=n$ 且 $|G| \nmid n!$，则 $H$ 包含 $G$ 的非平凡正规子群。
   - *锚点*：左乘作用在 $G/H$ 得 $G \to S_n$；若核平凡则 $G \hookrightarrow S_n$，与 $|G| \nmid n!$ 矛盾。
-  - *（v0.2 补丁）Sylow 版*：若 $n_p>1$ 且 $|G|\nmid n_p!$，则 $G$ 非单（取 $H=N_G(P)$，$[G:H]=n_p$，核 $K\le H\subsetneq G$）。适用于 $24$、$36$、$48$ 阶。证"非单"要同时验证核非平凡（$|G|\nmid n_p!$）与核为真子群（$n_p>1$）；$n_p=1$ 的分支要 $|G|$ 不是 $p$ 的方幂。
+  - *（v0.2 补丁）Sylow 版*：若 $n_p>1$ 且 $|G|\nmid n_p!$，则 $G$ 非单（取 $H=N_G(P)$，$[G:H]=n_p$，核 $K\le H\subsetneq G$）。适用于 $24$、$36$、$48$ 阶。证"非单"要同时验证核非平凡（$|G|\nmid n_p!$）与核为真子群（$n_p>1$）；$n_p=1$ 的分支要 $p\mid|G|$ 且 $|G|$ 不是 $p$ 的方幂。若 $|G|=p^a$：$a\ge2$ 时由 **G-16** 取 $p$ 阶正规子群；$a=1$ 时 $G\cong\mathbb Z_p$ 是单群。
   - *（v0.2 补丁）反例*：删 $|G|\nmid n_p!$ 看 $A_5$（$n_5=6$，$60\mid720$，单群）。
 - **G-03 特征子群传递正规性**：若 $K \operatorname{char} H$ 且 $H \trianglelefteq G$，则 $K \trianglelefteq G$。
   - *锚点*：$G$ 对 $H$ 的共轭作用落入 $\operatorname{Aut}(H)$，特征子群在所有自同构下不变。（常用于唯一 Sylow 子群、$Z(H)$、$H'$。）
@@ -19,9 +20,9 @@
   - *反例*：删"循环"看 $A_4$（Sylow 2-子群为 $V_4$，无指数 2 子群）。
 - **G-21 Frattini 论证**：有限群 $G$ 中，$N\trianglelefteq G$，$P\in\mathrm{Syl}_p(N)$ ⇒ $G=N\,N_G(P)$，且 $[G:N]=[N_G(P):N_N(P)]$。
   - *锚点*：$gPg^{-1}\in\mathrm{Syl}_p(N)$，在 $N$ 内共轭得 $n\in N$ 使 $gPg^{-1}=nPn^{-1}$，于是 $g=n\cdot(n^{-1}g)\in N\,N_G(P)$。
-  - *反例*：删正规看 $S_3$，$N=P=\langle(12)\rangle$；删"$P$ 是 $N$ 的 Sylow"看 $A_4$，$N=V_4$，$P=\langle(12)(34)\rangle$。
+  - *反例*：删正规看 $S_3$，$N=P=\langle(12)\rangle$；删"$P$ 是 $N$ 的 Sylow"看 $A_4$，$N=V_4$，$P=\langle(12)(34)\rangle$，或更小的 $D_4$，$N=\langle r^2,s\rangle$，$P=\langle s\rangle$（$N_G(P)=N$，$N\,N_G(P)=N\neq D_4$）。
 - **G-22 Sylow 正规化子自正规化**：有限群 $G$ 中 $P\in\mathrm{Syl}_p(G)$ ⇒ $N_G(N_G(P))=N_G(P)$；更一般地，$N_G(P)\le H$ ⇒ $N_G(H)=H$。推论：$N_G(P)\trianglelefteq G\Rightarrow P\trianglelefteq G$。
-  - *锚点*：$g\in N_G(M)$（$M=N_G(P)$）⇒ $gPg^{-1}\le M$，而 $P$ 是 $M$ 唯一的 Sylow 子群，所以 $gPg^{-1}=P$。一般形对 $N_G(H)$ 用 G-21。
+  - *锚点*：$g\in N_G(M)$（$M=N_G(P)$）⇒ $gPg^{-1}\le M$，而 $P$ 是 $M$ 唯一的 Sylow 子群，所以 $gPg^{-1}=P$。另法（**G-03**）：$P\operatorname{char}M$ 且 $M\trianglelefteq N_G(M)$ ⇒ $P\trianglelefteq N_G(M)$ ⇒ $N_G(M)\le N_G(P)=M$。一般形对 $N_G(H)$ 用 G-21。
   - *反例*：删"Sylow"看 $D_4$，$P=\langle s\rangle$，$N_G(P)=\langle r^2,s\rangle\trianglelefteq D_4$，但 $P$ 不正规。
 
 ## [证交换]
@@ -31,7 +32,7 @@
   - *锚点*：共轭作用诱导同态；特例中 $G/C_G(H) \hookrightarrow \operatorname{Aut}(\mathbb{Z}_p) \cong \mathbb{Z}_{p-1}$，因 $\gcd(|G|, p-1)=1$ 得 $G=C_G(H)$。
 - **G-06 正规且交平凡推逐元交换**：若 $H, K \trianglelefteq G$ 且 $H \cap K = \{e\}$，则 $\forall h \in H, k \in K,\; hk=kh$。
   - *锚点*：换位子 $hkh^{-1}k^{-1}$ 分别由 $H, K$ 的正规性同时落入 $H$ 与 $K$，故等于 $e$。
-- **G-07 全为二阶元必交换**：若 $\forall x \in G,\; x^2 = e$，则 $G$ 交换。
+- **G-07 平方恒等（$\forall x,\ x^2=e$）必交换**：若 $\forall x \in G,\; x^2 = e$，则 $G$ 交换。
   - *锚点*：$xy = (xy)^{-1} = y^{-1}x^{-1} = yx$。
 
 ## [证循环 / 阶与直积胶水]
@@ -39,18 +40,18 @@
   - *锚点*：构造 $\Phi(h,k)=hk$，满射靠 $HK=G$，单射靠交平凡，同态性靠 **G-06** 逐元交换。
   - *（v0.2 补丁）补子同构于商*：$H\trianglelefteq G$、$K\le G$、$HK=G$、$H\cap K=\{e\}$ ⇒ $K\cong G/H$（$k\mapsto kH$）；内直积时 $G/H\cong K$、$G/K\cong H$。交换群中正规性自动成立，如 $\mathbb R^*=\mathbb R^+\times\{\pm1\}$。
   - *（v0.2 补丁）反例*：反向不成立看 $S_3/A_3\cong\mathbb Z_2$、$\mathbb Z_4/\langle2\rangle\cong\mathbb Z_2$；同构子群的商不同构看 $\mathbb Z_2\times\mathbb Z_4$ 中 $\langle(1,0)\rangle$ 与 $\langle(0,2)\rangle$。
-- **G-09 交换互素元素乘积阶引理**：若 $ab = ba$ 且 $\gcd(\operatorname{ord}(a), \operatorname{ord}(b)) = 1$，则 $\operatorname{ord}(ab) = \operatorname{ord}(a)\operatorname{ord}(b)$。
+- **G-09 交换互素元素乘积阶引理**：若 $ab = ba$，$\operatorname{ord}(a)$、$\operatorname{ord}(b)$ 有限且 $\gcd(\operatorname{ord}(a), \operatorname{ord}(b)) = 1$，则 $\operatorname{ord}(ab) = \operatorname{ord}(a)\operatorname{ord}(b)$。
   - *锚点*：设阶分别为 $m,n,k$；由交换性得 $k \mid mn$；由 $a^k = b^{-k} \in \langle a \rangle \cap \langle b \rangle$ 及互素得 $a^k=b^{-k}=e$，故 $m \mid k$ 且 $n \mid k$。
   - *反例*：缺交换看 $S_3$ 中 $(12)$ 与 $(123)$；缺互素看 $V_4$ 中 $(1,0)$ 与 $(0,1)$。
 - **G-10 直积元素阶公式与"直积循环"完整判据**（v0.2 升级）：在 $G_1\times G_2$ 中，$\operatorname{ord}(g_1,g_2)=\operatorname{lcm}(\operatorname{ord}g_1,\operatorname{ord}g_2)$（若有一个分量的阶无限，则该元素的阶无限）。对非平凡的 $G_1,G_2$：$G_1\times G_2$ 循环 $\iff$ 两者都是有限循环群且 $\gcd(|G_1|,|G_2|)=1$。特例：$\mathbb Z_m\times\mathbb Z_n\cong\mathbb Z_{mn}\iff\gcd(m,n)=1$；$\mathbb Z\oplus\mathbb Z$、$\mathbb Z\oplus\mathbb Z_n\ (n>1)$ 都不循环。
   - *锚点*：因子是商，循环群的商仍循环；无限情形用"$\mathbb Z$ 中两个非零子群交非零"（$mn\in m\mathbb Z\cap n\mathbb Z$）；有限情形若 $d=\gcd>1$，则所有元素的阶 $\le|G|/d$。另法：找一个非循环的商，如 $\mathbb Z\oplus\mathbb Z\twoheadrightarrow\mathbb Z_2\oplus\mathbb Z_2$。
   - *反例*：缺互素看 $V_4$；缺有限看 $\mathbb Z\times\mathbb Z_2$、$\mathbb Z\oplus\mathbb Z$。
-- **G-11 Sylow 全正规 ⇒ Sylow 内直积；阶型判据**（v0.2 升级）：有限群 $G$ 中若对每个素因子 $p$ 都有 $n_p=1$，则 $G$ 是其各 Sylow 子群的内直积；从而 $G$ 交换（循环）$\iff$ 各 Sylow 子群交换（循环）。阶型：$|G|=pq$（$p<q$，$p\nmid q-1$）⇒ $G\cong\mathbb Z_{pq}$；$|G|=p^2q$（$p\nmid q-1$，$q\nmid p^2-1$）⇒ $G$ 交换。
+- **G-11 Sylow 全正规 ⇒ Sylow 内直积；阶型判据**（v0.2 升级）：有限群 $G$ 中若对每个素因子 $p$ 都有 $n_p=1$，则 $G$ 是其各 Sylow 子群的内直积；从而 $G$ 交换（循环）$\iff$ 各 Sylow 子群交换（循环）。阶型：$|G|=pq$（$p<q$，$p\nmid q-1$）⇒ $G\cong\mathbb Z_{pq}$；$|G|=p^2q$（$p\neq q$ 为素数，$p\nmid q-1$，$q\nmid p^2-1$）⇒ $G$ 交换。（$p\neq q$ 不可省：$p=q=2$ 时两个算术条件都成立，但 $D_4$ 非交换。）
   - *锚点*：Sylow 计数迫使各 $n_p=1$；$P_1\cdots P_j$ 是正规子群之积，阶两两互素 ⇒ 交平凡，逐层用 **G-08**；$p^2$ 阶 Sylow 子群由 **G-04** 交换。
   - *反例*：缺"全正规"看 $S_3$；$p^2q$ 型缺 $q\nmid p^2-1$ 看 $D_9$（18 阶），缺 $p\nmid q-1$ 看 $D_{10}$（20 阶）；交换不能升级为循环看 $\mathbb Z_3^2\times\mathbb Z_5$（45 阶）。
 - **G-12 方程根数循环判据**：$|G|=n$ 循环 $\iff$ 对每个 $d \mid n$，$x^d=e$ 在 $G$ 中至多有 $d$ 个解。
   - *锚点*：记 $d$ 阶元个数为 $\psi(d)$，若 $\psi(d) \neq 0$ 则单个 $d$ 阶循环子群占满 $d$ 个解，故 $\psi(d)=\varphi(d)$；对比 $\sum_{d \mid n} \psi(d) = n = \sum_{d \mid n} \varphi(d)$ 迫使 $\psi(n)=\varphi(n) \ge 1$。
-- **G-24 直积中 $p^k$ 阶元计数**：记 $S_G(m)=\#\{x:x^m=e\}$，则 $S_{\mathbb Z_n}(m)=\gcd(m,n)$，$S_{G_1\times G_2}=S_{G_1}S_{G_2}$，且 $p^k$ 阶元个数为 $S(p^k)-S(p^{k-1})$。合并得 $\mathbb Z_{n_1}\times\cdots\times\mathbb Z_{n_r}$ 中 $p^k$ 阶元个数为 $\prod\gcd(p^k,n_i)-\prod\gcd(p^{k-1},n_i)$。
+- **G-24 直积中 $p^k$ 阶元计数**：记 $S_G(m)=\#\{x:x^m=e\}$，则 $S_{\mathbb Z_n}(m)=\gcd(m,n)$，$S_{G_1\times G_2}=S_{G_1}S_{G_2}$；$G$ 为有限群、$p$ 为素数、$k\ge1$ 时，$p^k$ 阶元个数为 $S_G(p^k)-S_G(p^{k-1})$（无限群改用集合差，见卡片）。合并得 $\mathbb Z_{n_1}\times\cdots\times\mathbb Z_{n_r}$ 中 $p^k$ 阶元个数为 $\prod\gcd(p^k,n_i)-\prod\gcd(p^{k-1},n_i)$。
   - *锚点*：$mx\equiv0\pmod n$ 的解集为 $\langle n/\gcd(m,n)\rangle$；直积逐分量计数；阶整除 $p^k$ 的元素减去阶整除 $p^{k-1}$ 的元素。
   - *反例*：$d$ 不是素数幂看 $\mathbb Z_6$、$d=6$（$6-3=3\neq\varphi(6)=2$，需要容斥）。
 
@@ -70,7 +71,7 @@
 - **G-19 有限 $p$-群的元素阶刻画**：有限群 $G$（$|G|>1$）满足 $|G|=p^n\iff$ 每个元素的阶都是 $p$ 的方幂。
   - *锚点*：⇒ 由 Lagrange；⇐ 若另有素数 $q\mid|G|$，Cauchy 给出 $q$ 阶元，矛盾。
   - *反例*：删"有限"看 $\bigoplus_{\mathbb N}\mathbb Z_p$、Prüfer 群 $\mathbb Z(p^\infty)$。
-- **G-20 与指数互素的元素必落入正规子群**：$N\trianglelefteq G$，$[G:N]$ 有限，$\gcd(\operatorname{ord}x,[G:N])=1$ ⇒ $x\in N$；子群版：$\gcd(|H|,[G:N])=1$ ⇒ $H\le N$。推论：$p\nmid[G:N]\Rightarrow\mathrm{Syl}_p(N)=\mathrm{Syl}_p(G)$；正规 Hall 子群是特征子群；$[G:N]=2$ ⇒ 奇数阶元全在 $N$ 中。
+- **G-20 与指数互素的元素必落入正规子群**：$N\trianglelefteq G$，$[G:N]$ 有限，$x$ 的阶有限且 $\gcd(\operatorname{ord}x,[G:N])=1$ ⇒ $x\in N$；子群版：有限子群 $H$ 满足 $\gcd(|H|,[G:N])=1$ ⇒ $H\le N$。推论（$G$ 有限）：$p\nmid[G:N]\Rightarrow\mathrm{Syl}_p(N)=\mathrm{Syl}_p(G)$；正规 Hall 子群是特征子群；$[G:N]=2$ ⇒ 奇数阶元全在 $N$ 中。
   - *锚点*：$\operatorname{ord}(xN)$ 同时整除 $\operatorname{ord}(x)$ 与 $|G/N|=[G:N]$。
   - *反例*：删正规看 $S_3$，$N=\langle(12)\rangle$，$x=(13)$；删互素看 $V_4$，$N=\langle a\rangle$，$x=b$。
 
@@ -82,7 +83,7 @@
 ## [常驻反例池（已登记）]
 - $S_3$（最小非交换群；$pq$ 阶在 $p \mid q-1$ 时不循环；$\langle(12)\rangle$ 不正规时 G-20、G-21 失效）
 - $A_4$（$12$ 阶无 $6$ 阶子群，拉格朗日逆命题反例；$n_3=4$；无指数 2 子群（G-17）；$N=V_4$、$P=\langle(12)(34)\rangle$ 时 Frattini 失效（G-21））
-- $D_4$（$8$ 阶非交换 $2$-群；正规性不传递；$\langle s\rangle$ 非 Sylow，自正规化失效（G-22））
+- $D_4$（$8$ 阶非交换 $2$-群；正规性不传递；$\langle s\rangle$ 非 Sylow，自正规化失效（G-22））；$N=\langle r^2,s\rangle$、$P=\langle s\rangle$ 时 Frattini 失效（G-21）；$p=q=2$ 时说明 G-11 的 $p^2q$ 型必须要求 $p\neq q$）
 - $Q_8$（所有子群正规但非交换；非平凡子群全交于中心）
 - $V_4$（互素条件失效时乘积阶反例；非循环交换群最小例）
 - $A_5$（$n_5=6$ 且 $60\mid6!$：G-02 的 Sylow 版失效时的单群）
@@ -90,8 +91,9 @@
 - $\mathbb Z_3\times\mathbb Z_3\times\mathbb Z_5$（45 阶：$p^2q$ 型只能推出交换）
 - $\mathbb Z_2\times\mathbb Z_4$（同构子群的商不同构，G-08）
 - $\mathbb Z_{15}\rtimes_4\mathbb Z_2\cong\mathbb Z_3\times D_5$（30 阶：$k^2\equiv1\pmod n$ 有 $\pm1$ 以外的根，G-23）
-- $\bigoplus_{\mathbb N}\mathbb Z_p$（元素全为 $p$ 阶的无限群，G-19）
+- $\bigoplus_{\mathbb N}\mathbb Z_p$（每个非单位元的阶都是 $p$ 的无限群，G-19；$S(p)=S(p^2)=\aleph_0$，G-24 的差分在无限群中失效）
 
 ## 版本记录
 - **v0.1**：G-01~G-16 + 反例池（初始群论基础版）。
 - **v0.2**（第六次作业，详见 `batches/hw06-diff.md`）：新增 8 条（G-17~G-24）；升级 2 条（G-10、G-11）；补丁 5 处（G-02、G-03、G-08、G-14、反例池）。
+- **v0.2.1**（依据外部审查，基准 `4886e81`）：补回索引压缩时丢失的条件（G-09、G-11 的 $p\neq q$、G-20、G-24 的有限性与 $k\ge1$）；G-02 补丁区分 $\lvert G\rvert=p$ 与 $p^a$（$a\ge2$）；G-22 增加 G-03 路线的自正规化另证；修正 G-17、G-18、G-10、G-11、G-19 的补充说明与 F-02、F-19 的证明措辞；G-21 增加 $D_4$ 反例；G-07 改名；"最小反例"统一改为"典型反例"。
