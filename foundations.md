@@ -7,8 +7,8 @@
 
 **可以直接引用、不再证明的内容**（引用时附一句内容）：
 
-- **定义**：群、子群、陪集、正规子群（对一切 $g$ 有 $gHg^{-1}=H$；只验证 $gHg^{-1}\subseteq H$ 对一切 $g$ 成立也够，因为对 $g^{-1}$ 使用它就得到反包含）、商群（运算 $(xN)(yN)=xyN$）、同态与同构（同构 = 保持乘法的双射）、群作用、轨道与稳定化子、正规化子 $N_G(H)=\{g:gHg^{-1}=H\}$、中心与中心化子、元素的阶（使 $x^n=e$ 的最小正整数 $n$）、Sylow $p$-子群（阶等于 $\lvert G\rvert$ 的 $p$-部分的子群）、外直积（逐分量运算）、内直积（$H,K\trianglelefteq G$，$H\cap K=\{e\}$，$HK=G$）、单群（没有非平凡真正规子群）、特征子群（在 $G$ 的一切自同构下不变的子群，记作 $K\operatorname{char}G$）、交错群 $A_n=\ker\mathrm{sgn}$、二面体群 $D_p$（正 $p$ 边形的对称群：由旋转 $r$ 与反射 $s$ 生成，$\operatorname{ord}r=p$，$\operatorname{ord}s=2$，$srs^{-1}=r^{-1}$，$2p$ 个元素 $r^is^j$（$0\le i<p$，$j\in\{0,1\}$）互不相同）。
-- **定义级常用事实**：子群判别法（非空且对 $xy^{-1}$ 封闭）；子群之交是子群；陪集划分（左陪集两两相等或不交、并起来是 $G$，每个陪集含 $\lvert H\rvert$ 个元素；右陪集同样成立）；陪集相等的判别（$aH=bH\iff a^{-1}b\in H$）；同态的核是正规子群、同态像是子群；同态单射 $\iff$ 核平凡；轨道划分（作用的轨道两两不交、并起来是整个集合）；交换群的子群都正规；消去律；指数律（$x^{m+n}=x^mx^n$，$(x^m)^n=x^{mn}$）。
+- **定义**：群、子群、陪集、正规子群（对一切 $g$ 有 $gHg^{-1}=H$；只验证 $gHg^{-1}\subseteq H$ 对一切 $g$ 成立也够，因为对 $g^{-1}$ 使用它就得到反包含）、商群（运算 $(xN)(yN)=xyN$）、同态与同构（同构 = 保持乘法的双射）、群作用、轨道与稳定化子、正规化子 $N_G(H)=\{g:gHg^{-1}=H\}$、中心与中心化子、元素的阶（使 $x^n=e$ 的最小正整数 $n$）、Sylow $p$-子群（阶等于 $\lvert G\rvert$ 的 $p$-部分的子群）、外直积（逐分量运算）、内直积（$H,K\trianglelefteq G$，$H\cap K=\{e\}$，$HK=G$）、单群（没有非平凡真正规子群）、特征子群（在 $G$ 的一切自同构下不变的子群，记作 $K\operatorname{char}G$）、交错群 $A_n=\ker\mathrm{sgn}$、二面体群 $D_n$（$n\ge3$，正 $n$ 边形的对称群：由旋转 $r$ 与反射 $s$ 生成，$\operatorname{ord}r=n$，$\operatorname{ord}s=2$，$srs^{-1}=r^{-1}$，$2n$ 个元素 $r^is^j$（$0\le i<n$，$j\in\{0,1\}$）互不相同；$n=p$ 为素数时即 $D_p$）、共轭类 $\operatorname{cl}(a)=\{gag^{-1}:g\in G\}$（也记作 $a^G$；$H\le G$ 时 $a^H=\{hah^{-1}:h\in H\}$）、传递作用（只有一条轨道）、忠实作用（作用的核平凡）、不动点集 $X^g=\{x:g.x=x\}$、$\operatorname{core}_G(H)=\bigcap_{g\in G}gHg^{-1}$、轮换型（置换的不交轮换分解中各轮换长度组成的多重集，计入 1-轮换）。
+- **定义级常用事实**：子群判别法（非空且对 $xy^{-1}$ 封闭）；子群之交是子群；陪集划分（左陪集两两相等或不交、并起来是 $G$，每个陪集含 $\lvert H\rvert$ 个元素；右陪集同样成立）；陪集相等的判别（$aH=bH\iff a^{-1}b\in H$）；同态的核是正规子群、同态像是子群；同态单射 $\iff$ 核平凡；轨道划分（作用的轨道两两不交、并起来是整个集合）；交换群的子群都正规；消去律；指数律（$x^{m+n}=x^mx^n$，$(x^m)^n=x^{mn}$）；置换的不交轮换分解（每个置换都是不交轮换之积，含 1-轮换时在不计顺序的意义下唯一；不交轮换可交换）。
 - **初等数论**：带余除法；Euclid 引理（$a\mid bc$ 且 $\gcd(a,b)=1$ ⇒ $a\mid c$）；算术基本定理（特别地，$p^n$ 的正因子只有 $p^j$，$0\le j\le n$）；$\gcd$、$\operatorname{lcm}$ 的基本性质（公倍数恰为 $\operatorname{lcm}$ 的倍数，$\gcd(m,n)=1\Rightarrow\operatorname{lcm}(m,n)=mn$）。
 - **线性代数**：有限维向量空间有基；域 $F$ 上的 $n$ 维向量空间同构于 $F^n$。
 - **具名定理**：Lagrange 定理（有限群中 $\lvert G\rvert=\lvert H\rvert[G:H]$）；第一同构定理（满同态 $\varphi:G\to H$ ⇒ $G/\ker\varphi\cong H$）；轨道-稳定化子定理（轨道长 $=[G:\operatorname{Stab}]$）；类方程；Cauchy 定理（素数 $p$ 整除 $\lvert G\rvert$ ⇒ $G$ 有 $p$ 阶元）；Sylow 第一定理（Sylow $p$-子群存在）；Sylow 第二定理（任意两个 Sylow $p$-子群共轭；每个 $p$-子群都含于某个 Sylow $p$-子群）；Sylow 第三定理（$\lvert G\rvert=p^am$，$p\nmid m$ ⇒ $n_p\mid m$ 且 $n_p\equiv1\pmod p$）；置换奇偶性定理（$\mathrm{sgn}$ 是同态，对换的符号为 $-1$）。
@@ -323,6 +323,51 @@
     - 【依据】$G$ 有限，所以有限维；线性代数（有限维向量空间有基；$n$ 维 $F$-空间同构于 $F^n$）。
 3. 这个向量空间同构保持加法，所以也是群同构 $G\cong\mathbb Z_2^n$。
     - 【依据】$\mathbb F_2^n$ 的加法就是 $\mathbb Z_2^n$ 的逐分量加法；同构的定义。
+
+### F-22 共轭作用于元素
+**命题：** (i) $g.a=gag^{-1}$ 是 $G$ 在集合 $G$ 上的作用；对子群 $H\le G$，$h.a=hah^{-1}$（$h\in H$）是 $H$ 在 $G$ 上的作用。(ii) 在 $G$ 的作用下，$a$ 的轨道是共轭类 $\operatorname{cl}(a)$，稳定化子是中心化子 $C_G(a)$；在 $H$ 的作用下，$a$ 的轨道是 $a^H$，稳定化子是 $C_H(a)=H\cap C_G(a)$。(iii) 共轭类两两相等或不交，并起来是 $G$；$a\in\operatorname{cl}(a)$；$a\in Z(G)\iff\operatorname{cl}(a)=\{a\}$。(iv) $G$ 有限时 $\lvert\operatorname{cl}(a)\rvert=[G:C_G(a)]$，它整除 $\lvert G\rvert$；$H$ 有限时 $\lvert a^H\rvert=[H:C_H(a)]$。
+
+**证明：**
+1. $e.a=a$；$(gh).a=(gh)a(gh)^{-1}=g(hah^{-1})g^{-1}=g.(h.a)$。所以这是作用；$g$ 只取 $H$ 中的元素时，两条公理仍然成立。
+    - 【依据】$(gh)^{-1}=h^{-1}g^{-1}$；结合律；作用的定义。
+2. $a$ 的 $G$-轨道是 $\{gag^{-1}:g\in G\}=\operatorname{cl}(a)$，$H$-轨道是 $a^H$。
+    - 【依据】轨道的定义；共轭类的定义。
+3. $gag^{-1}=a\iff ga=ag$，所以 $G$-稳定化子是 $C_G(a)$，$H$-稳定化子是 $\{h\in H:ha=ah\}=H\cap C_G(a)$。
+    - 【依据】两边右乘 $g$；中心化子的定义。
+4. 共轭类就是这个作用的轨道，所以两两相等或不交、并起来是 $G$；$a=eae^{-1}\in\operatorname{cl}(a)$。
+    - 【依据】轨道划分；第 2 步。
+5. $\operatorname{cl}(a)=\{a\}\iff$ 对一切 $g$ 有 $gag^{-1}=a\iff a\in Z(G)$。
+    - 【依据】第 3 步；中心的定义。
+6. $G$ 有限时 $\lvert\operatorname{cl}(a)\rvert=[G:C_G(a)]$，它整除 $\lvert G\rvert$；$H$ 有限时 $\lvert a^H\rvert=[H:C_H(a)]$。
+    - 【依据】轨道-稳定化子定理；Lagrange；第 3 步。
+
+### F-23 $k$-轮换在其支撑上的中心化子
+**命题：** 设 $k\ge1$，$S=\{a_1,\dots,a_k\}$，$c=(a_1\,a_2\,\cdots\,a_k)\in\operatorname{Sym}(S)$（$k=1$ 时 $c=\mathrm{id}$）。若 $\sigma\in\operatorname{Sym}(S)$ 满足 $\sigma c=c\sigma$，则存在整数 $t$ 使 $\sigma=c^t$。
+
+**证明：**
+1. 下标按模 $k$ 理解，则 $c(a_i)=a_{i+1}$，进而 $c^t(a_i)=a_{i+t}$。
+    - 【依据】轮换的定义；对 $t$ 归纳。
+2. $\sigma(a_1)\in S$，写 $\sigma(a_1)=a_{1+t}$。
+    - 【依据】$\sigma$ 是 $S$ 上的置换。
+3. 对一切 $i$，$\sigma(a_i)=a_{i+t}$。
+    - 【依据】对 $i$ 归纳：$i=1$ 即第 2 步；$\sigma(a_{i+1})=\sigma(c(a_i))=c(\sigma(a_i))=c(a_{i+t})=a_{i+1+t}$（$\sigma c=c\sigma$）。
+4. $\sigma=c^t$。
+    - 【依据】第 1、3 步：两者在 $S$ 的每个点上取值相同。
+
+### F-24 $D_n$ 中的共轭公式
+**命题：** 在 $D_n$（$n\ge3$）中，对一切整数 $i,j$：(i) $sr^i=r^{-i}s$，$(r^is)^2=e$；(ii) $r^jr^ir^{-j}=r^i$，$(r^js)r^i(r^js)^{-1}=r^{-i}$；(iii) $r^j(r^is)r^{-j}=r^{i+2j}s$，$(r^js)(r^is)(r^js)^{-1}=r^{2j-i}s$。
+
+**证明：**
+1. $sr^is^{-1}=(srs^{-1})^i=r^{-i}$，所以 $sr^i=r^{-i}s$。
+    - 【依据】F-02（$c_s$ 是同态，保持整数次幂）；$srs^{-1}=r^{-1}$（$D_n$ 的定义）。
+2. $(r^is)^2=r^i(sr^i)s=r^ir^{-i}s^2=e$，所以 $(r^is)^{-1}=r^is$。
+    - 【依据】第 1 步；$s^2=e$。
+3. $r^jr^ir^{-j}=r^i$；$(r^js)r^i(r^js)^{-1}=r^js\,r^i\,r^js=r^j(sr^{i+j})s=r^jr^{-(i+j)}s^2=r^{-i}$。
+    - 【依据】指数律；第 2 步（$(r^js)^{-1}=r^js$）；第 1 步。
+4. $r^j(r^is)r^{-j}=r^{i+j}(sr^{-j})=r^{i+j}r^js=r^{i+2j}s$。
+    - 【依据】第 1 步（取 $-j$）。
+5. $(r^js)(r^is)(r^js)^{-1}=r^j(sr^i)s\cdot r^js=r^jr^{-i}s^2\,r^js=r^{2j-i}s$。
+    - 【依据】第 1、2 步；指数律。
 
 ---
 
