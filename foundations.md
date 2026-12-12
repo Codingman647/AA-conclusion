@@ -7,7 +7,7 @@
 
 **可以直接引用、不再证明的内容**（引用时附一句内容）：
 
-- **定义**：群、子群、陪集、正规子群（对一切 $g$ 有 $gHg^{-1}=H$；只验证 $gHg^{-1}\subseteq H$ 对一切 $g$ 成立也够，因为对 $g^{-1}$ 使用它就得到反包含）、商群（运算 $(xN)(yN)=xyN$）、同态与同构（同构 = 保持乘法的双射）、群作用、轨道与稳定化子、正规化子 $N_G(H)=\{g:gHg^{-1}=H\}$、中心与中心化子、元素的阶（使 $x^n=e$ 的最小正整数 $n$）、Sylow $p$-子群（阶等于 $\lvert G\rvert$ 的 $p$-部分的子群）、外直积（逐分量运算）、内直积（$H,K\trianglelefteq G$，$H\cap K=\{e\}$，$HK=G$）、单群（没有非平凡真正规子群）、特征子群（在 $G$ 的一切自同构下不变的子群，记作 $K\operatorname{char}G$）、交错群 $A_n=\ker\mathrm{sgn}$、二面体群 $D_n$（$n\ge3$，正 $n$ 边形的对称群：由旋转 $r$ 与反射 $s$ 生成，$\operatorname{ord}r=n$，$\operatorname{ord}s=2$，$srs^{-1}=r^{-1}$，$2n$ 个元素 $r^is^j$（$0\le i<n$，$j\in\{0,1\}$）互不相同；$n=p$ 为素数时即 $D_p$）、共轭类 $\operatorname{cl}(a)=\{gag^{-1}:g\in G\}$（也记作 $a^G$；$H\le G$ 时 $a^H=\{hah^{-1}:h\in H\}$）、传递作用（只有一条轨道）、忠实作用（作用的核平凡）、不动点集 $X^g=\{x:g.x=x\}$、$\operatorname{core}_G(H)=\bigcap_{g\in G}gHg^{-1}$、轮换型（置换的不交轮换分解中各轮换长度组成的多重集，计入 1-轮换）。
+- **定义**：群、子群、陪集、正规子群（对一切 $g$ 有 $gHg^{-1}=H$；只验证 $gHg^{-1}\subseteq H$ 对一切 $g$ 成立也够，因为对 $g^{-1}$ 使用它就得到反包含）、商群（运算 $(xN)(yN)=xyN$）、同态与同构（同构 = 保持乘法的双射）、群作用、轨道与稳定化子、正规化子 $N_G(H)=\{g:gHg^{-1}=H\}$、中心与中心化子、元素的阶（使 $x^n=e$ 的最小正整数 $n$）、Sylow $p$-子群（阶等于 $\lvert G\rvert$ 的 $p$-部分的子群）、外直积（逐分量运算）、内直积（$H,K\trianglelefteq G$，$H\cap K=\{e\}$，$HK=G$）、单群（没有非平凡真正规子群）、特征子群（在 $G$ 的一切自同构下不变的子群，记作 $K\operatorname{char}G$）、交错群 $A_n=\ker\mathrm{sgn}$、二面体群 $D_n$（$n\ge3$，正 $n$ 边形的对称群：由旋转 $r$ 与反射 $s$ 生成，$\operatorname{ord}r=n$，$\operatorname{ord}s=2$，$srs^{-1}=r^{-1}$，$2n$ 个元素 $r^is^j$（$0\le i<n$，$j\in\{0,1\}$）互不相同；$n=p$ 为素数时即 $D_p$）、共轭类 $\operatorname{cl}(a)=\{gag^{-1}:g\in G\}$（也记作 $a^G$；$H\le G$ 时 $a^H=\{hah^{-1}:h\in H\}$）、传递作用（只有一条轨道）、忠实作用（作用的核平凡）、不动点集 $X^g=\{x:g.x=x\}$、$\operatorname{core}_G(H)=\bigcap_{g\in G}gHg^{-1}$、轮换型（置换的不交轮换分解中各轮换长度组成的多重集，计入 1-轮换）、正则作用（传递且稳定化子平凡）、四元数群 $Q_8=\{\pm1,\pm i,\pm j,\pm k\}$（$-1$ 与一切元素交换，$(-1)^2=1$，$i^2=j^2=k^2=-1$，$ij=k=-ji$，$jk=i=-kj$，$ki=j=-ik$）。
 - **定义级常用事实**：子群判别法（非空且对 $xy^{-1}$ 封闭）；子群之交是子群；陪集划分（左陪集两两相等或不交、并起来是 $G$，每个陪集含 $\lvert H\rvert$ 个元素；右陪集同样成立）；陪集相等的判别（$aH=bH\iff a^{-1}b\in H$）；同态的核是正规子群、同态像是子群；同态单射 $\iff$ 核平凡；轨道划分（作用的轨道两两不交、并起来是整个集合）；交换群的子群都正规；消去律；指数律（$x^{m+n}=x^mx^n$，$(x^m)^n=x^{mn}$）；置换的不交轮换分解（每个置换都是不交轮换之积，含 1-轮换时在不计顺序的意义下唯一；不交轮换可交换）。
 - **初等数论**：带余除法；Euclid 引理（$a\mid bc$ 且 $\gcd(a,b)=1$ ⇒ $a\mid c$）；算术基本定理（特别地，$p^n$ 的正因子只有 $p^j$，$0\le j\le n$）；$\gcd$、$\operatorname{lcm}$ 的基本性质（公倍数恰为 $\operatorname{lcm}$ 的倍数，$\gcd(m,n)=1\Rightarrow\operatorname{lcm}(m,n)=mn$）。
 - **线性代数**：有限维向量空间有基；域 $F$ 上的 $n$ 维向量空间同构于 $F^n$。
@@ -355,7 +355,7 @@
     - 【依据】第 1、3 步：两者在 $S$ 的每个点上取值相同。
 
 ### F-24 $D_n$ 中的共轭公式
-**命题：** 在 $D_n$（$n\ge3$）中，对一切整数 $i,j$：(i) $sr^i=r^{-i}s$，$(r^is)^2=e$；(ii) $r^jr^ir^{-j}=r^i$，$(r^js)r^i(r^js)^{-1}=r^{-i}$；(iii) $r^j(r^is)r^{-j}=r^{i+2j}s$，$(r^js)(r^is)(r^js)^{-1}=r^{2j-i}s$。
+**命题：** 在 $D_n$（$n\ge3$）中，对一切整数 $i,j$：(i) $sr^i=r^{-i}s$，$(r^is)^2=e$；(ii) $r^jr^ir^{-j}=r^i$，$(r^js)r^i(r^js)^{-1}=r^{-i}$；(iii) $r^j(r^is)r^{-j}=r^{i+2j}s$，$(r^js)(r^is)(r^js)^{-1}=r^{2j-i}s$；(iv) $n$ 奇时 $Z(D_n)=\{e\}$，$n$ 偶时 $Z(D_n)=\{e,r^{n/2}\}$。
 
 **证明：**
 1. $sr^is^{-1}=(srs^{-1})^i=r^{-i}$，所以 $sr^i=r^{-i}s$。
@@ -368,6 +368,29 @@
     - 【依据】第 1 步（取 $-j$）。
 5. $(r^js)(r^is)(r^js)^{-1}=r^j(sr^i)s\cdot r^js=r^jr^{-i}s^2\,r^js=r^{2j-i}s$。
     - 【依据】第 1、2 步；指数律。
+6. 反射 $r^is$ 不在中心：$r(r^is)r^{-1}=r^{i+2}s\neq r^is$。
+    - 【依据】第 4 步（取 $j=1$）；$n\ge3$，所以 $2\not\equiv0\pmod n$；F-01（$r^a=r^b\iff a\equiv b\pmod n$），以及 $D_n$ 的 $2n$ 个元素互不相同。
+7. $r^i\in Z(D_n)\iff r^i$ 与 $s$ 交换 $\iff r^{-i}=r^i\iff n\mid2i$。
+    - 【依据】第 3 步（$r^i$ 与一切 $r^j$ 交换；与 $r^js$ 交换 $\iff r^{-i}=r^i$）；F-01。
+8. $n$ 奇时 $n\mid2i\iff n\mid i$，所以 $Z(D_n)=\{e\}$；$n$ 偶时 $n\mid2i\iff\frac n2\mid i$，所以 $Z(D_n)=\{e,r^{n/2}\}$。
+    - 【依据】第 6、7 步；Euclid 引理（$n$ 奇时 $\gcd(n,2)=1$）。
+
+### F-25 四元数群 $Q_8$
+**命题：** (i) $-1$ 是 $Q_8$ 中唯一的 2 阶元，$\pm i,\pm j,\pm k$ 的阶都是 4。(ii) $Q_8$ 的每个非平凡子群都含 $-1$。(iii) $Z(Q_8)=\{\pm1\}$，$Q_8$ 的共轭类为 $\{1\},\{-1\},\{\pm i\},\{\pm j\},\{\pm k\}$。
+
+**证明：**
+1. $(-1)^2=1$ 而 $-1\neq1$，所以 $\operatorname{ord}(-1)=2$。$(\pm i)^2=(\pm1)^2i^2=-1\neq1$，$(\pm i)^4=(-1)^2=1$，所以 $\operatorname{ord}(\pm i)=4$；$\pm j$、$\pm k$ 同理。
+    - 【依据】$Q_8$ 的定义（$-1$ 与一切元素交换）；F-01（$x^4=e$ 而 $x^2\neq e$ ⇒ $\operatorname{ord}x=4$）。
+2. 所以 $-1$ 是唯一的 2 阶元。
+    - 【依据】第 1 步列出了全部 8 个元素的阶。
+3. 设 $L\le Q_8$ 非平凡，则 $\lvert L\rvert\in\{2,4,8\}$ 是偶数，$L$ 有 2 阶元，这个元素只能是 $-1$。
+    - 【依据】Lagrange；Cauchy 定理；第 2 步。
+4. $\pm1\in Z(Q_8)$；$ij=k\neq-k=ji$，所以 $\pm i\notin Z(Q_8)$（$(-i)j=-k$，$j(-i)=k$）；同理 $\pm j,\pm k\notin Z(Q_8)$。所以 $Z(Q_8)=\{\pm1\}$。
+    - 【依据】$Q_8$ 的定义；$k\neq-k$（8 个元素互不相同）；对 $(j,k)$、$(k,i)$ 作同样的计算。
+5. $j^{-1}=-j$，$jij^{-1}=j\,i\,(-j)=-(ji)j=kj=-i$，所以 $\operatorname{cl}(i)\supseteq\{i,-i\}$。又 $\langle i\rangle\le C(i)\neq Q_8$，$\lvert\langle i\rangle\rvert=4$，所以 $C(i)=\langle i\rangle$，$\lvert\operatorname{cl}(i)\rvert=8/4=2$，$\operatorname{cl}(i)=\{\pm i\}$。
+    - 【依据】$Q_8$ 的定义（$j(-j)=-j^2=1$；$ji=-k$；$kj=-i$）；第 4 步（$i\notin Z$，所以 $C(i)\neq Q_8$）；Lagrange（$4\mid\lvert C(i)\rvert\mid8$）；F-22（$\lvert\operatorname{cl}(a)\rvert=[G:C_G(a)]$）。
+6. 同理 $\operatorname{cl}(j)=\{\pm j\}$，$\operatorname{cl}(k)=\{\pm k\}$；$\pm1$ 各成一类。共 5 个共轭类。
+    - 【依据】把第 5 步中的 $(i,j,k)$ 轮换成 $(j,k,i)$、$(k,i,j)$，乘法关系不变；F-22（中心元各成单元素类）。
 
 ---
 
@@ -494,6 +517,8 @@
     - 【依据】第 3 步对一切 $g$ 成立；正规子群的定义。
 
 ### G-02 指标阶乘判别法
+> 这里是 G-02(b) 的逐步证明；v0.4 升级后的完整卡片（含 (a) 正规核、(c) 单群版）及其详细证明见 `batches/hw05-diff.md`。
+
 **命题：** 设 $G$ 有限，$H\le G$，$[G:H]=n$，且 $\lvert G\rvert\nmid n!$。则 $K=\bigcap_{x\in G}xHx^{-1}$ 是 $G$ 的非平凡正规子群，且 $K\le H$。
 
 **证明：**
