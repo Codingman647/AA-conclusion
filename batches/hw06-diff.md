@@ -98,10 +98,10 @@
         - 【依据】G-03（特征子群在正规子群中 ⇒ 在全群中正规），由第 17、20 步；Lagrange（指数相乘）。
 
 - **隐藏胶水与易错点：**
-  - ① 必须用**正则表示**（无不动点），才能保证每条轮换的长度恰为 $\operatorname{ord}(g)$；作用在别的集合上时轮换型不受控。
+  - ① 轮换长度由轨道长决定：$\lvert\langle g\rangle x\rvert=\operatorname{ord}(g)/\lvert\operatorname{Stab}_{\langle g\rangle}(x)\rvert$，所以"每条轮换长度都等于 $\operatorname{ord}(g)$"$\iff$"$\langle g\rangle$ 在该集合上**自由**作用（稳定化子全平凡）"。左正则表示天然是自由作用，所以最省事；但它不是唯一选择（例如几份正则作用的不交并也行）。只要求"$g$ 没有不动点"是不够的：$(1234)(56)\in S_6$ 的阶为 4、没有不动点，轮换长度却是 4 和 2。用一般作用时要另行验证稳定化子平凡。
   - ② 一般事实：$H\le S_n$ 含奇置换 ⇒ $H\cap A_n$ 在 $H$ 中指数为 2（因为 $\mathrm{sgn}\vert_H$ 满射）。
   - ③ 推论的归纳：$N$ 的 Sylow 2-子群阶为 $2^{a-1}$，且循环（它含于 $G$ 的某个循环 Sylow 2-子群）。由归纳得 $N$ 的奇阶正规子群 $O$，$O$ 是 $N$ 的正规 Hall 子群，所以 $O\operatorname{char}N$（G-20 推论 2），再由 G-03 得 $O\trianglelefteq G$。漏掉"char"这一步，就只能得到 $O\trianglelefteq N$。
-- **条件边界与最小反例：** 删"Sylow 2-子群循环" → $A_4$：Sylow 2-子群为 $V_4$，而 $A_4$ 没有 6 阶子群，所以没有指数 2 子群。这也是原题删去"$n$ 奇"（$12=2\cdot6$）时的反例。
+- **条件边界与典型反例：** 删"Sylow 2-子群循环" → $A_4$：Sylow 2-子群为 $V_4$，而 $A_4$ 没有 6 阶子群，所以没有指数 2 子群。这也是原题删去"$n$ 奇"（$12=2\cdot6$）时的反例。
 - **来源溯源：** 题 (1)。
 
 ### [ADD] G-18 [计数与同余] 有限 $p$-群作用的不动点同余
@@ -161,13 +161,13 @@
 - **隐藏胶水与易错点：**
   - ① 取法 1 中，$H$ 是不动点 $\iff N_G(H)=G\iff H\trianglelefteq G$。若只作用于非正规子群集合，要先验证它在共轭下封闭：$gHg^{-1}$ 正规会推出 $H$ 正规。
   - ② 取法 3 中，$hgH=gH\ (\forall h\in H)\iff g^{-1}Hg\subseteq H$；要用有限性才能得到 $g^{-1}Hg=H$，即 $g\in N_G(H)$。
-  - ③ $P$ 与 $X$ 都必须有限。
-- **条件边界与最小反例：** 删"$P$ 为 $p$-群" → $S_3$ 自然作用于 $\{1,2,3\}$，取 $p=2$：$\lvert X\rvert=3$，不动点 0 个，$3\not\equiv0\pmod2$。对应地，$S_3$ 恰有 3 个非正规子群（三个 2 阶子群），不是 2 的倍数。
+  - ③ $X$ 必须有限（否则不能对 $\lvert X\rvert$ 取模）。本证明假设 $P$ 有限，但这一点可以放宽：若 $P$ 是每个元素的阶都为 $p$ 的方幂的（可能无限的）群，作用给出 $\rho:P\to\operatorname{Sym}(X)$，像 $Q=\rho(P)$ 有限，且 $\operatorname{ord}\rho(g)\mid\operatorname{ord}g$，所以 $Q$ 的元素阶都是 $p$ 的方幂，由 G-19 知 $Q$ 是有限 $p$-群（或平凡）；又 $X^P=X^Q$，对 $Q$ 用本命题即得 $\lvert X\rvert\equiv\lvert X^P\rvert\pmod p$。
+- **条件边界与典型反例：** 删"$P$ 为 $p$-群" → $S_3$ 自然作用于 $\{1,2,3\}$，取 $p=2$：$\lvert X\rvert=3$，不动点 0 个，$3\not\equiv0\pmod2$。对应地，$S_3$ 恰有 3 个非正规子群（三个 2 阶子群），不是 2 的倍数。
 - **来源溯源：** 题 (2)。
 
 ### [ADD] G-19 [算阶与指数] 有限 $p$-群的元素阶刻画
 - **精确命题：** 设 $G$ 为有限群，$\lvert G\rvert>1$，$p$ 为素数。则 $\lvert G\rvert=p^n\ (n\ge1)\iff G$ 中每个元素的阶都是 $p$ 的方幂。推论：有限群中每个非单位元都是 $p$ 阶 ⇒ $\lvert G\rvert=p^n$；$p=2$ 时再由 G-07 得 $G$ 交换，视为 $\mathbb F_2$-向量空间即得 $G\cong\mathbb Z_2^n$。
-- **考场触发信号：** 要证明某个子群 / 商群是 $p$-群，但手里只有元素阶的信息；或者研究对象由"$p$-元素"生成或组成。
+- **考场触发信号：** 要证明某个子群 / 商群是 $p$-群，但手里只有元素阶的信息；或者研究对象的每个元素都是"$p$-元素"（注意：只是由 $p$-元素**生成**不够，见易错点）。
 - **一句话复现锚点：** ⇒：由 Lagrange，$\operatorname{ord}(x)\mid p^n$。⇐：若有素数 $q\neq p$ 整除 $\lvert G\rvert$，Cauchy 给出 $q$ 阶元，矛盾；所以 $\lvert G\rvert$ 的素因子只有 $p$。
 
 - **详细证明：**
@@ -188,12 +188,14 @@
     5. 若每个非单位元的阶都是 $p$，则每个元素的阶都是 $p$ 的方幂（$1=p^0$），所以 $\lvert G\rvert=p^n$。
         - 【依据】第 2–4 步。
     6. $p=2$ 时，对一切 $x$ 有 $x^2=e$，所以 $G$ 交换。
-        - 【依据】G-07（全为二阶元必交换）。
+        - 【依据】G-07（平方恒等必交换）。
     7. $G\cong\mathbb Z_2^n$。
         - 【依据】F-21（满足 $x^2=e$ 的有限交换群同构于 $\mathbb Z_2^n$）。
 
-- **隐藏胶水与易错点：** "⇐"本质上依赖 Cauchy，而 Cauchy 需要有限性。对无限群，教材常直接把"每个元素的阶都是 $p$ 的方幂"取作 $p$-群的定义，此时它与"阶为 $p^n$"不再等价。
-- **条件边界与最小反例：** 删"有限" → $\bigoplus_{i\in\mathbb N}\mathbb Z_p$（或 Prüfer 群 $\mathbb Z(p^\infty)$）：每个非零元的阶都是 $p$（或 $p$ 的方幂），但群是无限的，不可能有 $\lvert G\rvert=p^n$。
+- **隐藏胶水与易错点：**
+  - ① "⇐"本质上依赖 Cauchy，而 Cauchy 需要有限性。对无限群，教材常直接把"每个元素的阶都是 $p$ 的方幂"取作 $p$-群的定义，此时它与"阶为 $p^n$"不再等价。
+  - ② 由 $p$-元素**生成** $\not\Rightarrow$ 每个元素都是 $p$-元素：$S_3=\langle(12),(23)\rangle$，两个生成元都是 2 阶，但 $(12)(23)=(123)$ 是 3 阶元，所以 $S_3$ 不是 2-群。本引理的条件是"**每个**元素的阶都是 $p$ 的方幂"。
+- **条件边界与典型反例：** 删"有限" → $\bigoplus_{i\in\mathbb N}\mathbb Z_p$（或 Prüfer 群 $\mathbb Z(p^\infty)$）：每个非零元的阶都是 $p$（或 $p$ 的方幂），但群是无限的，不可能有 $\lvert G\rvert=p^n$。
 - **来源溯源：** 题 (3)。
 
 ### [ADD] G-20 [商群拉回] 与指数互素的元素必落入正规子群
@@ -245,7 +247,7 @@
   - ① 推论 1 要证双向包含。"$\subseteq$"只是阶数比较：$p\nmid[G:N]$ ⇒ $\lvert N\rvert_p=\lvert G\rvert_p$，这一方向不需要 $N$ 正规。"$\supseteq$"才要用本引理把 $P\in\mathrm{Syl}_p(G)$ 塞进 $N$。
   - ② 子群版本逐元素套用即可：$h\in H\Rightarrow\operatorname{ord}(h)\mid\lvert H\rvert$。
   - ③ 推论 2：任一 $\lvert N\rvert$ 阶子群 $K$ 满足 $\gcd(\lvert K\rvert,[G:N])=1$，所以 $K\le N$，从而 $K=N$；而自同构保持子群的阶，故 $N$ 特征。
-- **条件边界与最小反例：**
+- **条件边界与典型反例：**
   - 删"$N\trianglelefteq G$" → $S_3$，$N=\langle(12)\rangle$（指数 3），$x=(13)$：$\gcd(2,3)=1$ 但 $x\notin N$。此时 $\mathrm{Syl}_2(N)=\{N\}\subsetneq\mathrm{Syl}_2(S_3)$。
   - 删"互素" → $V_4=\langle a\rangle\times\langle b\rangle$，$N=\langle a\rangle$，$x=b$：$\gcd(2,2)=2$，$b\notin N$。
 - **来源溯源：** 题 (8)(a)(b)。
@@ -288,9 +290,10 @@
   - ① 共轭元 $n$ 必须取自 $N$（用的是 $N$ 的 Sylow 第二定理）。如果在 $G$ 中共轭，结论就变成平凡的。
   - ② $N$ 正规保证 $N\,N_G(P)$ 是子群，且 $N\,N_G(P)=N_G(P)\,N$。
   - ③ 指数等式由 G-08 的乘积公式读出：$N\cap N_G(P)=N_N(P)$。
-- **条件边界与最小反例：**
+- **条件边界与典型反例：**
   - 删"$N\trianglelefteq G$" → $S_3$，$N=P=\langle(12)\rangle$：$N_G(P)=P$，$N\,N_G(P)=P\neq S_3$。
   - 删"$P$ 是 $N$ 的 Sylow 子群"（只假设是 $p$-子群）→ $A_4$，$N=V_4$，$P=\langle(12)(34)\rangle$：$N_{A_4}(P)=V_4$，$N\,N_G(P)=V_4\neq A_4$。
+  - 同一条件的 8 阶例子 → $D_4$，$N=\langle r^2,s\rangle$（指数 2，正规，4 阶），$P=\langle s\rangle$（2 阶，不是 $N$ 的 Sylow 2-子群）：$N_G(P)=C_G(s)=\{e,r^2,s,r^2s\}=N$，所以 $N\,N_G(P)=N\neq D_4$。这个例子与 G-03、G-22 共用 $D_4$。
 - **来源溯源：** 题 (8)(c)。
 
 ### [ADD] G-22 [证正规] Sylow 正规化子自正规化
@@ -329,11 +332,22 @@
     10. 若 $H\trianglelefteq G$ 且 $N_G(P)\le H$，则 $G=N_G(H)=H$。
         - 【依据】F-09（$H\trianglelefteq G\iff N_G(H)=G$）；第 8 步。
 
+    **另证主命题（G-03 路线）**（记 $M=N_G(P)$，$K=N_G(M)$）
+
+    11. $P\in\mathrm{Syl}_p(M)$，$P\trianglelefteq M$，且 $M\trianglelefteq K$。
+        - 【依据】第 1 步；F-09（$H\trianglelefteq N_G(H)$），取 $H=M$。
+    12. $P$ 是 $M$ 中唯一的 $\lvert P\rvert$ 阶子群，所以 $P\operatorname{char}M$。
+        - 【依据】F-11（Sylow 子群正规 $\iff$ 唯一），在 $M$ 中使用；Sylow 子群的定义（$M$ 的 $\lvert P\rvert$ 阶子群都是 $M$ 的 Sylow $p$-子群）；F-15（唯一的 $k$ 阶子群是特征子群）。
+    13. $P\trianglelefteq K$。
+        - 【依据】G-03（特征子群在正规子群中 ⇒ 在全群中正规），由第 11、12 步。
+    14. $K\le N_G(P)=M$；又 $M\le K$，所以 $N_G(N_G(P))=N_G(P)$。
+        - 【依据】第 13 步与正规化子的定义（$K$ 中每个元素都正规化 $P$）；F-09（$H\le N_G(H)$），取 $H=M$。
+
 - **隐藏胶水与易错点：**
   - ① "正规 Sylow ⇒ 唯一 Sylow"来自所有 Sylow 子群彼此共轭。
-  - ② 推论也可以走 G-03：$P$ 是 $M$ 唯一的 Sylow 子群 ⇒ $P\operatorname{char}M$，又 $M\trianglelefteq G$，所以 $P\trianglelefteq G$。这条路只能得到推论，得不到自正规化。
+  - ② 自正规化也可以走 G-03（第 11–14 步）：$P\operatorname{char}M$，而 $M$ 在 $N_G(M)$ 中正规，所以 $P\trianglelefteq N_G(M)$，即 $N_G(M)\le N_G(P)=M$。推论是它的特例（$M\trianglelefteq G$ 时直接得 $P\trianglelefteq G$）。由此得到一个可复用的套路：要证 $M$ 自正规化，就在 $M$ 中找一个特征子群 $P$，使 $N_G(P)=M$。
   - ③ 一般形中要先验证 $P$ 仍是 $H$ 的 Sylow 子群：$P\le H\le G$ 且 $\lvert P\rvert=\lvert G\rvert_p$。
-- **条件边界与最小反例：** 删"$P$ 为 Sylow 子群"（只假设是 $p$-子群）→ $D_4$，$P=\langle s\rangle$：$N_G(P)=\langle r^2,s\rangle$ 指数为 2，故正规；但 $P\ntrianglelefteq D_4$，且 $N_G(N_G(P))=D_4\neq N_G(P)$。
+- **条件边界与典型反例：** 删"$P$ 为 Sylow 子群"（只假设是 $p$-子群）→ $D_4$，$P=\langle s\rangle$：$N_G(P)=\langle r^2,s\rangle$ 指数为 2，故正规；但 $P\ntrianglelefteq D_4$，且 $N_G(N_G(P))=D_4\neq N_G(P)$。
 - **来源溯源：** 题 (7)；一般形与题 (8)(c) 联动。
 
 ### [ADD] G-23 [小阶群分类] $2p$ 阶群只有两种
@@ -382,7 +396,7 @@
   - ① 要说明 $G=\{a^ib^j:0\le i<p,\ j\in\{0,1\}\}$，且这 $2p$ 个元素互异：$b\notin\langle a\rangle$，因为奇数阶群中没有 2 阶元。
   - ② "乘法表相同"需要写出 $a^ib^j\cdot a^kb^l=a^{i+(-1)^jk}b^{j+l}$，由此 $a^ib^j\mapsto r^is^j$ 是同构。
   - ③ $k^2\equiv1\Rightarrow k\equiv\pm1$ 用到 $p$ 是素数（$\mathbb Z_p$ 无零因子）。
-- **条件边界与最小反例：**
+- **条件边界与典型反例：**
   - 删"$p$ 为素数"，取 $2\cdot9=18$ → $\mathbb Z_3\times\mathbb Z_6$ 与 $\mathbb Z_3\times S_3$ 都既不是 $\mathbb Z_{18}$ 也不是 $D_9$。
   - $k^2\equiv1$ 的多余根：模 $15$ 有 $k=4$，得 $\mathbb Z_{15}\rtimes_4\mathbb Z_2\cong\mathbb Z_3\times D_5$（30 阶），既不是 $\mathbb Z_{30}$ 也不是 $D_{15}$。
 - **来源溯源：** 题 (9)。
@@ -429,7 +443,8 @@
   - ① 列举时用 G-10：$\operatorname{ord}(a,b)=\operatorname{lcm}$。它等于 $p^k$ ⟺ 至少一个分量的阶恰为 $p^k$，其余分量的阶整除 $p^k$；并不是"每个分量的阶都是 $p^k$"。
   - ② 一般的 $d$ 不能只做一次差分，需要对 $d$ 的因子做容斥（Möbius 反演）。
   - ③ 求 $d$ 阶**循环子群**的个数时，要除以 $\varphi(d)$。
-- **条件边界与最小反例：**
+  - ④ 公式 3 的数值相减只对有限群有意义。无限群中改用集合差：$\{x:\operatorname{ord}x=p^k\}=\{x:x^{p^k}=e\}\setminus\{x:x^{p^{k-1}}=e\}$。例：$\bigoplus_{\mathbb N}\mathbb Z_p$ 中 $S(p)=S(p^2)=\aleph_0$，但 $p^2$ 阶元个数为 0，不能写成 $\aleph_0-\aleph_0$。
+- **条件边界与典型反例：**
   - 删"素数幂" → $\mathbb Z_6$ 中取 $d=6$：$S(6)-S(3)=6-3=3$，但 6 阶元只有 $\varphi(6)=2$ 个（多算了 2 阶元 $3$）；正确算法是 $S(6)-S(3)-S(2)+S(1)=2$。
   - 公式 1 删"循环" → $V_4$ 中 $S(2)=4\neq\gcd(2,4)=2$。
 - **来源溯源：** 题 (11)。
@@ -487,9 +502,10 @@
   - ① "循环群的同态像仍循环"（生成元映到生成元）是证明"不循环"的通用武器：只要找到一个不循环的商，例如 $\mathbb Z\oplus\mathbb Z\twoheadrightarrow\mathbb Z_2\oplus\mathbb Z_2$。
   - ② 无限情形不能比较阶数，要用"$\mathbb Z$ 的两个非零子群交非零"，或用"$\mathbb Z$ 无挠"排除 $\mathbb Z\times$（有限群）。
   - ③ 方向 ⇒ 中"各因子循环"对任意群成立，"阶互素"只对有限因子有意义。
-- **条件边界与最小反例：**
+- **条件边界与典型反例：**
   - 删"阶互素" → $V_4=\mathbb Z_2\times\mathbb Z_2$ 不循环。
-  - 删"有限" → $\mathbb Z\times\mathbb Z_2$：两个因子都循环，但有非零挠元 $(0,1)$，而 $\mathbb Z$ 无挠；$\mathbb Z\oplus\mathbb Z$（题 12）同理不循环。
+  - 删"有限" → $\mathbb Z\times\mathbb Z_2$：两个因子都循环，但有非零挠元 $(0,1)$，而 $\mathbb Z$ 无挠，所以不循环。
+  - 删"有限" → $\mathbb Z\oplus\mathbb Z$（题 12）：它本身无挠，挠元论证不适用。改用第 5、6 步（$\mathbb Z\times0$ 与 $0\times\mathbb Z$ 是两个交平凡的非零子群，而 $\mathbb Z$ 中任两个非零子群交非零），或用非循环的商 $\mathbb Z\oplus\mathbb Z\twoheadrightarrow\mathbb Z_2\oplus\mathbb Z_2$，或直接反设一个生成元推出矛盾（附录题 12）。
 - **来源溯源：** 旧 G-10 + 题 (11)(12)。
 
 ### [UPGRADE] G-11（替换旧 G-11）[证交换/证循环] Sylow 全正规 ⇒ Sylow 内直积；阶型判据
@@ -549,9 +565,9 @@
 
 - **隐藏胶水与易错点：**
   - ① 若干正规子群之积仍是正规子群；阶互素的子群交平凡（Lagrange）。
-  - ② 列 $n_p$ 候选时必须穷举 $m$ 的**所有**因子。$p^2q$ 型中 $n_q=p^2$ 这一支最容易漏，它额外对应 $q\mid p+1$：例如 $A_4$ 有 $n_3=4$；75 阶非交换群 $(\mathbb Z_5\times\mathbb Z_5)\rtimes\mathbb Z_3$ 有 $n_3=25$。
+  - ② 列 $n_p$ 候选时必须穷举 $m$ 的**所有**因子。$p^2q$ 型中 $n_q=p^2$ 这一支最容易漏。$n_q=p$ 只在 $q\mid p-1$ 时可能；$n_q=p^2$ 只要求 $q\mid p^2-1=(p-1)(p+1)$，即 $q\mid p-1$ **或** $q\mid p+1$。其中 $q\mid p+1$ 是只有 $n_q=p^2$ 这一支才可能出现的情形（例如 $A_4$ 有 $n_3=4$，$3\mid2+1$；75 阶非交换群 $(\mathbb Z_5\times\mathbb Z_5)\rtimes\mathbb Z_3$ 有 $n_3=25$，$3\mid5+1$），但 $n_q=p^2$ 并不推出 $q\mid p+1$：147 阶群 $\mathbb F_7^2\rtimes C_3$（生成元作用为数乘 $2$，$2^3\equiv1\pmod7$）有 $n_3=49$，而 $3\mid7-1$、$3\nmid7+1$。所以这里应检查的是 $q\nmid p^2-1$ 整体。
   - ③ 阶型 2 只能推出交换，推不出循环。
-- **条件边界与最小反例：**
+- **条件边界与典型反例：**
   - 删"Sylow 全正规" → $S_3$：Sylow 子群 $\mathbb Z_2$、$\mathbb Z_3$ 都循环，但 $n_2=3$，$S_3$ 非交换。
   - 阶型 2 删"$q\nmid p^2-1$" → $\lvert G\rvert=18=3^2\cdot2$，$D_9$ 有 $n_2=9$，非交换。
   - 阶型 2 删"$p\nmid q-1$" → $\lvert G\rvert=20=2^2\cdot5$，$D_{10}$ 有 $n_2=5$，非交换。
@@ -564,7 +580,11 @@
 
 ### [PATCH] G-02 指标阶乘判别法
 - **新触发信号（Sylow 版）：** 若 $n_p>1$ 且 $\lvert G\rvert\nmid n_p!$，则 $G$ 非单。取 $H=N_G(P)$，则 $[G:H]=n_p$，G-02 给出的非平凡正规子群 $K$ 满足 $K\le H\subsetneq G$。等价写法：$G$ 共轭作用于 $\mathrm{Syl}_p(G)$，得 $G\to S_{n_p}$；作用传递 ⇒ 像非平凡 ⇒ 核是真子群；$\lvert G\rvert\nmid n_p!$ ⇒ 核非平凡。适用的阶：$24$（$n_2\in\{1,3\}$）、$36$（$n_3\in\{1,4\}$）、$48$（$n_2\in\{1,3\}$）。
-- **易漏细节：** 证"非单"要同时验证核**非平凡**（来自 $\lvert G\rvert\nmid n!$）和核是**真子群**（来自 $K\le H\neq G$，即 $n_p>1$）。$n_p=1$ 的分支要另外说明 $P$ 是真的非平凡正规子群，这需要 $\lvert G\rvert$ 不是 $p$ 的方幂；若是 $p$ 的方幂，改用 G-16。
+- **易漏细节：** 证"非单"要同时验证核**非平凡**（来自 $\lvert G\rvert\nmid n!$）和核是**真子群**（来自 $K\le H\neq G$，即 $n_p>1$）。$n_p=1$ 的分支要另外说明 $P$ 是真的非平凡正规子群，这需要 $p\mid\lvert G\rvert$（否则 $P=\{e\}$）且 $\lvert G\rvert$ 不是 $p$ 的方幂。完整分支（设 $p\mid\lvert G\rvert$）：
+  - $n_p=1$，$\lvert G\rvert$ 不是 $p$ 的方幂 ⇒ $P$ 是非平凡真正规子群；
+  - $\lvert G\rvert=p^a$，$a\ge2$ ⇒ 由 G-16 取 $p$ 阶正规子群；
+  - $\lvert G\rvert=p$ ⇒ $G\cong\mathbb Z_p$ 是单群（G-16 只给出 $\{e\}$ 与 $G$），不能断言非单；
+  - $n_p>1$ 且 $\lvert G\rvert\nmid n_p!$ ⇒ 用下面的 Sylow 版。
 - **更锐利反例：** 条件 $\lvert G\rvert\nmid n_p!$ 不能删 → $A_5$：$n_5=6$，$60\mid720$，而 $A_5$ 是单群。
 
 - **详细证明：**
@@ -580,7 +600,7 @@
 
     **$n_p=1$ 的分支**
 
-    4. 若 $n_p=1$，则 $P\trianglelefteq G$；$P\neq\{e\}$；当 $\lvert G\rvert$ 不是 $p$ 的方幂时 $P\neq G$。所以 $P$ 是非平凡真正规子群。
+    4. 设 $p\mid\lvert G\rvert$。若 $n_p=1$，则 $P\trianglelefteq G$；$P\neq\{e\}$；当 $\lvert G\rvert$ 不是 $p$ 的方幂时 $P\neq G$。所以 $P$ 是非平凡真正规子群。
         - 【依据】F-11（$n_p=1\iff$ Sylow 子群正规）；Sylow 子群的定义（$\lvert P\rvert$ 是 $\lvert G\rvert$ 的 $p$-部分，$p\mid\lvert G\rvert$ 时大于 1，$\lvert G\rvert$ 不是 $p$ 的方幂时小于 $\lvert G\rvert$）。
 
     **适用阶**
@@ -660,11 +680,11 @@
 - $A_5$：$n_5=6$ 且 $60\mid6!$，是 G-02 的 Sylow 版失效时的单群。
 - $\mathbb Z_2\times\mathbb Z_4$：同构的子群，商不同构（G-08）。
 - $\mathbb Z_{15}\rtimes_4\mathbb Z_2\cong\mathbb Z_3\times D_5$（30 阶）：$k^2\equiv1\pmod n$ 有 $\pm1$ 以外的根（G-23）。
-- $\bigoplus_{\mathbb N}\mathbb Z_p$：元素全为 $p$ 阶的无限群（G-19）。
+- $\bigoplus_{\mathbb N}\mathbb Z_p$：每个非单位元的阶都是 $p$ 的无限群（G-19）；$S(p)=S(p^2)=\aleph_0$，G-24 的差分公式在无限群中失效。
 - 既有条目追加用途：
   - $A_4$：没有指数 2 子群（G-17）；$n_3=4=p^2$ 支（G-11）；取 $N=V_4$、$P=\langle(12)(34)\rangle$ 时 Frattini 失效（G-21）。
   - $S_3$：$\langle(12)\rangle$ 不正规，导致 G-20、G-21 失效。
-  - $D_4$：$\langle s\rangle$ 不是 Sylow 子群，自正规化不成立（G-22）。
+  - $D_4$：$\langle s\rangle$ 不是 Sylow 子群，自正规化不成立（G-22）；$N=\langle r^2,s\rangle$、$P=\langle s\rangle$ 时 Frattini 失效（G-21）；$p=q=2$ 时两个算术条件都成立而 $D_4$ 非交换，说明 G-11 的 $p^2q$ 型必须要求 $p\neq q$。
 
 ---
 
