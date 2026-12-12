@@ -7,10 +7,11 @@
 
 **可以直接引用、不再证明的内容**（引用时附一句内容）：
 
-- **定义**：群、子群、陪集、正规子群（对一切 $g$ 有 $gHg^{-1}=H$；只验证 $gHg^{-1}\subseteq H$ 对一切 $g$ 成立也够，因为对 $g^{-1}$ 使用它就得到反包含）、商群（运算 $(xN)(yN)=xyN$）、同态与同构（同构 = 保持乘法的双射）、群作用、轨道与稳定化子、正规化子 $N_G(H)=\{g:gHg^{-1}=H\}$、中心与中心化子、元素的阶（使 $x^n=e$ 的最小正整数 $n$）、Sylow $p$-子群（阶等于 $\lvert G\rvert$ 的 $p$-部分的子群）、外直积（逐分量运算）、内直积（$H,K\trianglelefteq G$，$H\cap K=\{e\}$，$HK=G$）、单群（没有非平凡真正规子群）。
+- **定义**：群、子群、陪集、正规子群（对一切 $g$ 有 $gHg^{-1}=H$；只验证 $gHg^{-1}\subseteq H$ 对一切 $g$ 成立也够，因为对 $g^{-1}$ 使用它就得到反包含）、商群（运算 $(xN)(yN)=xyN$）、同态与同构（同构 = 保持乘法的双射）、群作用、轨道与稳定化子、正规化子 $N_G(H)=\{g:gHg^{-1}=H\}$、中心与中心化子、元素的阶（使 $x^n=e$ 的最小正整数 $n$）、Sylow $p$-子群（阶等于 $\lvert G\rvert$ 的 $p$-部分的子群）、外直积（逐分量运算）、内直积（$H,K\trianglelefteq G$，$H\cap K=\{e\}$，$HK=G$）、单群（没有非平凡真正规子群）、特征子群（在 $G$ 的一切自同构下不变的子群，记作 $K\operatorname{char}G$）、交错群 $A_n=\ker\mathrm{sgn}$、二面体群 $D_p$（正 $p$ 边形的对称群：由旋转 $r$ 与反射 $s$ 生成，$\operatorname{ord}r=p$，$\operatorname{ord}s=2$，$srs^{-1}=r^{-1}$，$2p$ 个元素 $r^is^j$（$0\le i<p$，$j\in\{0,1\}$）互不相同）。
 - **定义级常用事实**：子群判别法（非空且对 $xy^{-1}$ 封闭）；子群之交是子群；陪集划分（左陪集两两相等或不交、并起来是 $G$，每个陪集含 $\lvert H\rvert$ 个元素；右陪集同样成立）；陪集相等的判别（$aH=bH\iff a^{-1}b\in H$）；同态的核是正规子群、同态像是子群；同态单射 $\iff$ 核平凡；轨道划分（作用的轨道两两不交、并起来是整个集合）；交换群的子群都正规；消去律；指数律（$x^{m+n}=x^mx^n$，$(x^m)^n=x^{mn}$）。
 - **初等数论**：带余除法；Euclid 引理（$a\mid bc$ 且 $\gcd(a,b)=1$ ⇒ $a\mid c$）；算术基本定理（特别地，$p^n$ 的正因子只有 $p^j$，$0\le j\le n$）；$\gcd$、$\operatorname{lcm}$ 的基本性质（公倍数恰为 $\operatorname{lcm}$ 的倍数，$\gcd(m,n)=1\Rightarrow\operatorname{lcm}(m,n)=mn$）。
-- **具名定理**：Lagrange 定理（有限群中 $\lvert G\rvert=\lvert H\rvert[G:H]$）；第一同构定理（满同态 $\varphi:G\to H$ ⇒ $G/\ker\varphi\cong H$）；轨道-稳定化子定理（轨道长 $=[G:\operatorname{Stab}]$）；类方程；Cauchy 定理（素数 $p$ 整除 $\lvert G\rvert$ ⇒ $G$ 有 $p$ 阶元）；Sylow 第一定理（Sylow $p$-子群存在）；Sylow 第二定理（任意两个 Sylow $p$-子群共轭）；Sylow 第三定理（$\lvert G\rvert=p^am$，$p\nmid m$ ⇒ $n_p\mid m$ 且 $n_p\equiv1\pmod p$）；置换奇偶性定理（$\mathrm{sgn}$ 是同态，对换的符号为 $-1$）。
+- **线性代数**：有限维向量空间有基；域 $F$ 上的 $n$ 维向量空间同构于 $F^n$。
+- **具名定理**：Lagrange 定理（有限群中 $\lvert G\rvert=\lvert H\rvert[G:H]$）；第一同构定理（满同态 $\varphi:G\to H$ ⇒ $G/\ker\varphi\cong H$）；轨道-稳定化子定理（轨道长 $=[G:\operatorname{Stab}]$）；类方程；Cauchy 定理（素数 $p$ 整除 $\lvert G\rvert$ ⇒ $G$ 有 $p$ 阶元）；Sylow 第一定理（Sylow $p$-子群存在）；Sylow 第二定理（任意两个 Sylow $p$-子群共轭；每个 $p$-子群都含于某个 Sylow $p$-子群）；Sylow 第三定理（$\lvert G\rvert=p^am$，$p\nmid m$ ⇒ $n_p\mid m$ 且 $n_p\equiv1\pmod p$）；置换奇偶性定理（$\mathrm{sgn}$ 是同态，对换的符号为 $-1$）。
 
 **基础事实 F-xx**：上面没有列出、但证明中要用的小事实，下面逐条给出逐步证明。F-k 的证明只引用上面的内容和编号小于 k 的 F，所以没有循环论证。
 
@@ -218,6 +219,111 @@
 4. $\psi$ 是单射；又 $\lvert\mathbb Z_n\rvert=\lvert G\rvert=n$，所以 $\psi$ 是双射，从而是同构。
     - 【依据】F-01（$g^k=g^{k'}\Rightarrow k\equiv k'\pmod n$）；有限集之间、两边等大的单射是双射；同构的定义。
 
+### F-15 同构保持元素的阶与子群的阶
+**命题：** 设 $\varphi:G\to G'$ 是同构。(i) $\operatorname{ord}\varphi(x)=\operatorname{ord}x$（含阶无限的情形）。(ii) 若 $H\le G$，则 $\varphi(H)\le G'$ 且 $\lvert\varphi(H)\rvert=\lvert H\rvert$。(iii) 若 $H$ 是 $G$ 中唯一的 $k$ 阶子群，则 $H\operatorname{char}G$。
+
+**证明：**
+1. 对正整数 $m$：$\varphi(x)^m=\varphi(x^m)$。
+    - 【依据】$\varphi$ 是同态，对 $m$ 归纳。
+2. $\varphi(x)^m=e'\iff x^m=e$。
+    - 【依据】第 1 步；$\varphi$ 是单射且 $\varphi(e)=e'$。
+3. $\operatorname{ord}\varphi(x)=\operatorname{ord}x$。
+    - 【依据】第 2 步：两者"使幂等于单位元的正整数"构成同一个集合，最小元相同；集合为空时两者的阶都无限（阶的定义）。
+4. $\varphi(H)$ 是子群，且 $\lvert\varphi(H)\rvert=\lvert H\rvert$。
+    - 【依据】同态像是子群；$\varphi$ 是单射。
+5. 若 $H$ 是唯一的 $k$ 阶子群，则对 $G$ 的任一自同构 $\sigma$，$\sigma(H)$ 也是 $k$ 阶子群，所以 $\sigma(H)=H$，$H\operatorname{char}G$。
+    - 【依据】第 4 步（自同构是 $G\to G$ 的同构）；特征子群的定义。
+
+### F-16 正规子群与子群之积
+**命题：** (i) $N\trianglelefteq G$、$H\le G$ ⇒ $NH=HN$，且 $NH\le G$。(ii) $H,K\trianglelefteq G$ ⇒ $HK\trianglelefteq G$。
+
+**证明：**
+1. 对 $h\in H$、$n\in N$：$hn=(hnh^{-1})h\in NH$，所以 $HN\subseteq NH$。
+    - 【依据】$hnh^{-1}\in N$（$N$ 正规）。
+2. $nh=h(h^{-1}nh)\in HN$，所以 $NH\subseteq HN$。
+    - 【依据】$h^{-1}nh\in N$（$N$ 正规）。
+3. 对 $n_1h_1,n_2h_2\in NH$：$(n_1h_1)(n_2h_2)^{-1}=n_1(h_1h_2^{-1})n_2^{-1}$。
+    - 【依据】$(xy)^{-1}=y^{-1}x^{-1}$。
+4. $(h_1h_2^{-1})n_2^{-1}\in HN=NH$，记为 $n_3h_3$，则第 3 步的元素等于 $(n_1n_3)h_3\in NH$。
+    - 【依据】第 1、2 步（$HN=NH$）；$N$ 对乘法封闭。
+5. $NH\le G$。
+    - 【依据】子群判别法（$NH$ 非空且对 $xy^{-1}$ 封闭）；第 3、4 步。
+6. 若 $H,K\trianglelefteq G$，则 $HK\le G$，且 $g(hk)g^{-1}=(ghg^{-1})(gkg^{-1})\in HK$，所以 $HK\trianglelefteq G$。
+    - 【依据】第 5 步（取 $N=H$，子群取 $K$）；在 $h$ 与 $k$ 之间插入 $g^{-1}g$；$H,K$ 正规；正规子群的定义（只验证包含即可）。
+
+### F-17 循环群的子群与同态像都循环
+**命题：** 设 $G=\langle g\rangle$。(i) $G$ 的每个子群都是循环群。(ii) 若 $\varphi:G\to G'$ 是同态，则 $\varphi(G)=\langle\varphi(g)\rangle$；特别地，商群 $G/N=\langle gN\rangle$。
+
+**证明：**
+1. 若 $H=\{e\}$，则 $H=\langle e\rangle$ 循环。
+    - 【依据】循环群的定义。
+2. 若 $H\neq\{e\}$，则有 $k\neq0$ 使 $g^k\in H$，从而 $g^{-k}\in H$；于是集合 $\{m>0:g^m\in H\}$ 非空，取其最小元 $m$。
+    - 【依据】$H$ 中元素都是 $g$ 的幂（$G=\langle g\rangle$）；$H$ 对逆封闭；正整数集合的良序性。
+3. 任取 $g^k\in H$，写 $k=qm+r$，$0\le r<m$，则 $g^r=g^k(g^m)^{-q}\in H$，所以 $r=0$。
+    - 【依据】带余除法；$H$ 对乘法与逆封闭；$m$ 的最小性。
+4. $H=\langle g^m\rangle$，循环。
+    - 【依据】第 3 步给出 $H\subseteq\langle g^m\rangle$；$g^m\in H$ 给出反包含。
+5. $\varphi(G)$ 中每个元素 $\varphi(g^k)=\varphi(g)^k$，所以 $\varphi(G)=\langle\varphi(g)\rangle$。
+    - 【依据】同态保持幂（对 $k\ge0$ 归纳，负幂用 $\varphi(x^{-1})=\varphi(x)^{-1}$）。
+6. $G/N$ 是满同态 $\pi(x)=xN$ 的像，所以 $G/N=\langle gN\rangle$。
+    - 【依据】商群运算 $(xN)(yN)=xyN$ 说明 $\pi$ 是满同态；第 5 步。
+
+### F-18 无限循环群与 $\mathbb Z$ 的子群
+**命题：** (i) $\mathbb Z$ 的子群都形如 $m\mathbb Z$（$m\ge0$）。(ii) 无限循环群 $G=\langle g\rangle$ 同构于 $\mathbb Z$。(iii) $m,n\neq0$ 时 $m\mathbb Z\cap n\mathbb Z\neq\{0\}$。
+
+**证明：**
+1. $\mathbb Z=\langle1\rangle$，所以每个子群都是某个 $\langle m\rangle=m\mathbb Z$，且可取 $m\ge0$。
+    - 【依据】F-17（循环群的子群循环）；$\langle m\rangle=\langle-m\rangle$。
+2. $\psi:\mathbb Z\to G$，$\psi(k)=g^k$ 是满同态。
+    - 【依据】指数律；$G=\langle g\rangle=\{g^k:k\in\mathbb Z\}$。
+3. $\psi$ 是单射：若 $g^k=g^{k'}$ 而 $k\neq k'$，则 $g^{\lvert k-k'\rvert}=e$，$g$ 的阶有限，于是 $\langle g\rangle$ 有限，矛盾。
+    - 【依据】F-01（阶为 $n$ 时 $\lvert\langle g\rangle\rvert=n$）；$G$ 无限。
+4. $\psi$ 是同构，$G\cong\mathbb Z$。
+    - 【依据】第 2、3 步；同构的定义。
+5. $m,n\neq0$ 时 $mn\in m\mathbb Z\cap n\mathbb Z$，且 $mn\neq0$。
+    - 【依据】$mn=n\cdot m=m\cdot n$；$\mathbb Z$ 中没有零因子。
+
+### F-19 轮换的符号
+**命题：** $m$-轮换 $(a_1\,a_2\,\cdots\,a_m)=(a_1\,a_m)(a_1\,a_{m-1})\cdots(a_1\,a_2)$（置换从右往左合成），所以 $\mathrm{sgn}(a_1\,\cdots\,a_m)=(-1)^{m-1}$。
+
+**证明：**
+1. 右边把 $a_1\mapsto a_2$：只有最右的 $(a_1\,a_2)$ 移动 $a_1$，把它送到 $a_2$，其后的 $(a_1\,a_j)$（$j\ge3$）不动 $a_2$。
+    - 【依据】逐点计算。
+2. 对 $2\le i\le m-1$，右边把 $a_i\mapsto a_{i+1}$：$(a_1\,a_i)$ 把 $a_i$ 送到 $a_1$，紧接着 $(a_1\,a_{i+1})$ 把 $a_1$ 送到 $a_{i+1}$，其余对换不动这些点。
+    - 【依据】逐点计算。
+3. 右边把 $a_m\mapsto a_1$（只有最左的 $(a_1\,a_m)$ 移动 $a_m$），其余点都不动。所以两边相等。
+    - 【依据】逐点计算；第 1、2 步。
+4. $\mathrm{sgn}(a_1\,\cdots\,a_m)=(-1)^{m-1}$。
+    - 【依据】置换奇偶性定理（$\mathrm{sgn}$ 是同态，对换的符号为 $-1$）；第 3 步中共 $m-1$ 个对换。
+
+### F-20 左正则表示中 $\lambda_g$ 的轮换型
+**命题：** 设 $G$ 有限，$g\in G$，$\operatorname{ord}g=m$。则 $\lambda_g(x)=gx$ 是 $\lvert G\rvert/m$ 个互不相交的 $m$-轮换之积，$\mathrm{sgn}(\lambda_g)=(-1)^{(m-1)\lvert G\rvert/m}$（对 $G$ 的元素编号后计算）。
+
+**证明：**
+1. $\langle g\rangle$ 以左乘作用于 $G$，$x$ 的轨道是 $\langle g\rangle x=\{x,gx,\dots,g^{m-1}x\}$。
+    - 【依据】F-01（$\langle g\rangle=\{e,g,\dots,g^{m-1}\}$）；轨道的定义。
+2. 每条轨道恰有 $m$ 个元素。
+    - 【依据】$e,g,\dots,g^{m-1}$ 互不相同（F-01）；右乘 $x$ 是单射（消去律）。
+3. 轨道共 $\lvert G\rvert/m$ 条。
+    - 【依据】轨道划分；第 2 步。
+4. 在轨道 $\{x,gx,\dots,g^{m-1}x\}$ 上，$\lambda_g$ 是 $m$-轮换 $(x\ gx\ \cdots\ g^{m-1}x)$。
+    - 【依据】$\lambda_g(g^ix)=g^{i+1}x$；$\lambda_g(g^{m-1}x)=g^mx=x$（$g^m=e$）。
+5. $\lambda_g$ 是这 $\lvert G\rvert/m$ 个不交 $m$-轮换之积。
+    - 【依据】第 3、4 步；不交轮换各自只移动自己轨道里的点。
+6. $\mathrm{sgn}(\lambda_g)=(-1)^{(m-1)\lvert G\rvert/m}$。
+    - 【依据】F-19（$m$-轮换的符号为 $(-1)^{m-1}$）；置换奇偶性定理（$\mathrm{sgn}$ 是同态）；第 5 步。
+
+### F-21 满足 $x^2=e$ 的有限交换群
+**命题：** 设 $G$ 是有限交换群，且对一切 $x\in G$ 有 $x^2=e$，则 $G\cong\mathbb Z_2^n$，其中 $\lvert G\rvert=2^n$。
+
+**证明：**
+1. 把 $G$ 写成加法，则对一切 $x$ 有 $2x=0$。规定 $\mathbb F_2=\{0,1\}$ 的数乘 $0\cdot x=0$、$1\cdot x=x$，则 $G$ 是 $\mathbb F_2$-向量空间。
+    - 【依据】逐条验证向量空间公理：加法交换来自 $G$ 交换；$(a+b)x=ax+bx$ 只有 $a=b=1$ 时非平凡，此时左边 $=0\cdot x=0$，右边 $=2x=0$；其余公理直接验证。
+2. $G$ 是有限维的，所以作为向量空间 $G\cong\mathbb F_2^n$，$\lvert G\rvert=2^n$。
+    - 【依据】$G$ 有限，所以有限维；线性代数（有限维向量空间有基；$n$ 维 $F$-空间同构于 $F^n$）。
+3. 这个向量空间同构保持加法，所以也是群同构 $G\cong\mathbb Z_2^n$。
+    - 【依据】$\mathbb F_2^n$ 的加法就是 $\mathbb Z_2^n$ 的逐分量加法；同构的定义。
+
 ---
 
 ## 第二部分：库引理逐步版（用作依据的 G 编号）
@@ -319,3 +425,36 @@
     - 【依据】中心的定义。
 7. 若 $\lvert Z(G)\rvert=p$，则 $\lvert G/Z(G)\rvert=p$，$G/Z(G)$ 循环，由 (a) 得 $G$ 交换。
     - 【依据】Lagrange；F-05（素数阶群循环）；第 1–4 步（取 $H=Z(G)$）。
+
+### G-07 全为二阶元必交换
+**命题：** 若对一切 $x\in G$ 有 $x^2=e$，则 $G$ 交换。
+
+**证明：**
+1. 对一切 $x$：$x^{-1}=x$。
+    - 【依据】$x^2=e$ 两边左乘 $x^{-1}$。
+2. 对一切 $x,y$：$xy=(xy)^{-1}=y^{-1}x^{-1}=yx$。
+    - 【依据】第 1 步分别用于 $xy$、$y$、$x$；$(xy)^{-1}=y^{-1}x^{-1}$。
+
+### G-03 特征子群传递正规性
+**命题：** 若 $K\operatorname{char}H$ 且 $H\trianglelefteq G$，则 $K\trianglelefteq G$。
+
+**证明：**
+1. 对 $g\in G$，$c_g(h)=ghg^{-1}$ 把 $H$ 映到 $H$。
+    - 【依据】$H\trianglelefteq G$。
+2. $c_g$ 限制在 $H$ 上是 $H$ 的自同构。
+    - 【依据】F-02（共轭是同构，限制到 $H$ 上仍保持乘法且为单射）；第 1 步对 $g^{-1}$ 也成立，$c_{g^{-1}}$ 在 $H$ 上给出它的逆，所以是满射。
+3. $gKg^{-1}=c_g(K)=K$。
+    - 【依据】第 2 步；$K\operatorname{char}H$（$K$ 在 $H$ 的一切自同构下不变）。
+4. $K\trianglelefteq G$。
+    - 【依据】第 3 步对一切 $g$ 成立；正规子群的定义。
+
+### G-02 指标阶乘判别法
+**命题：** 设 $G$ 有限，$H\le G$，$[G:H]=n$，且 $\lvert G\rvert\nmid n!$。则 $K=\bigcap_{x\in G}xHx^{-1}$ 是 $G$ 的非平凡正规子群，且 $K\le H$。
+
+**证明：**
+1. $G$ 左乘作用于 $G/H$，得同态 $\rho:G\to\operatorname{Sym}(G/H)\cong S_n$，其核为 $K$，$K\le H$，$K\trianglelefteq G$。
+    - 【依据】F-08（左乘作用于 $G/H$ 给出同态，核为 $\bigcap xHx^{-1}$，含于 $H$ 且正规）；对 $n$ 个陪集编号得 $\operatorname{Sym}(G/H)\cong S_n$。
+2. $G/K\cong\rho(G)\le S_n$，所以 $\lvert G/K\rvert$ 整除 $n!$。
+    - 【依据】第一同构定理；同态像是子群；Lagrange（在 $S_n$ 中，$\lvert S_n\rvert=n!$）。
+3. 若 $K=\{e\}$，则 $\lvert G\rvert=\lvert G/K\rvert$ 整除 $n!$，与假设矛盾；所以 $K\neq\{e\}$。
+    - 【依据】第 2 步。
