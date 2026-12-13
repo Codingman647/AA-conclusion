@@ -1,8 +1,8 @@
-# 抽象代数中层引理库（v0.6 群论基础版）
+# 抽象代数中层引理库（v0.7 群论 + 环论基础版）
 
 > 使用说明：每条包含精确条件、核心复现锚点及已有反例备注。后续做 Diff 时：若发现更一般形式请 `[UPGRADE]`；若补全缺失的边界反例、隐藏验证细节或新触发场景请 `[PATCH]`；若已覆盖请 `[SKIP]`。
-> 本文件即下一批作业的【现有引理库索引】。每批的完整卡片与证明在 `batches/` 目录。标记 *（v0.2 补丁）* 的子条目来自第六次作业，*（v0.3 补丁）* 来自第四次作业，*（v0.4 补丁）* 来自第五次作业，*（v0.5 补丁）* 来自第二次作业，*（v0.6 补丁）* 来自第三次作业。生成规范见 `conventions.md`。
-> 约定：①"$p$-群"默认指有限 $p$-群（阶为 $p^n$），涉及无限群时另行注明。②反例标为"反例"或"典型反例"时只表示足以否定删条件后的命题，不声称最小。③压缩索引时必须保留有限性、非平凡性、素数互异等全部条件。
+> 本文件即下一批作业的【现有引理库索引】。每批的完整卡片与证明在 `batches/` 目录。标记 *（v0.2 补丁）* 的子条目来自第六次作业，*（v0.3 补丁）* 来自第四次作业，*（v0.4 补丁）* 来自第五次作业，*（v0.5 补丁）* 来自第二次作业，*（v0.6 补丁）* 来自第三次作业，*（v0.7 补丁）* 来自第七次作业。生成规范见 `conventions.md`。
+> 约定：①"$p$-群"默认指有限 $p$-群（阶为 $p^n$），涉及无限群时另行注明。②反例标为"反例"或"典型反例"时只表示足以否定删条件后的命题，不声称最小。③压缩索引时必须保留有限性、非平凡性、素数互异等全部条件。④环论（自 v0.7 起）：环不要求含幺，环同态不要求保幺，零因子指非零元，"理想"指双边理想，素理想与极大理想都是真理想（`conventions.md` C.9）。
 
 ## [证正规 / 群作用]
 - <a id="g-01"></a>**G-01 最小素因子指标必正规**：有限群 $G$ 中，若 $[G:H]=p$ 且 $p$ 是整除 $|G|$ 的最小素数，则 $H \trianglelefteq G$。
@@ -89,7 +89,8 @@
 - <a id="g-36"></a>**G-36 循环群的子群格与计数**：$G=\langle g\rangle$，$\lvert G\rvert=n$ 时：$\operatorname{ord}g^k=n/\gcd(n,k)$，$\langle g^k\rangle=\langle g^{\gcd(n,k)}\rangle$；对每个 $d\mid n$ 恰有一个 $d$ 阶子群 $\langle g^{n/d}\rangle=\{x:x^d=e\}$，没有其他阶的子群；$d$ 阶元 $\varphi(d)$ 个，生成元 $\varphi(n)$ 个，子群 $\tau(n)$ 个，$\sum_{d\mid n}\varphi(d)=n$。$G$ 无限时：子群恰为 $\langle g^m\rangle$（$m\ge0$），两两不同，$m\ge1$ 时指数为 $m$；生成元只有 $g^{\pm1}$。
   - *锚点*：同构到 $\mathbb Z_n$；$d$ 阶子群含于 $\{x:x^d=e\}$，而后者恰有 $d$ 个元素，所以被"夹死"。
   - *反例*：删"循环"看 $V_4$（3 个 2 阶子群、3 个 2 阶元）；删"有限"看 $\mathbb Z$（没有 $d\ge2$ 阶子群）。
-  - *位置*：[卡片（hw02 ADD）](batches/hw02-diff.md#g-36)
+  - *（v0.7 补丁）理想格*：$\mathbb Z_n$（以及 $\mathbb Z$）的加法子群都是理想，所以 $\mathbb Z_n$ 的理想恰为 $\langle d\rangle$（$d\mid n$，$\lvert\langle d\rangle\rvert=n/d$），$\langle c\rangle=\langle\gcd(c,n)\rangle$，$\langle d\rangle\subseteq\langle d'\rangle\iff d'\mid d$。一般环中加法子群不必是理想（$\mathbb Z\subseteq\mathbb Q$）。
+  - *位置*：[卡片（hw02 ADD）](batches/hw02-diff.md#g-36) · [补丁（hw07）](batches/hw07-diff.md#patch-g-36)
 
 ## [p-群刚性 / 商群拉回]
 - <a id="g-13"></a>**G-13 有限 $p$-群非平凡正规子群必撞中心**：有限 $p$-群中，$\{e\} \neq N \trianglelefteq G \implies N \cap Z(G) \neq \{e\}$。（特例：$N=G$ 得非平凡有限 $p$-群 $Z(G) \neq \{e\}$。）
@@ -154,7 +155,8 @@
   - *锚点*：有限情形 $\lvert\bigcup\rvert\le1+n(\lvert H\rvert-1)<\lvert G\rvert$（所有共轭都含 $e$）；一般情形商掉 $\operatorname{core}_G(H)$（$G/\operatorname{core}\hookrightarrow S_n$）。Jordan：有不动点 $\iff$ 落在某个 $hG_xh^{-1}$ 中；或由 [G-29](#g-29) 推出。
   - *反例*：删"指数有限"看 $GL_2(\mathbb C)$ 被上三角子群 $B$ 的共轭覆盖；Jordan 删"传递"看 $S_2$ 作用于 $\{1,2,3\}$；极大子群那一条删"有限"看 $\mathbb Q$（没有极大子群，也不循环）。
   - *（v0.5 补丁）两个子群的并*：任何群都不是两个真子群之并；$H\cup K$ 是子群 $\iff$ 一个包含另一个。三个真子群可以覆盖全群（$V_4$）。
-  - *位置*：[卡片（hw04 ADD）](batches/hw04-diff.md#g-30) · [补丁（hw02）](batches/hw02-diff.md#patch-g-30)
+  - *（v0.7 补丁）理想与子环*：理想、子环都是加法子群，所以 $I\cup J$ 是理想（子环）$\iff$ 一个包含另一个；环不是两个真理想（真子环）之并。三个真理想可以覆盖全环（零乘法的 $\mathbb Z_2\times\mathbb Z_2$）。
+  - *位置*：[卡片（hw04 ADD）](batches/hw04-diff.md#g-30) · [补丁（hw02）](batches/hw02-diff.md#patch-g-30) · [补丁（hw07）](batches/hw07-diff.md#patch-g-30)
 
 - <a id="g-31"></a>**G-31 共轭轨道长的整除与上界**：$H\le G$ 有限时，$\#\{hah^{-1}:h\in H\}=[H:C_H(a)]$ 整除 $\lvert H\rvert$（$a$ 不必属于 $H$）；$[G:Z(G)]$ 有限时 $\lvert\operatorname{cl}(a)\rvert\le[G:Z(G)]$，$G$ 有限时还整除它；$G$ 有限且 $a\notin Z(G)$ 时，$\lvert\operatorname{cl}(a)\rvert\le[G:Z(G)]/p$，其中 $p$ 是 $[G:Z(G)]$ 的最小素因子。
   - *锚点*：$hah^{-1}=h'ah'^{-1}\iff h^{-1}h'\in C_H(a)$；$Z\le C_G(a)$ 给出满射 $G/Z\to G/C_G(a)$；$a\in C_G(a)\setminus Z$ 使 $[C_G(a):Z]\ge p$。
@@ -191,7 +193,8 @@
 - <a id="g-41"></a>**G-41 求全部同态**：$\operatorname{Hom}(\mathbb Z_m,G)\leftrightarrow\{x\in G:x^m=e\}$（$\varphi\mapsto\varphi(1)$），核为 $\mathbb Z_m$ 中由 $\operatorname{ord}x$ 生成的子群，像为 $\langle x\rangle$；$\operatorname{Hom}(\mathbb Z,G)\leftrightarrow G$。$\operatorname{Hom}(\mathbb Z_m,\mathbb Z_n)$ 恰有 $\gcd(m,n)$ 个（$k\mapsto kb$，$b\in\langle n/\gcd(m,n)\rangle$）；单同态存在 $\iff m\mid n$（共 $\varphi(m)$ 个），满同态存在 $\iff n\mid m$（共 $\varphi(n)$ 个）。$\operatorname{Aut}(\mathbb Z_n)\cong U(n)$，$\operatorname{Aut}(\mathbb Z)\cong\mathbb Z_2$。出发群不循环时，核是正规子群，像同构于商群：先列核，再配像。
   - *锚点*：$\mathbb Z_m=\mathbb Z/m\mathbb Z$，$1\mapsto x$ 良定 $\iff x^m=e$（[G-39](#g-39) 因子定理）；$\mathbb Z_n$ 中 $mx=0$ 的解有 $\gcd(m,n)$ 个（[G-24](#g-24)）。
   - *反例*：只配生成元的阶不够：$S_3\to\mathbb Z_6$，$r=(123)\mapsto2$、$s=(12)\mapsto3$ 违反 $srs^{-1}=r^{-1}$。
-  - *位置*：[卡片（hw03 ADD）](batches/hw03-diff.md#g-41)
+  - *（v0.7 补丁）环同态*：$\gcd(m,n)$ 个群同态 $k\mapsto kb$ 中，环同态恰为满足 $b^2=b$ 的那些（[G-49](#g-49)）：$\mathbb Z_{12}\to\mathbb Z_{18}$ 的 6 个群同态中只有 $b=0,9$ 是环同态。
+  - *位置*：[卡片（hw03 ADD）](batches/hw03-diff.md#g-41) · [补丁（hw07）](batches/hw07-diff.md#patch-g-41)
 
 ## [置换计算 / 生成元]
 - <a id="g-42"></a>**G-42 置换的乘积、阶、逆、奇偶性与相邻对换分解**（乘积从右往左）：不交轮换分解中 $\operatorname{ord}\sigma$ 为各轮换长的 lcm，$\sigma^{-1}$ 为各轮换倒写；$\mathrm{sgn}\,\sigma=(-1)^{n-c(\sigma)}=(-1)^{\text{偶长轮换个数}}$（$c(\sigma)$ 计入 1-轮换）；$\sigma$ 是 $\operatorname{inv}\sigma$ 个相邻对换之积，这是最少个数，$\mathrm{sgn}\,\sigma=(-1)^{\operatorname{inv}\sigma}$；共轭用 [G-25](#g-25) 改名。
@@ -202,6 +205,50 @@
   - *锚点*：只需让生成的子群含一组已知的生成元；共轭搬运对换 $\pi(i\,j)\pi^{-1}=(\pi(i)\,\pi(j))$；不互素时模 $\gcd$ 的余数类是被保持的块。
   - *反例*：$\langle(1\,3),(1\,2\,3\,4)\rangle\cong D_4$（8 阶）；3-轮换生成不了 $S_n$（都是偶置换）。
   - *位置*：[卡片（hw03 ADD）](batches/hw03-diff.md#g-43)
+
+## [环的构造 / 同构]
+- <a id="g-44"></a>**G-44 交换群的自同态环**：交换群 $A$ 的 $\operatorname{End}(A)$（逐点加法，复合为乘法）是含幺环，单位群为 $\operatorname{Aut}(A)$；$f\mapsto f(1)$ 给出环同构 $\operatorname{End}(\mathbb Z)\cong\mathbb Z$、$\operatorname{End}(\mathbb Z_n)\cong\mathbb Z_n$（所以 $\operatorname{Aut}(\mathbb Z)=\{\pm\mathrm{id}\}$，$\operatorname{Aut}(\mathbb Z_n)\cong U(n)$）；$f\mapsto$ 以 $f(e_1),\dots,f(e_r)$ 为各列的矩阵给出 $\operatorname{End}(\mathbb Z^r)\cong M_r(\mathbb Z)$（$r\ge1$；$r\ge2$ 时不交换；单位的行列式为 $\pm1$）。
+  - *锚点*：自同态就是"乘以 $f(1)$"，$f(g(1))=g(1)f(1)$ 把复合变成乘法。
+  - *反例*：$A$ 不交换时逐点运算不封闭（$S_3$ 上 $x\mapsto x^2$ 不是同态）；$\operatorname{End}(\mathbb Z^2)\cong M_2(\mathbb Z)$ 不交换。
+  - *位置*：[卡片（hw07 ADD）](batches/hw07-diff.md#g-44)
+- <a id="g-45"></a>**G-45 子环判别、搬运原理与矩阵实现**：环的非空子集对减法、乘法封闭 ⇒ 是子环；$(R,+)$ 是交换群且 $R$ 上另有乘法，$\phi:R\to S$（$S$ 为环）是保持加法与乘法的单射 ⇒ $R$ 是环且 $R\cong\phi(R)$。$a+bi\mapsto\begin{pmatrix}a&b\\-b&a\end{pmatrix}$ 是环同构 $\mathbb C\cong\Big\{\begin{pmatrix}a&b\\-b&a\end{pmatrix}:a,b\in\mathbb R\Big\}$（$\lvert z\rvert^2=\det$）；$\mathbb H\cong\Big\{\begin{pmatrix}z&w\\-\bar w&\bar z\end{pmatrix}:z,w\in\mathbb C\Big\}$。
+  - *锚点*：同构 = 双射 + 保加法 + 保乘法；$M(a,b)M(c,d)=M(ac-bd,ad+bc)$。
+  - *反例*：$\Big\{\begin{pmatrix}a&b\\b&a\end{pmatrix}\Big\}\cong\mathbb R\times\mathbb R$ 有零因子；$a+bi\mapsto M(b,a)$ 保加法、是双射，但不保乘法；$2\mathbb Z$ 是不含幺的子环。
+  - *位置*：[卡片（hw07 ADD）](batches/hw07-diff.md#g-45)
+- <a id="g-46"></a>**G-46 四元数除环 $\mathbb H$**：$i^2=j^2=k^2=-1$，$ij=k=-ji$，$jk=i=-kj$，$ki=j=-ik$；乘法是乘法表的实双线性延拓，$\pm1,\pm i,\pm j,\pm k$ 构成 $Q_8$，所以满足结合律，$\mathbb H$ 是非交换的含幺环；$a\bar a=\bar aa=N(a)=\sum_sa_s^2$，$\overline{ab}=\bar b\bar a$，$N(ab)=N(a)N(b)$（Euler 四平方恒等式），$a\neq0\Rightarrow a^{-1}=\bar a/N(a)$，所以 $\mathbb H$ 是非交换的除环；$\mathbb H\hookrightarrow M_2(\mathbb C)$，$N=\det$；$x^2=-1$ 的解恰为 $b_1i+b_2j+b_3k$（$b_1^2+b_2^2+b_3^2=1$），有无穷多个。
+  - *锚点*：结合律 = "$Q_8$ + 双线性"（或矩阵实现）；逆元 $\bar a/N(a)$；不交换看 $ij=k\neq-k=ji$。
+  - *反例*：Lipschitz 整四元数没有零因子，但不是除环；$(i+j)^2\neq i^2+2ij+j^2$；$x^2+1$ 有无穷多个根。
+  - *位置*：[卡片（hw07 ADD）](batches/hw07-diff.md#g-46)
+
+## [理想 / 单环]
+- <a id="g-47"></a>**G-47 理想的交、并、升链之并、和与积**：非空一族理想之交是理想；$I\cup J$ 是理想 $\iff I\subseteq J$ 或 $J\subseteq I$；理想升链之并是理想；$I+J$ 是含 $I\cup J$ 的最小理想，$IJ$（有限和 $\sum x_ky_k$）是理想且 $IJ\subseteq I\cap J$；$R$ 交换含幺且 $I+J=R$ ⇒ $IJ=I\cap J$；$\mathbb Z$ 中（$m,n\ge1$）$(m)+(n)=(\gcd(m,n))$，$(m)\cap(n)=(\operatorname{lcm}(m,n))$，$(m)(n)=(mn)$。
+  - *锚点*：理想判别法逐条验证；并取 $x\in I\setminus J$、$y\in J\setminus I$ 看 $x+y$（[G-30](#g-30) 补丁）；$1=x_0+y_0$ 给出 $z=x_0z+zy_0$。
+  - *反例*：$2\mathbb Z\cup3\mathbb Z$ 不是理想；$(2)(2)=(4)\neq(2)=(2)\cap(2)$；只取乘积 $xy$ 对加法不封闭（$\mathbb Z[x]$ 中 $I=(2,x)$，$4+x^2$ 不是 $I$ 中两元之积）。
+  - *位置*：[卡片（hw07 ADD）](batches/hw07-diff.md#g-47)
+- <a id="g-48"></a>**G-48 单环判别**：除环是单环；交换含幺环（$1\neq0$）是域 $\iff$ 理想只有 $\{0\}$ 与 $R$；含幺环（$1\neq0$）是除环 $\iff$ 左理想只有 $\{0\}$ 与 $R$。$R$ 含幺时 $E_{pi}AE_{jq}=a_{ij}E_{pq}$，$M_n(R)$ 的理想恰为 $M_n(I)$（$I$ 取遍 $R$ 的理想，保序双射）；所以除环 $D$ 上 $M_n(D)$ 是单环（$n\ge2$ 时不是除环），$M_n(\mathbb Z)$ 的理想为 $M_n(m\mathbb Z)$（$m\ge0$）。
+  - *锚点*：用矩阵单位把一个非零元素搬到任意位置，乘 $a_{ij}^{-1}$，求和得 $I_n$。
+  - *反例*：$M_2(\mathbb R)$ 是单环但不是除环，且有非平凡左理想；$M_n(\mathbb Z)$ 不是单环。
+  - *位置*：[卡片（hw07 ADD）](batches/hw07-diff.md#g-48)
+
+## [环同态 / 理想对应]
+- <a id="g-49"></a>**G-49 求全部环同态（$f(1)$ 幂等）**：$R$ 含幺 ⇒ $f(1)$ 是幂等元，$f(a)=f(1)f(a)=f(a)f(1)$；满同态保幺；目标为整环时非零环同态都保幺。环同态 $\mathbb Z\to S$ 与 $S$ 的幂等元一一对应；环同态 $\mathbb Z_m\to\mathbb Z_n$ 恰为 $k\mapsto ke$（$e^2=e$，$me=0$），核由 $n/\gcd(n,e)$ 生成，保幺的环同态存在 $\iff n\mid m$；$n\ge2$ 恰有 $r$ 个不同素因子时 $\mathbb Z_n$ 有 $2^r$ 个幂等元。例：$\mathbb Z_{12}\to\mathbb Z_{18}$ 只有 $0$ 与 $k\mapsto9k$（核 $\langle2\rangle$）。
+  - *锚点*：先按群同态写出 $k\mapsto kb$（[G-41](#g-41)），再要求 $b^2=b$。
+  - *反例*：$\mathbb Z_{12}\to\mathbb Z_{18}$，$k\mapsto3k$ 是群同态而非环同态；$\mathbb Z\to\mathbb Z\times\mathbb Z$，$k\mapsto(k,0)$ 是不保幺的非零环同态。
+  - *位置*：[卡片（hw07 ADD）](batches/hw07-diff.md#g-49)
+- <a id="g-50"></a>**G-50 满同态下的理想对应**：$f:R\to S$ 为环的满同态时，$J\mapsto f(J)$ 是"含 $\ker f$ 的理想"到"$S$ 的理想"的保序双射（逆为 $f^{-1}$）；$R,S$ 交换含幺时主理想的像是主理想（逆命题不成立），且对 $J\supseteq\ker f$：$J$ 素 $\iff f(J)$ 素，$J$ 极大 $\iff f(J)$ 极大。$R$ 交换含幺时 $R/I$ 是整环 $\iff I$ 素，$R/I$ 是域 $\iff I$ 极大（所以极大 ⇒ 素）。$\mathbb Z$ 的素理想为 $(0)$、$(p)$，极大理想为 $(p)$；$\mathbb Z_n$ 的素理想 = 极大理想 = $\langle p\rangle$（$p$ 为 $n$ 的素因子）。
+  - *锚点*：$J\supseteq\ker f\Rightarrow f^{-1}(f(J))=J$，再用满射提升元素；商环判别是对 $\pi:R\to R/I$ 看 $\{0\}$。
+  - *反例*：$\varepsilon:\mathbb Z[x]\to\mathbb Z$（$p\mapsto p(0)$）下 $(2,x)$ 不是主理想而像 $(2)$ 是；删"$J\supseteq\ker f$"看 $\mathbb Z\to\mathbb Z_6$ 与 $5\mathbb Z$、$(0)$；删"满"看 $\mathbb Z\hookrightarrow\mathbb Q$；$(x)\subseteq\mathbb Z[x]$ 素而不极大。
+  - *位置*：[卡片（hw07 ADD）](batches/hw07-diff.md#g-50)
+
+## [零因子 / 单位 / 有限环]
+- <a id="g-51"></a>**G-51 $\mathbb Z_n$ 的元素与理想**（$n\ge2$）：$a$ 是单位 $\iff\gcd(a,n)=1$（$\varphi(n)$ 个）；非零的 $a$ 是零因子 $\iff\gcd(a,n)>1$（$n-1-\varphi(n)$ 个）；$a$ 幂零 $\iff n$ 的每个素因子整除 $a$（$n/\operatorname{rad}(n)$ 个）；理想 = 加法子群 = $\langle d\rangle$（$d\mid n$，共 $\tau(n)$ 个，$\lvert\langle d\rangle\rvert=n/d$）；素理想 = 极大理想 = $\langle p\rangle$（$p$ 为 $n$ 的素因子）；$\mathbb Z_n$ 是整环 $\iff$ 是域 $\iff n$ 是素数。例：$\mathbb Z_{36}$ 有 12 个单位、23 个零因子、6 个幂零元、9 个理想，素（极大）理想为 $\langle2\rangle,\langle3\rangle$。
+  - *锚点*：一切看 $g=\gcd(a,n)$：$g=1$ 用 Bézout 求逆，$g>1$ 时 $a\cdot\frac ng=0$。
+  - *反例*：$\mathbb Z_6$ 中 $2$ 是零因子但不幂零，$3,4$ 是非平凡幂等元；0 算不算零因子取决于约定（本库不算，$\mathbb Z_{36}$ 计入 0 时为 24 个）。
+  - *位置*：[卡片（hw07 ADD）](batches/hw07-diff.md#g-51)
+- <a id="g-52"></a>**G-52 有限交换含幺环**（$1\neq0$）：非零元恰为单位与零因子之一；有限整环是域（$\mathbb Z_p$ 是域）；素理想都是极大理想。
+  - *锚点*：$x\mapsto ax$ 单 ⇒ 满 ⇒ $ab=1$；不单 ⇒ $a(x-y)=0$。
+  - *反例*：删"有限"看 $\mathbb Z$（$2$ 既不是单位也不是零因子；整环而非域）与 $(x)\subseteq\mathbb Z[x]$（素而不极大）。
+  - *位置*：[卡片（hw07 ADD）](batches/hw07-diff.md#g-52)
 
 ## <a id="pool"></a>[常驻反例池（已登记）]
 - $S_3$（最小非交换群；$pq$ 阶在 $p \mid q-1$ 时不循环；$\langle(12)\rangle$ 不正规时 [G-20](#g-20)、[G-21](#g-21) 失效；*（v0.3 补丁）* 自然作用的三个稳定化子共轭但互不相同（[G-28](#g-28)），不动点数只有平均值等于轨道数（[G-29](#g-29)）；*（v0.4 补丁）* $\langle(12)\rangle$ 与 $\langle(13)\rangle$ 使 Poincaré 不等式取严格不等号（[G-34](#g-34)），$N=\langle(12)\rangle$ 不正规时 $N$-轨道不等长（[G-32](#g-32)）；*（v0.5 补丁）* $\langle(12)\rangle\langle(13)\rangle$ 不是子群（[G-38](#g-38)）；$C_{S_3}(\langle(12)\rangle)$ 不正规，$A_3$ 正规而不在中心（[G-05](#g-05)）；三个 2 阶子群彼此共轭但都不正规（[G-03](#g-03)）；$(13)^3\notin\langle(12)\rangle$（[G-20](#g-20)）；$a=(12)$、$b=(23)$、$c=(123)$ 时 $abc=(132)$ 而 $acb=e$（[G-35](#g-35)）；*（v0.6 补丁）* $S_3\to\mathbb Z_6$ 只有 2 个同态，$r\mapsto2$、$s\mapsto3$ 不是同态（[G-41](#g-41)））
@@ -229,6 +276,12 @@
 - *（v0.6 补丁）* $\mathbb Z_3$、$V_4$（内自同构平凡而自同构群不平凡，$\operatorname{Inn}\neq\operatorname{Aut}$，[G-40](#g-40)）
 - *（v0.6 补丁）* $\mathbb C^*/\mu_n\cong\mathbb C^*$（群同构于自己的真商群，[G-39](#g-39)）；$\mathbb Z_{12}\to\mathbb Z_{18}$，$k\mapsto k$（不良定，[G-39](#g-39)、[G-41](#g-41)）
 - *（v0.6 补丁）* $(1\,2)(2\,3)=(1\,2\,3)$（不交才能用 lcm 求阶，[G-42](#g-42)）
+- *（v0.7 补丁）* $\mathbb H$（非交换除环；$x^2+1$ 有无穷多个根，$(i+j)^2\neq i^2+2ij+j^2$，[G-46](#g-46)）；Lipschitz 整四元数（没有零因子的非交换环，不是除环，[G-46](#g-46)）
+- *（v0.7 补丁）* $M_2(\mathbb R)$（单环但不是除环，有零因子与非平凡左理想，[G-48](#g-48)）；$M_n(\mathbb Z)$（理想为 $M_n(m\mathbb Z)$，不是单环，[G-48](#g-48)）
+- *（v0.7 补丁）* $2\mathbb Z\cup3\mathbb Z$（理想之并不是理想）、$(2)(2)=(4)\neq(2)\cap(2)$（[G-47](#g-47)）；零乘法的 $\mathbb Z_2\times\mathbb Z_2$（三个真理想覆盖全环，[G-30](#g-30)）
+- *（v0.7 补丁）* $\mathbb Z[x]$（$(2,x)$ 不是主理想，而它在 $p\mapsto p(0)$ 下的像 $(2)$ 是；$(x)$ 素而不极大，[G-50](#g-50)）；$\mathbb Z\to\mathbb Z_6$ 与 $5\mathbb Z$、$(0)$（理想不含核时素性、极大性不传递，[G-50](#g-50)）
+- *（v0.7 补丁）* $\mathbb Z_{12}\to\mathbb Z_{18}$，$k\mapsto3k$（群同态而非环同态；这一方向没有保幺的环同态，[G-49](#g-49)）；$\mathbb Z_6$（幂等元 $3,4$；零因子 $2$ 不幂零，[G-49](#g-49)、[G-51](#g-51)）
+- *（v0.7 补丁）* $\mathbb Z$（$2$ 既不是单位也不是零因子；整环而非域，[G-52](#g-52)）；$2\mathbb Z$（不含幺的子环）与 $\Big\{\begin{pmatrix}a&b\\b&a\end{pmatrix}\Big\}$（形似 $\mathbb C$ 的矩阵模型却有零因子）（[G-45](#g-45)）；$S_3$ 上的 $x\mapsto x^2$（非交换群的自同态对逐点运算不封闭，[G-44](#g-44)）
 
 ## 版本记录
 - **v0.1**：G-01~G-16 + 反例池（初始群论基础版）。
@@ -238,3 +291,4 @@
 - **v0.4**（第五次作业 + 补充题 S1~S6，详见 `batches/hw05-diff.md`）：升级 1 条（G-02：任意群的正规核、单群嵌入 $S_n$ / $A_n$）；新增 4 条（G-31~G-34）；补丁 4 处（G-17、G-28、G-29、常驻反例池）。`foundations.md` 新增 F-25（$Q_8$），F-24 增补 $Z(D_n)$，§0 增加正则作用与 $Q_8$ 的定义。
 - **v0.5**（第二次作业 + 补充题 S1~S5，详见 `batches/hw02-diff.md`）：新增 4 条（G-35~G-38，新开【子群结构 / 有限性】一节）；补丁 7 处（G-03、G-05、G-09、G-12、G-20、G-30、常驻反例池），其中 G-05 补全了 v0.2.1 留待的证明。`foundations.md` 新增 F-26、F-27，§0 增补数系与复数、行列式乘法性、Bézout。`conventions.md` 新增 C.8（置换乘法约定）与 D.3（专题）；diff 新增"专题小结"一节（专题 A~D）。
 - **v0.6**（第三次作业 + 补充题 S1~S9，详见 `batches/hw03-diff.md`）：新增 5 条（G-39~G-43，新开【同态 / 商群 / 自同构】与【置换计算 / 生成元】两节）；补丁 2 处（G-27、常驻反例池）。`foundations.md` 新增 F-28、F-29；diff 的"专题小结"为专题 E~I，含两种置换乘法约定的对照表。
+- **v0.7**（第七次作业 + 补充题 S1~S7，详见 `batches/hw07-diff.md`）：第一批环论。新增 9 条（G-44~G-52，新开【环的构造 / 同构】【理想 / 单环】【环同态 / 理想对应】【零因子 / 单位 / 有限环】四节）；补丁 4 处（G-30、G-36、G-41、常驻反例池）。`foundations.md` 新增 F-30~F-36，§0 新增"环论"一项（定义、定义级事实、环的第一同构定理），"线性代数"补充矩阵环与矩阵单位，"数系与复数"补充 $\mathbb Z$ 是整环、$\mathbb Q,\mathbb R,\mathbb C$ 是域；`conventions.md` 新增 C.9（环论约定）；diff 的"专题小结"为专题 J~O；附录 (2) 后附四元数应用注记。
