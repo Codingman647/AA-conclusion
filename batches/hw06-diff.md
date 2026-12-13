@@ -511,9 +511,9 @@
 <!-- gen:start -->
 [↑ 索引](../lemma-library.md#g-24)
 
-<details><summary>被引用于 7 处</summary>
+<details><summary>被引用于 11 处</summary>
 
-**索引**：[反例池](../lemma-library.md#pool)
+**索引**：[G-41 条目](../lemma-library.md#g-41) · [反例池](../lemma-library.md#pool)
 
 **hw06 Diff**：[拆解表 (11)](#tbl-11) · [反例池补丁](#patch-pool) · [附录 (11)](#app-11)
 
@@ -522,6 +522,8 @@
 **hw05 Diff**：[G-33 卡 第 8 步](hw05-diff.md#g-33-8)
 
 **hw02 Diff**：[专题 B](hw02-diff.md#topic-b)
+
+**hw03 Diff**：[G-41 卡](hw03-diff.md#g-41) · [G-41 卡 第 5 步](hw03-diff.md#g-41-5) · [专题 G](hw03-diff.md#topic-g)
 
 </details>
 <!-- gen:end -->

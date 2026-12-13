@@ -183,13 +183,15 @@
 <!-- gen:start -->
 [↑ 索引](../lemma-library.md#g-32)
 
-<details><summary>被引用于 9 处</summary>
+<details><summary>被引用于 11 处</summary>
 
 **索引**：[反例池](../lemma-library.md#pool)
 
 **hw05 Diff**：[拆解表 (5)](#tbl-5) · [拆解表 (S5)](#tbl-s5) · [反例池补丁](#patch-pool) · [SKIP](#skip) · [附录 (5)](#app-5) · [附录 (S5)](#app-s5)
 
 **hw05 逐步**：[(5)](hw05-stepwise.md#p-5) · [(S5)](hw05-stepwise.md#p-s5)
+
+**hw03 Diff**：[拆解表 (S9)](hw03-diff.md#tbl-s9) · [专题 I](hw03-diff.md#topic-i)
 
 </details>
 <!-- gen:end -->

@@ -1,7 +1,7 @@
-# 抽象代数中层引理库（v0.5 群论基础版）
+# 抽象代数中层引理库（v0.6 群论基础版）
 
 > 使用说明：每条包含精确条件、核心复现锚点及已有反例备注。后续做 Diff 时：若发现更一般形式请 `[UPGRADE]`；若补全缺失的边界反例、隐藏验证细节或新触发场景请 `[PATCH]`；若已覆盖请 `[SKIP]`。
-> 本文件即下一批作业的【现有引理库索引】。每批的完整卡片与证明在 `batches/` 目录。标记 *（v0.2 补丁）* 的子条目来自第六次作业，*（v0.3 补丁）* 来自第四次作业，*（v0.4 补丁）* 来自第五次作业，*（v0.5 补丁）* 来自第二次作业。生成规范见 `conventions.md`。
+> 本文件即下一批作业的【现有引理库索引】。每批的完整卡片与证明在 `batches/` 目录。标记 *（v0.2 补丁）* 的子条目来自第六次作业，*（v0.3 补丁）* 来自第四次作业，*（v0.4 补丁）* 来自第五次作业，*（v0.5 补丁）* 来自第二次作业，*（v0.6 补丁）* 来自第三次作业。生成规范见 `conventions.md`。
 > 约定：①"$p$-群"默认指有限 $p$-群（阶为 $p^n$），涉及无限群时另行注明。②反例标为"反例"或"典型反例"时只表示足以否定删条件后的命题，不声称最小。③压缩索引时必须保留有限性、非平凡性、素数互异等全部条件。
 
 ## [证正规 / 群作用]
@@ -46,7 +46,7 @@
   - *锚点*：共轭作用诱导同态；特例中 $G/C_G(H) \hookrightarrow \operatorname{Aut}(\mathbb{Z}_p) \cong \mathbb{Z}_{p-1}$，因 $\gcd(|G|, p-1)=1$ 得 $G=C_G(H)$。
   - *（v0.5 补丁）完整证明*：$\theta:N_G(H)\to\operatorname{Aut}(H)$，$g\mapsto c_g\vert_H$ 是同态，核为 $C_G(H)$，所以 $C_G(H)\trianglelefteq N_G(H)$；取 $H=G$ 得 $G/Z(G)\hookrightarrow\operatorname{Aut}(G)$。特例只需 $\lvert\operatorname{Aut}(\mathbb Z_p)\rvert\le p-1$。反例：$C_{S_3}(\langle(12)\rangle)=\langle(12)\rangle$ 在 $S_3$ 中不正规；删"最小素因子"看 $A_3\trianglelefteq S_3$（$Z(S_3)=\{e\}$）。
   - *位置*：[补丁（hw02）](batches/hw02-diff.md#patch-g-05)
-  - *被引用于*（7 处）：**索引** [反例池](#pool)；**hw02 Diff** [拆解表 (8)](batches/hw02-diff.md#tbl-8) · [G-05 补丁](batches/hw02-diff.md#patch-g-05) · [反例池补丁](batches/hw02-diff.md#patch-pool) · [专题 D](batches/hw02-diff.md#topic-d) · [附录 (8)](batches/hw02-diff.md#app-8)；**hw02 逐步** [(8)](batches/hw02-stepwise.md#p-8)
+  - *被引用于*（10 处）：**索引** [G-40 条目](#g-40) · [反例池](#pool)；**hw02 Diff** [拆解表 (8)](batches/hw02-diff.md#tbl-8) · [G-05 补丁](batches/hw02-diff.md#patch-g-05) · [反例池补丁](batches/hw02-diff.md#patch-pool) · [专题 D](batches/hw02-diff.md#topic-d) · [附录 (8)](batches/hw02-diff.md#app-8)；**hw02 逐步** [(8)](batches/hw02-stepwise.md#p-8)；**hw03 Diff** [G-40 卡](batches/hw03-diff.md#g-40) · [专题 F](batches/hw03-diff.md#topic-f)
 - <a id="g-06"></a>**G-06 正规且交平凡推逐元交换**：若 $H, K \trianglelefteq G$ 且 $H \cap K = \{e\}$，则 $\forall h \in H, k \in K,\; hk=kh$。
   - *锚点*：换位子 $hkh^{-1}k^{-1}$ 分别由 $H, K$ 的正规性同时落入 $H$ 与 $K$，故等于 $e$。
   - *位置*：[逐步版](foundations.md#g-06)
@@ -138,7 +138,8 @@
 - <a id="g-27"></a>**G-27 正规子群是共轭类之并（类长凑数法）**：$N\le G$，则 $N\trianglelefteq G\iff N$ 是若干共轭类之并。$G$ 有限时 $\lvert N\rvert=1+$（若干类长之和），且整除 $\lvert G\rvert$。应用：$A_5$ 是单群；$S_4$ 的正规子群恰为 $\{e\},V_4,A_4,S_4$；$A_4$ 没有 6 阶子群（指数 2 必正规，而 6 凑不出）。
   - *锚点*：$N\trianglelefteq G\iff$ 对每个 $n\in N$ 有 $\operatorname{cl}(n)\subseteq N$；凑出的候选要另外验证是子群。
   - *反例*：删"$N$ 是子群"看 $S_5$：$e$、$(2,2,1)$ 型、5-轮换三类之并有 40 个元素，$40\mid120$，但不是子群。
-  - *位置*：[卡片（hw04 ADD）](batches/hw04-diff.md#g-27)
+  - *（v0.6 补丁）生成版*：$S\subseteq G$ 是若干共轭类之并 ⇒ $\langle S\rangle\trianglelefteq G$；$S$ 在一切自同构下不变（如全体 $k$ 阶元）⇒ $\langle S\rangle\operatorname{char}G$。证"非单"时要验证 $\langle S\rangle$ 非平凡且是真子群：$A_4$ 的 2 阶元生成 $V_4$（$A_4$ 非单），而 $S_4$ 的 2 阶元生成 $S_4$ 本身。
+  - *位置*：[卡片（hw04 ADD）](batches/hw04-diff.md#g-27) · [补丁（hw03）](batches/hw03-diff.md#patch-g-27)
 - <a id="g-28"></a>**G-28 稳定化子沿轨道共轭；传递作用 ≅ 陪集作用；核 = core**：$G_{g.x}=gG_xg^{-1}$；$hG_x\mapsto h.x$ 是 $G/G_x\to G.x$ 的 $G$-等变双射（对任意群成立），$\lvert G.x\rvert=[G:G_x]$；$G$ 在轨道 $G.x$ 上作用的核为 $\operatorname{core}_G(G_x)=\bigcap_ggG_xg^{-1}$，它是含于 $G_x$ 的最大正规子群；整个作用的核为 $\bigcap_xG_x$。标准三例：共轭作用于元素（轨道 $\operatorname{cl}(a)$，稳定化子 $C_G(a)$）；共轭作用于子群（共轭子群共 $[G:N_G(H)]$ 个，稳定化子 $N_G(H)$）；左乘作用于 $G/H$（传递，$\operatorname{Stab}(aH)=aHa^{-1}$，核为 $\operatorname{core}_G(H)$）。
   - *锚点*：$h.(g.x)=g.x\iff g^{-1}hg\in G_x$；$h.x=h'.x\iff hG_x=h'G_x$。
   - *反例*：删"同一轨道"看 $V_4$ 作用于 $V_4/\langle a\rangle\sqcup V_4/\langle b\rangle$（轨道等长，稳定化子不共轭）；同一轨道上稳定化子共轭但不必相等（$S_3$ 作用于 $\{1,2,3\}$）。
@@ -178,10 +179,34 @@
   - *反例*：$\mathbb Q/\mathbb Z$、$\bigoplus_{\mathbb N}\mathbb Z_2$ 也没有无限阶元；$\mathbb Z(p^\infty)$ 是无限群，但每个真子群都有限。
   - *位置*：[卡片（hw02 ADD）](batches/hw02-diff.md#g-37)
 
+## [同态 / 商群 / 自同构]
+- <a id="g-39"></a>**G-39 同态基本定理的两种用法**：同态 $\varphi:G\to H$ ⇒ $G/\ker\varphi\cong\varphi(G)$，所以证 $G/N\cong H$ 只需一个核恰为 $N$ 的满同态。因子定理：$N\trianglelefteq G$、$N\le\ker\varphi$ ⇒ 有唯一的同态 $\bar\varphi:G/N\to H$，$gN\mapsto\varphi(g)$；$\bar\varphi$ 单 $\iff N=\ker\varphi$；$N\not\le\ker\varphi$ 时不良定。常见商群：$\mathbb R/\mathbb Z\cong S^1$，$\mathbb C^*/S^1\cong\mathbb R_{>0}$，$\mathbb C^*/\mathbb R_{>0}\cong S^1$，$\mathbb R^*/\{\pm1\}\cong\mathbb R_{>0}$，$GL_n(\mathbb R)/SL_n(\mathbb R)\cong\mathbb R^*$，$S_n/A_n\cong\{\pm1\}$（$n\ge2$），$\mathbb C^*/\mu_n\cong\mathbb C^*$，$\mathbb Q/\mathbb Z\cong\mu_\infty$；$\mathbb R/\mathbb Z$ 的有限阶元恰为 $\mathbb Q/\mathbb Z$，对每个 $n\ge1$ 恰有一个 $n$ 阶子群。
+  - *锚点*：验证同态、满射、核恰为 $N$ 三件事；从商群出发的映射良定 $\iff N$ 落在核里。
+  - *反例*：$\mathbb Z_{12}\to\mathbb Z_{18}$，$k\mapsto k$ 不良定；$\mathbb C^*/\mu_n\cong\mathbb C^*$（无限群可以同构于自己的真商群）。
+  - *位置*：[卡片（hw03 ADD）](batches/hw03-diff.md#g-39)
+- <a id="g-40"></a>**G-40 内自同构群**：$f_a(x)=axa^{-1}$；$a\mapsto f_a$ 是 $G\to\operatorname{Inn}(G)$ 的满同态，核为 $Z(G)$，所以 $G/Z(G)\cong\operatorname{Inn}(G)$；$\sigma f_a\sigma^{-1}=f_{\sigma(a)}$，所以 $\operatorname{Inn}(G)\trianglelefteq\operatorname{Aut}(G)$。$\operatorname{Inn}(G)$ 循环 ⇒ $G$ 交换（从而 $\operatorname{Inn}(G)$ 平凡）；$\operatorname{Aut}(G)$ 循环 ⇒ $G$ 交换。例：$n\ge3$ 时 $\operatorname{Inn}(S_n)\cong S_n$；$\operatorname{Inn}(D_4)\cong\operatorname{Inn}(Q_8)\cong V_4$。
+  - *锚点*：$f_af_b=f_{ab}$，$f_a=\mathrm{id}\iff a\in Z(G)$，再用 [G-04](#g-04)；即 [G-05](#g-05) 取 $H=G$。
+  - *反例*：$\operatorname{Inn}\neq\operatorname{Aut}$ 看 $\mathbb Z_3$、$V_4$；$G/Z(G)$ 可以是不循环的交换群（$D_4/Z(D_4)\cong V_4$）。
+  - *位置*：[卡片（hw03 ADD）](batches/hw03-diff.md#g-40)
+- <a id="g-41"></a>**G-41 求全部同态**：$\operatorname{Hom}(\mathbb Z_m,G)\leftrightarrow\{x\in G:x^m=e\}$（$\varphi\mapsto\varphi(1)$），核为 $\mathbb Z_m$ 中由 $\operatorname{ord}x$ 生成的子群，像为 $\langle x\rangle$；$\operatorname{Hom}(\mathbb Z,G)\leftrightarrow G$。$\operatorname{Hom}(\mathbb Z_m,\mathbb Z_n)$ 恰有 $\gcd(m,n)$ 个（$k\mapsto kb$，$b\in\langle n/\gcd(m,n)\rangle$）；单同态存在 $\iff m\mid n$（共 $\varphi(m)$ 个），满同态存在 $\iff n\mid m$（共 $\varphi(n)$ 个）。$\operatorname{Aut}(\mathbb Z_n)\cong U(n)$，$\operatorname{Aut}(\mathbb Z)\cong\mathbb Z_2$。出发群不循环时，核是正规子群，像同构于商群：先列核，再配像。
+  - *锚点*：$\mathbb Z_m=\mathbb Z/m\mathbb Z$，$1\mapsto x$ 良定 $\iff x^m=e$（[G-39](#g-39) 因子定理）；$\mathbb Z_n$ 中 $mx=0$ 的解有 $\gcd(m,n)$ 个（[G-24](#g-24)）。
+  - *反例*：只配生成元的阶不够：$S_3\to\mathbb Z_6$，$r=(123)\mapsto2$、$s=(12)\mapsto3$ 违反 $srs^{-1}=r^{-1}$。
+  - *位置*：[卡片（hw03 ADD）](batches/hw03-diff.md#g-41)
+
+## [置换计算 / 生成元]
+- <a id="g-42"></a>**G-42 置换的乘积、阶、逆、奇偶性与相邻对换分解**（乘积从右往左）：不交轮换分解中 $\operatorname{ord}\sigma$ 为各轮换长的 lcm，$\sigma^{-1}$ 为各轮换倒写；$\mathrm{sgn}\,\sigma=(-1)^{n-c(\sigma)}=(-1)^{\text{偶长轮换个数}}$（$c(\sigma)$ 计入 1-轮换）；$\sigma$ 是 $\operatorname{inv}\sigma$ 个相邻对换之积，这是最少个数，$\mathrm{sgn}\,\sigma=(-1)^{\operatorname{inv}\sigma}$；共轭用 [G-25](#g-25) 改名。
+  - *锚点*：逐点追踪；不交轮换可交换，幂逐个作用；左乘 $s_k$ 只交换取值 $k$、$k+1$，逆序数恰好变化 1。
+  - *反例*：不交才能用 lcm（$(12)(23)=(123)$）；乘法约定会改变结果（$(14)(234)$ 从右往左为 $(1423)$，从左往右为 $(1234)$）。
+  - *位置*：[卡片（hw03 ADD）](batches/hw03-diff.md#g-42)
+- <a id="g-43"></a>**G-43 $S_n$ 与 $A_n$ 的生成元集**：$S_n$（$n\ge2$）由全体对换、$\{(1\,i)\}$、$\{(i\ i{+}1)\}$、$\{(1\,2),(1\,2\cdots n)\}$ 中任一组生成；$\langle(a\,b),(1\,2\cdots n)\rangle=S_n\iff\gcd(b-a,n)=1$（$n=p$ 为素数时，任一对换与任一 $p$-轮换生成 $S_p$）；$A_n$（$n\ge3$）由 3-轮换生成，也由 $\{(1\,2\,i)\}$ 生成。
+  - *锚点*：只需让生成的子群含一组已知的生成元；共轭搬运对换 $\pi(i\,j)\pi^{-1}=(\pi(i)\,\pi(j))$；不互素时模 $\gcd$ 的余数类是被保持的块。
+  - *反例*：$\langle(1\,3),(1\,2\,3\,4)\rangle\cong D_4$（8 阶）；3-轮换生成不了 $S_n$（都是偶置换）。
+  - *位置*：[卡片（hw03 ADD）](batches/hw03-diff.md#g-43)
+
 ## <a id="pool"></a>[常驻反例池（已登记）]
-- $S_3$（最小非交换群；$pq$ 阶在 $p \mid q-1$ 时不循环；$\langle(12)\rangle$ 不正规时 [G-20](#g-20)、[G-21](#g-21) 失效；*（v0.3 补丁）* 自然作用的三个稳定化子共轭但互不相同（[G-28](#g-28)），不动点数只有平均值等于轨道数（[G-29](#g-29)）；*（v0.4 补丁）* $\langle(12)\rangle$ 与 $\langle(13)\rangle$ 使 Poincaré 不等式取严格不等号（[G-34](#g-34)），$N=\langle(12)\rangle$ 不正规时 $N$-轨道不等长（[G-32](#g-32)）；*（v0.5 补丁）* $\langle(12)\rangle\langle(13)\rangle$ 不是子群（[G-38](#g-38)）；$C_{S_3}(\langle(12)\rangle)$ 不正规，$A_3$ 正规而不在中心（[G-05](#g-05)）；三个 2 阶子群彼此共轭但都不正规（[G-03](#g-03)）；$(13)^3\notin\langle(12)\rangle$（[G-20](#g-20)）；$a=(12)$、$b=(23)$、$c=(123)$ 时 $abc=(132)$ 而 $acb=e$（[G-35](#g-35)））
-- $A_4$（$12$ 阶无 $6$ 阶子群，拉格朗日逆命题反例；$n_3=4$；无指数 2 子群（[G-17](#g-17)）；$N=V_4$、$P=\langle(12)(34)\rangle$ 时 Frattini 失效（[G-21](#g-21)）；*（v0.3 补丁）* 类长 $1,3,4,4$，3-轮换分裂成 $(123)$、$(132)$ 两类（[G-26](#g-26)）；没有 6 阶子群由 [G-27](#g-27) 证明；$V_4$ 是指数 3 的正规子群，$(12)(34)$ 的类在 $V_4$ 中分成 3 类（[G-26](#g-26) 删"指数 2"））
-- $D_4$（$8$ 阶非交换 $2$-群；正规性不传递；$\langle s\rangle$ 非 Sylow，自正规化失效（[G-22](#g-22)））；$N=\langle r^2,s\rangle$、$P=\langle s\rangle$ 时 Frattini 失效（[G-21](#g-21)）；$p=q=2$ 时说明 [G-11](#g-11) 的 $p^2q$ 型必须要求 $p\neq q$；*（v0.4 补丁）* $D_4\hookrightarrow S_4$，说明 [G-33](#g-33) 的唯一极小子群条件不能删；交换概率 $5/8$（[G-29](#g-29)））
+- $S_3$（最小非交换群；$pq$ 阶在 $p \mid q-1$ 时不循环；$\langle(12)\rangle$ 不正规时 [G-20](#g-20)、[G-21](#g-21) 失效；*（v0.3 补丁）* 自然作用的三个稳定化子共轭但互不相同（[G-28](#g-28)），不动点数只有平均值等于轨道数（[G-29](#g-29)）；*（v0.4 补丁）* $\langle(12)\rangle$ 与 $\langle(13)\rangle$ 使 Poincaré 不等式取严格不等号（[G-34](#g-34)），$N=\langle(12)\rangle$ 不正规时 $N$-轨道不等长（[G-32](#g-32)）；*（v0.5 补丁）* $\langle(12)\rangle\langle(13)\rangle$ 不是子群（[G-38](#g-38)）；$C_{S_3}(\langle(12)\rangle)$ 不正规，$A_3$ 正规而不在中心（[G-05](#g-05)）；三个 2 阶子群彼此共轭但都不正规（[G-03](#g-03)）；$(13)^3\notin\langle(12)\rangle$（[G-20](#g-20)）；$a=(12)$、$b=(23)$、$c=(123)$ 时 $abc=(132)$ 而 $acb=e$（[G-35](#g-35)）；*（v0.6 补丁）* $S_3\to\mathbb Z_6$ 只有 2 个同态，$r\mapsto2$、$s\mapsto3$ 不是同态（[G-41](#g-41)））
+- $A_4$（$12$ 阶无 $6$ 阶子群，拉格朗日逆命题反例；$n_3=4$；无指数 2 子群（[G-17](#g-17)）；$N=V_4$、$P=\langle(12)(34)\rangle$ 时 Frattini 失效（[G-21](#g-21)）；*（v0.3 补丁）* 类长 $1,3,4,4$，3-轮换分裂成 $(123)$、$(132)$ 两类（[G-26](#g-26)）；没有 6 阶子群由 [G-27](#g-27) 证明；$V_4$ 是指数 3 的正规子群，$(12)(34)$ 的类在 $V_4$ 中分成 3 类（[G-26](#g-26) 删"指数 2"）；*（v0.6 补丁）* 3 个 2 阶元生成 $V_4$，$A_4$ 非单（[G-27](#g-27)））
+- $D_4$（$8$ 阶非交换 $2$-群；正规性不传递；$\langle s\rangle$ 非 Sylow，自正规化失效（[G-22](#g-22)））；$N=\langle r^2,s\rangle$、$P=\langle s\rangle$ 时 Frattini 失效（[G-21](#g-21)）；$p=q=2$ 时说明 [G-11](#g-11) 的 $p^2q$ 型必须要求 $p\neq q$；*（v0.4 补丁）* $D_4\hookrightarrow S_4$，说明 [G-33](#g-33) 的唯一极小子群条件不能删；交换概率 $5/8$（[G-29](#g-29)）；*（v0.6 补丁）* $D_4/Z(D_4)\cong V_4$（[G-40](#g-40)）；$\langle(13),(1234)\rangle\cong D_4$（[G-43](#g-43)））
 - $Q_8$（所有子群正规但非交换；非平凡子群全交于中心；*（v0.4 补丁）* 忠实置换作用至少需要 8 个点（[G-33](#g-33)）；类长 $1,1,2,2,2$，交换概率 $5/8$（[G-29](#g-29)）；*（v0.5 补丁）* 只有一个 2 阶子群却不循环（[G-12](#g-12)））
 - $V_4$（互素条件失效时乘积阶反例；非循环交换群最小例；*（v0.3 补丁）* 作用于 $V_4/\langle a\rangle\sqcup V_4/\langle b\rangle$ 时轨道等长而稳定化子不共轭（[G-28](#g-28)）；*（v0.5 补丁）* 3 个 2 阶子群，循环群"每个阶恰一个子群"失效（[G-36](#g-36)）；是三个真子群之并（[G-30](#g-30)））
 - $A_5$（$n_5=6$ 且 $60\mid6!$：[G-02](#g-02) 的 Sylow 版失效时的单群；*（v0.3 补丁）* 类长 $1,15,20,12,12$，由 [G-27](#g-27) 证明是单群；3-轮换型 $(3,1,1)$ 不分裂（[G-26](#g-26)）；*（v0.4 补丁）* $A_4\le A_5$ 指数为 5，$60\mid5!$，核平凡（[G-02](#g-02) 删 $\lvert G\rvert\nmid n!$）；没有指数 2、3、4 的子群（[G-02](#g-02)））
@@ -190,7 +215,7 @@
 - $\mathbb Z_2\times\mathbb Z_4$（同构子群的商不同构，[G-08](#g-08)）
 - $\mathbb Z_{15}\rtimes_4\mathbb Z_2\cong\mathbb Z_3\times D_5$（30 阶：$k^2\equiv1\pmod n$ 有 $\pm1$ 以外的根，[G-23](#g-23)）
 - $\bigoplus_{\mathbb N}\mathbb Z_p$（每个非单位元的阶都是 $p$ 的无限群，[G-19](#g-19)；$S(p)=S(p^2)=\aleph_0$，[G-24](#g-24) 的差分在无限群中失效）
-- *（v0.3 补丁）* $S_4$（类长 $1,6,3,8,6$；正规子群恰为 $\{e\},V_4,A_4,S_4$，[G-25](#g-25)、[G-27](#g-27)）
+- *（v0.3 补丁）* $S_4$（类长 $1,6,3,8,6$；正规子群恰为 $\{e\},V_4,A_4,S_4$，[G-25](#g-25)、[G-27](#g-27)；*（v0.6 补丁）* 全部 2 阶元生成 $S_4$ 本身（[G-27](#g-27)）；$S_4/V_4\cong S_3$（[G-39](#g-39)））
 - *（v0.3 补丁）* $S_5$（$e$、$(2,2,1)$ 型、5-轮换三类之并有 40 个元素，不是子群，[G-27](#g-27)）
 - *（v0.3 补丁）* $D_n$（$n\ge3$）的类结构：$n$ 奇时为 $\{e\}$、$\{r^{\pm i}\}$、全部反射，$Z=\{e\}$；$n$ 偶时为 $\{e\}$、$\{r^{n/2}\}$、$\{r^{\pm i}\}$、$\{r^{2k}s\}$、$\{r^{2k+1}s\}$，$Z=\{e,r^{n/2}\}$（证明见 [hw04 (S5)](batches/hw04-stepwise.md#p-s5)）
 - *（v0.3 补丁）* $GL_2(\mathbb C)\supset B$（上三角矩阵子群，指数无限，其共轭覆盖全群，[G-30](#g-30)）
@@ -201,6 +226,9 @@
 - *（v0.5 补丁）* $D_\infty$（两个 2 阶元之积为无限阶元，[G-35](#g-35)）
 - *（v0.5 补丁）* $\mu_\infty$、$\mathbb Q/\mathbb Z$（没有无限阶元的无限群）；$\mathbb Z(p^\infty)$（无限群，每个真子群都有限）（[G-37](#g-37)）
 - *（v0.5 补丁）* $\mathbb Z_4$（$\mathbb Z_4\to\mathbb Z_2$ 使元素的阶变小，[G-35](#g-35)；生成元不能写成两个交换的 2 阶元之积，[G-09](#g-09)）
+- *（v0.6 补丁）* $\mathbb Z_3$、$V_4$（内自同构平凡而自同构群不平凡，$\operatorname{Inn}\neq\operatorname{Aut}$，[G-40](#g-40)）
+- *（v0.6 补丁）* $\mathbb C^*/\mu_n\cong\mathbb C^*$（群同构于自己的真商群，[G-39](#g-39)）；$\mathbb Z_{12}\to\mathbb Z_{18}$，$k\mapsto k$（不良定，[G-39](#g-39)、[G-41](#g-41)）
+- *（v0.6 补丁）* $(1\,2)(2\,3)=(1\,2\,3)$（不交才能用 lcm 求阶，[G-42](#g-42)）
 
 ## 版本记录
 - **v0.1**：G-01~G-16 + 反例池（初始群论基础版）。
@@ -209,3 +237,4 @@
 - **v0.3**（第四次作业 + 补充题 S1~S5，详见 `batches/hw04-diff.md`）：新增 6 条（G-25~G-30，新开【共轭类计算 / 群作用计数】一节）；补丁 1 处（常驻反例池）。`foundations.md` 新增 F-22~F-24，§0 补充轮换分解与群作用的相关定义；新增 `conventions.md`（生成规范）。
 - **v0.4**（第五次作业 + 补充题 S1~S6，详见 `batches/hw05-diff.md`）：升级 1 条（G-02：任意群的正规核、单群嵌入 $S_n$ / $A_n$）；新增 4 条（G-31~G-34）；补丁 4 处（G-17、G-28、G-29、常驻反例池）。`foundations.md` 新增 F-25（$Q_8$），F-24 增补 $Z(D_n)$，§0 增加正则作用与 $Q_8$ 的定义。
 - **v0.5**（第二次作业 + 补充题 S1~S5，详见 `batches/hw02-diff.md`）：新增 4 条（G-35~G-38，新开【子群结构 / 有限性】一节）；补丁 7 处（G-03、G-05、G-09、G-12、G-20、G-30、常驻反例池），其中 G-05 补全了 v0.2.1 留待的证明。`foundations.md` 新增 F-26、F-27，§0 增补数系与复数、行列式乘法性、Bézout。`conventions.md` 新增 C.8（置换乘法约定）与 D.3（专题）；diff 新增"专题小结"一节（专题 A~D）。
+- **v0.6**（第三次作业 + 补充题 S1~S9，详见 `batches/hw03-diff.md`）：新增 5 条（G-39~G-43，新开【同态 / 商群 / 自同构】与【置换计算 / 生成元】两节）；补丁 2 处（G-27、常驻反例池）。`foundations.md` 新增 F-28、F-29；diff 的"专题小结"为专题 E~I，含两种置换乘法约定的对照表。

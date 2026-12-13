@@ -48,13 +48,15 @@
 <!-- gen:start -->
 [↑ 索引](../lemma-library.md#g-35)
 
-<details><summary>被引用于 12 处</summary>
+<details><summary>被引用于 14 处</summary>
 
 **索引**：[反例池](../lemma-library.md#pool)
 
 **hw02 Diff**：[拆解表 (1)](#tbl-1) · [拆解表 (10)](#tbl-10) · [拆解表 (S1)](#tbl-s1) · [反例池补丁](#patch-pool) · [专题 A](#topic-a) · [附录 (1)](#app-1) · [附录 (10)](#app-10) · [附录 (S1)](#app-s1)
 
 **hw02 逐步**：[(1)](hw02-stepwise.md#p-1) · [(10)](hw02-stepwise.md#p-10) · [(S1)](hw02-stepwise.md#p-s1)
+
+**hw03 Diff**：[G-41 卡](hw03-diff.md#g-41) · [专题 G](hw03-diff.md#topic-g)
 
 </details>
 <!-- gen:end -->
@@ -112,13 +114,17 @@
 <!-- gen:start -->
 [↑ 索引](../lemma-library.md#g-36)
 
-<details><summary>被引用于 19 处</summary>
+<details><summary>被引用于 25 处</summary>
 
 **索引**：[反例池](../lemma-library.md#pool)
 
 **hw02 Diff**：[拆解表 (4)](#tbl-4) · [G-37 卡 第 3 步](#g-37-3) · [G-37 卡 第 4 步](#g-37-4) · [G-37 卡 第 6 步](#g-37-6) · [G-09 补丁 第 2 步](#patch-g-09-2) · [G-12 补丁](#patch-g-12) · [G-12 补丁 第 1 步](#patch-g-12-1) · [G-12 补丁 第 2 步](#patch-g-12-2) · [G-12 补丁 第 3 步](#patch-g-12-3) · [反例池补丁](#patch-pool) · [专题 A](#topic-a) · [专题 B](#topic-b) · [附录 (4)](#app-4)
 
 **hw02 逐步**：[(4)](hw02-stepwise.md#p-4) · [(S2) 第 3 步](hw02-stepwise.md#p-s2-3) · [(S3) 第 2 步](hw02-stepwise.md#p-s3-2) · [(S3) 第 4 步](hw02-stepwise.md#p-s3-4) · [(S3)](hw02-stepwise.md#p-s3)
+
+**hw03 Diff**：[G-41 卡 第 7 步](hw03-diff.md#g-41-7) · [G-41 卡 第 9 步](hw03-diff.md#g-41-9) · [G-41 卡 第 11 步](hw03-diff.md#g-41-11) · [专题 G](hw03-diff.md#topic-g)
+
+**hw03 逐步**：[(S4) 第 5 步](hw03-stepwise.md#p-s4-5) · [(S6) 第 3 步](hw03-stepwise.md#p-s6-3)
 
 </details>
 <!-- gen:end -->
