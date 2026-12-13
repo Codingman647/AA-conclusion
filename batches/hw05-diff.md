@@ -40,7 +40,7 @@
 <!-- gen:start -->
 [↑ 索引](../lemma-library.md#g-02)
 
-<details><summary>被引用于 17 处</summary>
+<details><summary>被引用于 20 处</summary>
 
 **索引**：[反例池](../lemma-library.md#pool)
 
@@ -51,6 +51,8 @@
 **hw05 Diff**：[拆解表 (2)](#tbl-2) · [拆解表 (S1)](#tbl-s1) · [G-34 卡](#g-34) · [反例池补丁](#patch-pool) · [SKIP](#skip) · [附录 (2)](#app-2) · [附录 (S1)](#app-s1)
 
 **hw05 逐步**：[(2)](hw05-stepwise.md#p-2) · [(S1) 第 2 步](hw05-stepwise.md#p-s1-2) · [(S1)](hw05-stepwise.md#p-s1)
+
+**hw02 Diff**：[G-20 补丁](hw02-diff.md#patch-g-20) · [G-20 补丁 第 3 步](hw02-diff.md#patch-g-20-3) · [专题 D](hw02-diff.md#topic-d)
 
 </details>
 <!-- gen:end -->
