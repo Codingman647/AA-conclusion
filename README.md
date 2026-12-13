@@ -7,6 +7,7 @@
 - `batches/hwNN-stepwise.md`：每批作业的逐步有据证明，每一步下面写明依据。
 - `foundations.md`：逐步证明引用的基础事实 F-xx（各附证明）与库引理的逐步版证明。
 - `conventions.md`：生成规范（注意事项），每批都按它生成；原题较少时按其中 D 节补充经典题，编号为 (S1)(S2)…。
+- `tools/linkify.py`：给 F-xx、G-xx、题号引用加跳转链接，并在被引用处生成可折叠的"被引用于"列表。每批写完后运行 `python3 tools/linkify.py`，再运行 `python3 tools/linkify.py --check` 检查。适用于 Typora、VS Code 预览与 GitHub。
 
 ## 已处理批次
 

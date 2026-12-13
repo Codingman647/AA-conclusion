@@ -21,7 +21,25 @@
 
 ## 第一部分：基础事实
 
-### F-01 元素的阶
+### <a id="f-01"></a>F-01 元素的阶
+<!-- gen:start -->
+<details><summary>被引用于 51 处</summary>
+
+**基础事实**：[F-05 第 1 步](#f-05-1) · [F-05 第 3 步](#f-05-3) · [F-06 第 4 步](#f-06-4) · [F-12 第 2 步](#f-12-2) · [F-14 第 1 步](#f-14-1) · [F-14 第 2 步](#f-14-2) · [F-14 第 4 步](#f-14-4) · [F-18 第 3 步](#f-18-3) · [F-20 第 1 步](#f-20-1) · [F-20 第 2 步](#f-20-2) · [F-24 第 6 步](#f-24-6) · [F-24 第 7 步](#f-24-7) · [F-25 第 1 步](#f-25-1) · [G-09 逐步版 第 2 步](#g-09-2) · [G-09 逐步版 第 4 步](#g-09-4) · [G-09 逐步版 第 5 步](#g-09-5) · [G-10 逐步版 第 2 步](#g-10-2)
+
+**hw06 Diff**：[G-17 卡 第 1 步](batches/hw06-diff.md#g-17-1) · [G-17 卡 第 6 步](batches/hw06-diff.md#g-17-6) · [G-17 卡 第 8 步](batches/hw06-diff.md#g-17-8) · [G-17 卡 第 11 步](batches/hw06-diff.md#g-17-11) · [G-19 卡 第 1 步](batches/hw06-diff.md#g-19-1) · [G-20 卡 第 2 步](batches/hw06-diff.md#g-20-2) · [G-20 卡 第 4 步](batches/hw06-diff.md#g-20-4) · [G-23 卡 第 2 步](batches/hw06-diff.md#g-23-2) · [G-23 卡 第 3 步](batches/hw06-diff.md#g-23-3) · [G-23 卡 第 5 步](batches/hw06-diff.md#g-23-5) · [G-23 卡 第 7 步](batches/hw06-diff.md#g-23-7) · [G-23 卡 第 8 步](batches/hw06-diff.md#g-23-8) · [G-23 卡 第 9 步](batches/hw06-diff.md#g-23-9) · [G-23 卡 第 12 步](batches/hw06-diff.md#g-23-12) · [G-24 卡 第 5 步](batches/hw06-diff.md#g-24-5) · [G-10 卡 第 2 步](batches/hw06-diff.md#g-10-2) · [G-10 卡 第 7 步](batches/hw06-diff.md#g-10-7) · [G-10 卡 第 8 步](batches/hw06-diff.md#g-10-8) · [G-11 卡 第 15 步](batches/hw06-diff.md#g-11-15) · [G-11 卡 第 16 步](batches/hw06-diff.md#g-11-16)
+
+**hw06 逐步**：[(3) 第 1 步](batches/hw06-stepwise.md#p-3-1) · [(4) 第 6 步](batches/hw06-stepwise.md#p-4-6) · [(4) 第 10 步](batches/hw06-stepwise.md#p-4-10) · [(8) 第 6 步](batches/hw06-stepwise.md#p-8-6) · [(8) 第 8 步](batches/hw06-stepwise.md#p-8-8) · [(9) 第 2 步](batches/hw06-stepwise.md#p-9-2) · [(9) 第 4 步](batches/hw06-stepwise.md#p-9-4) · [(9) 第 9 步](batches/hw06-stepwise.md#p-9-9) · [(9) 第 10 步](batches/hw06-stepwise.md#p-9-10) · [(9) 第 16 步](batches/hw06-stepwise.md#p-9-16) · [(11) 第 2 步](batches/hw06-stepwise.md#p-11-2)
+
+**hw04 逐步**：[(S5) 第 3 步](batches/hw04-stepwise.md#p-s5-3)
+
+**hw05 Diff**：[G-33 卡 第 8 步](batches/hw05-diff.md#g-33-8)
+
+**hw05 逐步**：[(1) 第 3 步](batches/hw05-stepwise.md#p-1-3)
+
+</details>
+<!-- gen:end -->
+
 **命题：** 设 $x\in G$ 的阶为有限的 $n$。(i) $x^m=e\iff n\mid m$；进而 $x^i=x^j\iff i\equiv j\pmod n$。(ii) $e,x,\dots,x^{n-1}$ 互不相同，且 $\langle x\rangle=\{e,x,\dots,x^{n-1}\}$，所以 $\lvert\langle x\rangle\rvert=\operatorname{ord}x$。(iii) 若 $G$ 有限，则 $G$ 中每个元素的阶都有限，且 $\operatorname{ord}x\mid\lvert G\rvert$。
 
 **证明：**
@@ -42,7 +60,23 @@
 8. $\operatorname{ord}x=\lvert\langle x\rangle\rvert$ 整除 $\lvert G\rvert$。
     - 【依据】第 6 步；Lagrange 定理（子群的阶整除群的阶）。
 
-### F-02 共轭是自同构
+### <a id="f-02"></a>F-02 共轭是自同构
+<!-- gen:start -->
+<details><summary>被引用于 19 处</summary>
+
+**基础事实**：[F-09 第 5 步](#f-09-5) · [F-10 第 5 步](#f-10-5) · [F-24 第 1 步](#f-24-1) · [G-03 逐步版 第 2 步](#g-03-2)
+
+**hw06 Diff**：[G-17 卡 第 18 步](batches/hw06-diff.md#g-17-18) · [G-18 卡 第 14 步](batches/hw06-diff.md#g-18-14) · [G-21 卡 第 2 步](batches/hw06-diff.md#g-21-2) · [G-22 卡 第 3 步](batches/hw06-diff.md#g-22-3) · [G-23 卡 第 4 步](batches/hw06-diff.md#g-23-4) · [G-23 卡 第 5 步](batches/hw06-diff.md#g-23-5)
+
+**hw06 逐步**：[(2) 第 1 步](batches/hw06-stepwise.md#p-2-1) · [(7) 第 5 步](batches/hw06-stepwise.md#p-7-5) · [(8) 第 12 步](batches/hw06-stepwise.md#p-8-12) · [(9) 第 6 步](batches/hw06-stepwise.md#p-9-6)
+
+**hw04 Diff**：[G-25 卡 第 4 步](batches/hw04-diff.md#g-25-4) · [G-26 卡 第 8 步](batches/hw04-diff.md#g-26-8) · [G-30 卡 第 2 步](batches/hw04-diff.md#g-30-2)
+
+**hw04 逐步**：[(3) 第 1 步](batches/hw04-stepwise.md#p-3-1) · [(S4) 第 3 步](batches/hw04-stepwise.md#p-s4-3)
+
+</details>
+<!-- gen:end -->
+
 **命题：** 固定 $g\in G$，令 $c_g(x)=gxg^{-1}$。则 $c_g$ 是 $G$ 到自身的同构；$\operatorname{ord}(gxg^{-1})=\operatorname{ord}(x)$；若 $H\le G$，则 $gHg^{-1}\le G$ 且 $\lvert gHg^{-1}\rvert=\lvert H\rvert$。
 
 **证明：**
@@ -59,7 +93,21 @@
 6. $gHg^{-1}=c_g(H)$ 是子群，且 $\lvert gHg^{-1}\rvert=\lvert H\rvert$。
     - 【依据】同态像是子群；$c_g$ 是单射，所以限制在 $H$ 上是 $H\to gHg^{-1}$ 的双射。
 
-### F-03 指数为 2 的子群必正规
+### <a id="f-03"></a>F-03 指数为 2 的子群必正规
+<!-- gen:start -->
+<details><summary>被引用于 7 处</summary>
+
+**hw06 Diff**：[G-23 卡 第 2 步](batches/hw06-diff.md#g-23-2)
+
+**hw06 逐步**：[(9) 第 3 步](batches/hw06-stepwise.md#p-9-3)
+
+**hw04 Diff**：[G-26 卡](batches/hw04-diff.md#g-26) · [G-26 卡 第 1 步](batches/hw04-diff.md#g-26-1) · [G-27 卡](batches/hw04-diff.md#g-27) · [G-27 卡 第 11 步](batches/hw04-diff.md#g-27-11)
+
+**hw04 逐步**：[(S2) 第 8 步](batches/hw04-stepwise.md#p-s2-8)
+
+</details>
+<!-- gen:end -->
+
 **命题：** $H\le G$，$[G:H]=2$ ⇒ $H\trianglelefteq G$。
 
 **证明：**
@@ -76,7 +124,19 @@
 6. $H\trianglelefteq G$。
     - 【依据】第 4、5 步给出对一切 $g$ 有 $g^{-1}Hg\subseteq H$；$g$ 取遍 $G$ 时 $g^{-1}$ 也取遍 $G$；正规子群的定义（只验证包含即可）。
 
-### F-04 阶互素的子群交平凡
+### <a id="f-04"></a>F-04 阶互素的子群交平凡
+<!-- gen:start -->
+<details><summary>被引用于 4 处</summary>
+
+**基础事实**：[G-09 逐步版 第 4 步](#g-09-4)
+
+**hw06 Diff**：[G-11 卡 第 4 步](batches/hw06-diff.md#g-11-4)
+
+**hw06 逐步**：[(4) 第 7 步](batches/hw06-stepwise.md#p-4-7) · [(5) 第 5 步](batches/hw06-stepwise.md#p-5-5)
+
+</details>
+<!-- gen:end -->
+
 **命题：** $H,K\le G$ 有限，$\gcd(\lvert H\rvert,\lvert K\rvert)=1$ ⇒ $H\cap K=\{e\}$。
 
 **证明：**
@@ -87,18 +147,44 @@
 3. $\lvert H\cap K\rvert=1$，即 $H\cap K=\{e\}$。
     - 【依据】第 2 步；$\gcd(\lvert H\rvert,\lvert K\rvert)=1$，公因数只能是 1。
 
-### F-05 素数阶群循环
+### <a id="f-05"></a>F-05 素数阶群循环
+<!-- gen:start -->
+<details><summary>被引用于 9 处</summary>
+
+**基础事实**：[G-04 逐步版 第 7 步](#g-04-7)
+
+**hw06 Diff**：[G-17 卡 第 10 步](batches/hw06-diff.md#g-17-10) · [G-11 卡 第 11 步](batches/hw06-diff.md#g-11-11) · [G-11 卡 第 14 步](batches/hw06-diff.md#g-11-14)
+
+**hw06 逐步**：[(4) 第 6 步](batches/hw06-stepwise.md#p-4-6) · [(5) 第 8 步](batches/hw06-stepwise.md#p-5-8)
+
+**hw05 Diff**：[G-02 卡 第 8 步](batches/hw05-diff.md#g-02-8) · [G-29 补丁 第 3 步](batches/hw05-diff.md#patch-g-29-3)
+
+**hw05 逐步**：[(S6) 第 3 步](batches/hw05-stepwise.md#p-s6-3)
+
+</details>
+<!-- gen:end -->
+
 **命题：** $\lvert G\rvert=p$（素数）⇒ 对任一 $x\neq e$，$G=\langle x\rangle$。
 
 **证明：**
-1. $\operatorname{ord}x\in\{1,p\}$。
-    - 【依据】F-01（有限群中元素的阶整除群的阶）；$p$ 是素数。
+1. <a id="f-05-1"></a>$\operatorname{ord}x\in\{1,p\}$。
+    - 【依据】[F-01](#f-01)（有限群中元素的阶整除群的阶）；$p$ 是素数。
 2. $\operatorname{ord}x\neq1$，所以 $\operatorname{ord}x=p$。
     - 【依据】$x\neq e$，而阶为 1 意味着 $x^1=e$。
-3. $\lvert\langle x\rangle\rvert=p=\lvert G\rvert$，所以 $\langle x\rangle=G$。
-    - 【依据】F-01（$\lvert\langle x\rangle\rvert=\operatorname{ord}x$）；有限集的子集与它等大则相等。
+3. <a id="f-05-3"></a>$\lvert\langle x\rangle\rvert=p=\lvert G\rvert$，所以 $\langle x\rangle=G$。
+    - 【依据】[F-01](#f-01)（$\lvert\langle x\rangle\rvert=\operatorname{ord}x$）；有限集的子集与它等大则相等。
 
-### F-06 $\mathbb Z_n$ 中元素的阶
+### <a id="f-06"></a>F-06 $\mathbb Z_n$ 中元素的阶
+<!-- gen:start -->
+<details><summary>被引用于 3 处</summary>
+
+**hw06 逐步**：[(11) 第 7 步](batches/hw06-stepwise.md#p-11-7) · [(11) 第 8 步](batches/hw06-stepwise.md#p-11-8)
+
+**hw05 Diff**：[G-33 卡 第 8 步](batches/hw05-diff.md#g-33-8)
+
+</details>
+<!-- gen:end -->
+
 **命题：** 在 $\mathbb Z_n=\{0,1,\dots,n-1\}$（模 $n$ 加法）中，$\operatorname{ord}b=n/\gcd(b,n)$（约定 $\gcd(0,n)=n$）；$b$ 是生成元 $\iff\gcd(b,n)=1$。
 
 **证明：**
@@ -108,10 +194,18 @@
     - 【依据】同余的定义；两边约去 $d$；Euclid 引理（$n'\mid kb'$ 且 $\gcd(n',b')=1$ ⇒ $n'\mid k$）。
 3. 使 $kb=0$ 的最小正整数 $k$ 是 $n'$，即 $\operatorname{ord}b=n/d$。
     - 【依据】第 2 步；阶的定义（加法记号下是使 $kb=0$ 的最小正整数 $k$）。
-4. $b$ 生成 $\mathbb Z_n\iff\lvert\langle b\rangle\rvert=n\iff\operatorname{ord}b=n\iff d=1$。
-    - 【依据】F-01（$\lvert\langle b\rangle\rvert=\operatorname{ord}b$）；第 3 步。
+4. <a id="f-06-4"></a>$b$ 生成 $\mathbb Z_n\iff\lvert\langle b\rangle\rvert=n\iff\operatorname{ord}b=n\iff d=1$。
+    - 【依据】[F-01](#f-01)（$\lvert\langle b\rangle\rvert=\operatorname{ord}b$）；第 3 步。
 
-### F-07 无不动点的对合是不交对换之积
+### <a id="f-07"></a>F-07 无不动点的对合是不交对换之积
+<!-- gen:start -->
+<details><summary>被引用于 1 处</summary>
+
+**hw06 逐步**：[(1) 第 6 步](batches/hw06-stepwise.md#p-1-6)
+
+</details>
+<!-- gen:end -->
+
 **命题：** $X$ 为 $2n$ 元集，$\sigma\in\operatorname{Sym}(X)$，$\sigma^2=\mathrm{id}$ 且 $\sigma$ 没有不动点 ⇒ $\sigma$ 是 $n$ 个互不相交的对换之积。
 
 **证明：**
@@ -124,7 +218,25 @@
 4. 令 $\tau=(x_1\ \sigma(x_1))\cdots(x_n\ \sigma(x_n))$，这些对换两两不交，且 $\tau$ 与 $\sigma$ 在每个点上取值相同，所以 $\sigma=\tau$。
     - 【依据】第 3 步；不交对换各自只移动自己的两个点：对 $y=x_i$ 有 $\tau(y)=\sigma(x_i)=\sigma(y)$，对 $y=\sigma(x_i)$ 有 $\tau(y)=x_i=\sigma^2(x_i)=\sigma(y)$。
 
-### F-08 作用与到对称群的同态
+### <a id="f-08"></a>F-08 作用与到对称群的同态
+<!-- gen:start -->
+<details><summary>被引用于 21 处</summary>
+
+**基础事实**：[G-02 逐步版 第 1 步](#g-02-1)
+
+**hw06 Diff**：[G-17 卡 第 2 步](batches/hw06-diff.md#g-17-2) · [G-18 卡 第 12 步](batches/hw06-diff.md#g-18-12)
+
+**hw06 逐步**：[(1) 第 2 步](batches/hw06-stepwise.md#p-1-2) · [(6) 第 6 步](batches/hw06-stepwise.md#p-6-6)
+
+**hw04 Diff**：[G-28 卡 第 6 步](batches/hw04-diff.md#g-28-6) · [G-28 卡 第 9 步](batches/hw04-diff.md#g-28-9) · [G-28 卡 第 14 步](batches/hw04-diff.md#g-28-14) · [G-30 卡 第 4 步](batches/hw04-diff.md#g-30-4)
+
+**hw05 Diff**：[G-02 卡 第 1 步](batches/hw05-diff.md#g-02-1) · [G-33 卡 第 3 步](batches/hw05-diff.md#g-33-3) · [G-33 卡 第 5 步](batches/hw05-diff.md#g-33-5) · [G-33 卡](batches/hw05-diff.md#g-33) · [G-34 卡 第 1 步](batches/hw05-diff.md#g-34-1) · [G-28 补丁 第 4 步](batches/hw05-diff.md#patch-g-28-4) · [G-17 补丁 第 6 步](batches/hw05-diff.md#patch-g-17-6)
+
+**hw05 逐步**：[(1) 第 1 步](batches/hw05-stepwise.md#p-1-1) · [(2) 第 1 步](batches/hw05-stepwise.md#p-2-1) · [(S2) 第 6 步](batches/hw05-stepwise.md#p-s2-6) · [(S3) 第 1 步](batches/hw05-stepwise.md#p-s3-1) · [(S4) 第 1 步](batches/hw05-stepwise.md#p-s4-1)
+
+</details>
+<!-- gen:end -->
+
 **命题：** (i) 群 $G$ 在集合 $X$ 上的作用给出同态 $\rho:G\to\operatorname{Sym}(X)$，$\rho(g)(x)=g\cdot x$。(ii) 左乘作用于 $G$ 本身给出单同态 $\lambda:G\to\operatorname{Sym}(G)$（左正则表示）。(iii) 设 $H\le G$，左乘作用 $g\cdot xH=gxH$ 定义良好；它给出的同态的核为 $K=\bigcap_{x\in G}xHx^{-1}$，且 $K\le H$，$K\trianglelefteq G$。
 
 **证明：**
@@ -143,7 +255,21 @@
 7. 取 $x=e$ 得 $K\subseteq H$；$K$ 是同态的核，所以 $K\trianglelefteq G$。
     - 【依据】第 6 步；同态的核是正规子群。
 
-### F-09 正规化子
+### <a id="f-09"></a>F-09 正规化子
+<!-- gen:start -->
+<details><summary>被引用于 25 处</summary>
+
+**hw06 Diff**：[G-18 卡 第 6 步](batches/hw06-diff.md#g-18-6) · [G-18 卡 第 15 步](batches/hw06-diff.md#g-18-15) · [G-21 卡 第 6 步](batches/hw06-diff.md#g-21-6) · [G-22 卡 第 1 步](batches/hw06-diff.md#g-22-1) · [G-22 卡 第 5 步](batches/hw06-diff.md#g-22-5) · [G-22 卡 第 6 步](batches/hw06-diff.md#g-22-6) · [G-22 卡 第 8 步](batches/hw06-diff.md#g-22-8) · [G-22 卡 第 9 步](batches/hw06-diff.md#g-22-9) · [G-22 卡 第 10 步](batches/hw06-diff.md#g-22-10) · [G-22 卡 第 11 步](batches/hw06-diff.md#g-22-11) · [G-22 卡 第 14 步](batches/hw06-diff.md#g-22-14) · [G-14 补丁 第 3 步](batches/hw06-diff.md#patch-g-14-3)
+
+**hw06 逐步**：[(2) 第 3 步](batches/hw06-stepwise.md#p-2-3) · [(2) 第 4 步](batches/hw06-stepwise.md#p-2-4) · [(2) 第 6 步](batches/hw06-stepwise.md#p-2-6) · [(6) 第 5 步](batches/hw06-stepwise.md#p-6-5) · [(7) 第 1 步](batches/hw06-stepwise.md#p-7-1)
+
+**hw04 Diff**：[拆解表 (3)](batches/hw04-diff.md#tbl-3) · [G-28 卡 第 13 步](batches/hw04-diff.md#g-28-13) · [G-30 卡 第 1 步](batches/hw04-diff.md#g-30-1) · [SKIP](batches/hw04-diff.md#skip) · [附录 (3)](batches/hw04-diff.md#app-3)
+
+**hw04 逐步**：[(3) 第 6 步](batches/hw04-stepwise.md#p-3-6) · [(3)](batches/hw04-stepwise.md#p-3) · [(S4) 第 2 步](batches/hw04-stepwise.md#p-s4-2)
+
+</details>
+<!-- gen:end -->
+
 **命题：** 设 $H\le G$。(i) $N_G(H)$ 是子群，$H\le N_G(H)$，且 $H\trianglelefteq N_G(H)$。(ii) $H\trianglelefteq G\iff N_G(H)=G$。(iii) $g\cdot K=gKg^{-1}$ 是 $G$ 在其全体子群构成的集合上的作用，且 $\operatorname{Stab}(H)=N_G(H)$。
 
 **证明：**
@@ -155,12 +281,24 @@
     - 【依据】第 2 步（$H$ 是 $N_G(H)$ 的子群）；正规化子的定义（$N_G(H)$ 中每个 $g$ 都满足 $gHg^{-1}=H$，这正是"$H$ 在 $N_G(H)$ 中正规"）。
 4. $H\trianglelefteq G\iff$ 对一切 $g$ 有 $gHg^{-1}=H\iff N_G(H)=G$。
     - 【依据】正规子群的定义；正规化子的定义。
-5. 对子群 $K$，$gKg^{-1}$ 仍是子群；$e\cdot K=K$，$(gk)\cdot K=g(kKk^{-1})g^{-1}=g\cdot(k\cdot K)$。所以这是一个作用。
-    - 【依据】F-02（共轭把子群映成同阶子群）；作用的定义。
+5. <a id="f-09-5"></a>对子群 $K$，$gKg^{-1}$ 仍是子群；$e\cdot K=K$，$(gk)\cdot K=g(kKk^{-1})g^{-1}=g\cdot(k\cdot K)$。所以这是一个作用。
+    - 【依据】[F-02](#f-02)（共轭把子群映成同阶子群）；作用的定义。
 6. $\operatorname{Stab}(H)=\{g:gHg^{-1}=H\}=N_G(H)$。
     - 【依据】稳定化子的定义；正规化子的定义。
 
-### F-10 Sylow 子群的遗传与共轭
+### <a id="f-10"></a>F-10 Sylow 子群的遗传与共轭
+<!-- gen:start -->
+<details><summary>被引用于 6 处</summary>
+
+**基础事实**：[F-11 第 3 步](#f-11-3)
+
+**hw06 Diff**：[G-22 卡 第 1 步](batches/hw06-diff.md#g-22-1) · [G-22 卡 第 6 步](batches/hw06-diff.md#g-22-6) · [G-02 补丁 第 1 步](batches/hw06-diff.md#patch-g-02-1)
+
+**hw06 逐步**：[(6) 第 4 步](batches/hw06-stepwise.md#p-6-4) · [(7) 第 2 步](batches/hw06-stepwise.md#p-7-2)
+
+</details>
+<!-- gen:end -->
+
 **命题：** $G$ 有限，$P\in\mathrm{Syl}_p(G)$。(i) 若 $P\le H\le G$，则 $P\in\mathrm{Syl}_p(H)$。(ii) 对任意 $g\in G$，$gPg^{-1}\in\mathrm{Syl}_p(G)$。
 
 **证明：**
@@ -172,10 +310,20 @@
     - 【依据】若 $p^{a+1}\mid\lvert H\rvert$，则由第 2 步 $p^{a+1}\mid p^am$，即 $p\mid m$，矛盾；整除的传递性。
 4. $P\in\mathrm{Syl}_p(H)$。
     - 【依据】第 1、3 步（$P\le H$ 且 $\lvert P\rvert$ 等于 $\lvert H\rvert$ 的 $p$-部分）；Sylow 子群的定义。
-5. $gPg^{-1}$ 是 $G$ 的子群且阶为 $p^a$，所以 $gPg^{-1}\in\mathrm{Syl}_p(G)$。
-    - 【依据】F-02（共轭把子群映成同阶子群）；Sylow 子群的定义。
+5. <a id="f-10-5"></a>$gPg^{-1}$ 是 $G$ 的子群且阶为 $p^a$，所以 $gPg^{-1}\in\mathrm{Syl}_p(G)$。
+    - 【依据】[F-02](#f-02)（共轭把子群映成同阶子群）；Sylow 子群的定义。
 
-### F-11 Sylow 子群正规 ⇔ 唯一
+### <a id="f-11"></a>F-11 Sylow 子群正规 ⇔ 唯一
+<!-- gen:start -->
+<details><summary>被引用于 9 处</summary>
+
+**hw06 Diff**：[G-22 卡 第 2 步](batches/hw06-diff.md#g-22-2) · [G-22 卡 第 12 步](batches/hw06-diff.md#g-22-12) · [G-11 卡 第 1 步](batches/hw06-diff.md#g-11-1) · [G-02 补丁 第 4 步](batches/hw06-diff.md#patch-g-02-4) · [G-03 补丁 第 3 步](batches/hw06-diff.md#patch-g-03-3)
+
+**hw06 逐步**：[(4) 第 5 步](batches/hw06-stepwise.md#p-4-5) · [(5) 第 4 步](batches/hw06-stepwise.md#p-5-4) · [(6) 第 3 步](batches/hw06-stepwise.md#p-6-3) · [(7) 第 3 步](batches/hw06-stepwise.md#p-7-3)
+
+</details>
+<!-- gen:end -->
+
 **命题：** $G$ 有限，$P\in\mathrm{Syl}_p(G)$，则 $P\trianglelefteq G\iff n_p=1$。
 
 **证明：**
@@ -183,19 +331,39 @@
     - 【依据】Sylow 第二定理（任意两个 Sylow $p$-子群共轭）。
 2. $Q=gPg^{-1}=P$，所以 $\mathrm{Syl}_p(G)=\{P\}$，$n_p=1$。
     - 【依据】$P$ 正规（正规子群的定义）。
-3. 反之设 $n_p=1$。对任意 $g$，$gPg^{-1}\in\mathrm{Syl}_p(G)=\{P\}$，所以 $gPg^{-1}=P$，$P\trianglelefteq G$。
-    - 【依据】F-10（Sylow 子群的共轭仍是 Sylow 子群）；正规子群的定义。
+3. <a id="f-11-3"></a>反之设 $n_p=1$。对任意 $g$，$gPg^{-1}\in\mathrm{Syl}_p(G)=\{P\}$，所以 $gPg^{-1}=P$，$P\trianglelefteq G$。
+    - 【依据】[F-10](#f-10)（Sylow 子群的共轭仍是 Sylow 子群）；正规子群的定义。
 
-### F-12 商群中元素的阶
+### <a id="f-12"></a>F-12 商群中元素的阶
+<!-- gen:start -->
+<details><summary>被引用于 2 处</summary>
+
+**hw06 Diff**：[G-20 卡 第 1 步](batches/hw06-diff.md#g-20-1)
+
+**hw06 逐步**：[(8) 第 7 步](batches/hw06-stepwise.md#p-8-7)
+
+</details>
+<!-- gen:end -->
+
 **命题：** $N\trianglelefteq G$，$x$ 的阶为有限的 $n$ ⇒ $\operatorname{ord}(xN)\mid n$。
 
 **证明：**
 1. $(xN)^n=x^nN=eN=N$。
     - 【依据】商群运算 $(xN)(yN)=xyN$，对 $n$ 归纳；$x^n=e$。
-2. $\operatorname{ord}(xN)\mid n$。
-    - 【依据】F-01（$y^m=e\iff\operatorname{ord}y\mid m$），在群 $G/N$ 中对 $y=xN$ 使用（$N$ 是 $G/N$ 的单位元）。
+2. <a id="f-12-2"></a>$\operatorname{ord}(xN)\mid n$。
+    - 【依据】[F-01](#f-01)（$y^m=e\iff\operatorname{ord}y\mid m$），在群 $G/N$ 中对 $y=xN$ 使用（$N$ 是 $G/N$ 的单位元）。
 
-### F-13 交平凡时乘积表示唯一
+### <a id="f-13"></a>F-13 交平凡时乘积表示唯一
+<!-- gen:start -->
+<details><summary>被引用于 2 处</summary>
+
+**基础事实**：[G-08 逐步版 第 4 步](#g-08-4)
+
+**hw06 逐步**：[(10) 第 7 步](batches/hw06-stepwise.md#p-10-7)
+
+</details>
+<!-- gen:end -->
+
 **命题：** $H,K\le G$，$H\cap K=\{e\}$。若 $hk=h'k'$（$h,h'\in H$，$k,k'\in K$），则 $h=h'$，$k=k'$。
 
 **证明：**
@@ -206,20 +374,38 @@
 3. $h=h'$，$k=k'$。
     - 【依据】第 2 步：$h'^{-1}h=e$ 且 $k'k^{-1}=e$。
 
-### F-14 $n$ 阶循环群同构于 $\mathbb Z_n$
+### <a id="f-14"></a>F-14 $n$ 阶循环群同构于 $\mathbb Z_n$
+<!-- gen:start -->
+<details><summary>被引用于 7 处</summary>
+
+**hw06 Diff**：[G-23 卡 第 8 步](batches/hw06-diff.md#g-23-8) · [G-10 卡 第 9 步](batches/hw06-diff.md#g-10-9) · [G-11 卡 第 11 步](batches/hw06-diff.md#g-11-11) · [G-11 卡 第 15 步](batches/hw06-diff.md#g-11-15) · [G-11 卡 第 16 步](batches/hw06-diff.md#g-11-16) · [G-11 卡 第 17 步](batches/hw06-diff.md#g-11-17)
+
+**hw06 逐步**：[(9) 第 9 步](batches/hw06-stepwise.md#p-9-9)
+
+</details>
+<!-- gen:end -->
+
 **命题：** $G=\langle g\rangle$，$\lvert G\rvert=n$ ⇒ $\psi:\mathbb Z_n\to G$，$\psi(k)=g^k$ 是同构。
 
 **证明：**
-1. $\operatorname{ord}g=n$。
-    - 【依据】F-01（$\lvert\langle g\rangle\rvert=\operatorname{ord}g$）。
-2. $\psi$ 定义良好：$k\equiv k'\pmod n\Rightarrow g^k=g^{k'}$。
-    - 【依据】F-01（$g^i=g^j\iff i\equiv j\pmod{\operatorname{ord}g}$）。
+1. <a id="f-14-1"></a>$\operatorname{ord}g=n$。
+    - 【依据】[F-01](#f-01)（$\lvert\langle g\rangle\rvert=\operatorname{ord}g$）。
+2. <a id="f-14-2"></a>$\psi$ 定义良好：$k\equiv k'\pmod n\Rightarrow g^k=g^{k'}$。
+    - 【依据】[F-01](#f-01)（$g^i=g^j\iff i\equiv j\pmod{\operatorname{ord}g}$）。
 3. $\psi(k+k')=g^{k+k'}=g^kg^{k'}=\psi(k)\psi(k')$。
     - 【依据】指数律；$\mathbb Z_n$ 中的加法是模 $n$ 加法，由第 2 步，取哪个代表元都不影响结果。
-4. $\psi$ 是单射；又 $\lvert\mathbb Z_n\rvert=\lvert G\rvert=n$，所以 $\psi$ 是双射，从而是同构。
-    - 【依据】F-01（$g^k=g^{k'}\Rightarrow k\equiv k'\pmod n$）；有限集之间、两边等大的单射是双射；同构的定义。
+4. <a id="f-14-4"></a>$\psi$ 是单射；又 $\lvert\mathbb Z_n\rvert=\lvert G\rvert=n$，所以 $\psi$ 是双射，从而是同构。
+    - 【依据】[F-01](#f-01)（$g^k=g^{k'}\Rightarrow k\equiv k'\pmod n$）；有限集之间、两边等大的单射是双射；同构的定义。
 
-### F-15 同构保持元素的阶与子群的阶
+### <a id="f-15"></a>F-15 同构保持元素的阶与子群的阶
+<!-- gen:start -->
+<details><summary>被引用于 5 处</summary>
+
+**hw06 Diff**：[G-17 卡 第 14 步](batches/hw06-diff.md#g-17-14) · [G-20 卡 第 9 步](batches/hw06-diff.md#g-20-9) · [G-22 卡 第 12 步](batches/hw06-diff.md#g-22-12) · [G-10 卡 第 5 步](batches/hw06-diff.md#g-10-5) · [G-03 补丁 第 2 步](batches/hw06-diff.md#patch-g-03-2)
+
+</details>
+<!-- gen:end -->
+
 **命题：** 设 $\varphi:G\to G'$ 是同构。(i) $\operatorname{ord}\varphi(x)=\operatorname{ord}x$（含阶无限的情形）。(ii) 若 $H\le G$，则 $\varphi(H)\le G'$ 且 $\lvert\varphi(H)\rvert=\lvert H\rvert$。(iii) 若 $H$ 是 $G$ 中唯一的 $k$ 阶子群，则 $H\operatorname{char}G$。
 
 **证明：**
@@ -234,7 +420,17 @@
 5. 若 $H$ 是唯一的 $k$ 阶子群，则对 $G$ 的任一自同构 $\sigma$，$\sigma(H)$ 也是 $k$ 阶子群，所以 $\sigma(H)=H$，$H\operatorname{char}G$。
     - 【依据】第 4 步（自同构是 $G\to G$ 的同构）；特征子群的定义。
 
-### F-16 正规子群与子群之积
+### <a id="f-16"></a>F-16 正规子群与子群之积
+<!-- gen:start -->
+<details><summary>被引用于 3 处</summary>
+
+**hw06 Diff**：[G-11 卡 第 3 步](batches/hw06-diff.md#g-11-3) · [G-08 补丁 第 2 步](batches/hw06-diff.md#patch-g-08-2)
+
+**hw05 Diff**：[G-32 卡 第 7 步](batches/hw05-diff.md#g-32-7)
+
+</details>
+<!-- gen:end -->
+
 **命题：** (i) $N\trianglelefteq G$、$H\le G$ ⇒ $NH=HN$，且 $NH\le G$。(ii) $H,K\trianglelefteq G$ ⇒ $HK\trianglelefteq G$。
 
 **证明：**
@@ -251,7 +447,17 @@
 6. 若 $H,K\trianglelefteq G$，则 $HK\le G$，且 $g(hk)g^{-1}=(ghg^{-1})(gkg^{-1})\in HK$，所以 $HK\trianglelefteq G$。
     - 【依据】第 5 步（取 $N=H$，子群取 $K$）；在 $h$ 与 $k$ 之间插入 $g^{-1}g$；$H,K$ 正规；正规子群的定义（只验证包含即可）。
 
-### F-17 循环群的子群与同态像都循环
+### <a id="f-17"></a>F-17 循环群的子群与同态像都循环
+<!-- gen:start -->
+<details><summary>被引用于 5 处</summary>
+
+**基础事实**：[F-18 第 1 步](#f-18-1)
+
+**hw06 Diff**：[G-17 卡 第 18 步](batches/hw06-diff.md#g-17-18) · [G-10 卡 第 4 步](batches/hw06-diff.md#g-10-4) · [G-11 卡 第 7 步](batches/hw06-diff.md#g-11-7) · [G-11 卡 第 8 步](batches/hw06-diff.md#g-11-8)
+
+</details>
+<!-- gen:end -->
+
 **命题：** 设 $G=\langle g\rangle$。(i) $G$ 的每个子群都是循环群。(ii) 若 $\varphi:G\to G'$ 是同态，则 $\varphi(G)=\langle\varphi(g)\rangle$；特别地，商群 $G/N=\langle gN\rangle$。
 
 **证明：**
@@ -268,22 +474,42 @@
 6. $G/N$ 是满同态 $\pi(x)=xN$ 的像，所以 $G/N=\langle gN\rangle$。
     - 【依据】商群运算 $(xN)(yN)=xyN$ 说明 $\pi$ 是满同态；第 5 步。
 
-### F-18 无限循环群与 $\mathbb Z$ 的子群
+### <a id="f-18"></a>F-18 无限循环群与 $\mathbb Z$ 的子群
+<!-- gen:start -->
+<details><summary>被引用于 2 处</summary>
+
+**hw06 Diff**：[G-10 卡 第 5 步](batches/hw06-diff.md#g-10-5) · [G-10 卡 第 6 步](batches/hw06-diff.md#g-10-6)
+
+</details>
+<!-- gen:end -->
+
 **命题：** (i) $\mathbb Z$ 的子群都形如 $m\mathbb Z$（$m\ge0$）。(ii) 无限循环群 $G=\langle g\rangle$ 同构于 $\mathbb Z$。(iii) $m,n\neq0$ 时 $m\mathbb Z\cap n\mathbb Z\neq\{0\}$。
 
 **证明：**
-1. $\mathbb Z=\langle1\rangle$，所以每个子群都是某个 $\langle m\rangle=m\mathbb Z$，且可取 $m\ge0$。
-    - 【依据】F-17（循环群的子群循环）；$\langle m\rangle=\langle-m\rangle$。
+1. <a id="f-18-1"></a>$\mathbb Z=\langle1\rangle$，所以每个子群都是某个 $\langle m\rangle=m\mathbb Z$，且可取 $m\ge0$。
+    - 【依据】[F-17](#f-17)（循环群的子群循环）；$\langle m\rangle=\langle-m\rangle$。
 2. $\psi:\mathbb Z\to G$，$\psi(k)=g^k$ 是满同态。
     - 【依据】指数律；$G=\langle g\rangle=\{g^k:k\in\mathbb Z\}$。
-3. $\psi$ 是单射：若 $g^k=g^{k'}$ 而 $k\neq k'$，则 $g^{\lvert k-k'\rvert}=e$，$g$ 的阶有限，于是 $\langle g\rangle$ 有限，矛盾。
-    - 【依据】F-01（阶为 $n$ 时 $\lvert\langle g\rangle\rvert=n$）；$G$ 无限。
+3. <a id="f-18-3"></a>$\psi$ 是单射：若 $g^k=g^{k'}$ 而 $k\neq k'$，则 $g^{\lvert k-k'\rvert}=e$，$g$ 的阶有限，于是 $\langle g\rangle$ 有限，矛盾。
+    - 【依据】[F-01](#f-01)（阶为 $n$ 时 $\lvert\langle g\rangle\rvert=n$）；$G$ 无限。
 4. $\psi$ 是同构，$G\cong\mathbb Z$。
     - 【依据】第 2、3 步；同构的定义。
 5. $m,n\neq0$ 时 $mn\in m\mathbb Z\cap n\mathbb Z$，且 $mn\neq0$。
     - 【依据】$mn=n\cdot m=m\cdot n$；$\mathbb Z$ 中没有零因子。
 
-### F-19 轮换的符号
+### <a id="f-19"></a>F-19 轮换的符号
+<!-- gen:start -->
+<details><summary>被引用于 7 处</summary>
+
+**基础事实**：[F-20 第 6 步](#f-20-6)
+
+**hw04 Diff**：[G-25 卡](batches/hw04-diff.md#g-25) · [G-26 卡 第 10 步](batches/hw04-diff.md#g-26-10) · [G-26 卡 第 15 步](batches/hw04-diff.md#g-26-15) · [G-27 卡 第 9 步](batches/hw04-diff.md#g-27-9)
+
+**hw04 逐步**：[(1) 第 5 步](batches/hw04-stepwise.md#p-1-5) · [(S1) 第 1 步](batches/hw04-stepwise.md#p-s1-1)
+
+</details>
+<!-- gen:end -->
+
 **命题：** 设 $m\ge2$，$m$-轮换 $(a_1\,a_2\,\cdots\,a_m)=(a_1\,a_m)(a_1\,a_{m-1})\cdots(a_1\,a_2)$（置换从右往左合成），所以 $\mathrm{sgn}(a_1\,\cdots\,a_m)=(-1)^{m-1}$。（$m=1$ 时 $1$-轮换就是恒等置换，即空乘积，符号为 $1=(-1)^0$，公式同样成立。）
 
 **证明：**
@@ -296,24 +522,42 @@
 4. $\mathrm{sgn}(a_1\,\cdots\,a_m)=(-1)^{m-1}$。
     - 【依据】置换奇偶性定理（$\mathrm{sgn}$ 是同态，对换的符号为 $-1$）；第 3 步中共 $m-1$ 个对换。
 
-### F-20 左正则表示中 $\lambda_g$ 的轮换型
+### <a id="f-20"></a>F-20 左正则表示中 $\lambda_g$ 的轮换型
+<!-- gen:start -->
+<details><summary>被引用于 2 处</summary>
+
+**hw06 Diff**：[G-17 卡 第 3 步](batches/hw06-diff.md#g-17-3)
+
+**hw05 Diff**：[G-28 补丁](batches/hw05-diff.md#patch-g-28)
+
+</details>
+<!-- gen:end -->
+
 **命题：** 设 $G$ 有限，$g\in G$，$\operatorname{ord}g=m$。则 $\lambda_g(x)=gx$ 是 $\lvert G\rvert/m$ 个互不相交的 $m$-轮换之积，$\mathrm{sgn}(\lambda_g)=(-1)^{(m-1)\lvert G\rvert/m}$（对 $G$ 的元素编号后计算）。
 
 **证明：**
-1. $\langle g\rangle$ 以左乘作用于 $G$，$x$ 的轨道是 $\langle g\rangle x=\{x,gx,\dots,g^{m-1}x\}$。
-    - 【依据】F-01（$\langle g\rangle=\{e,g,\dots,g^{m-1}\}$）；轨道的定义。
-2. 每条轨道恰有 $m$ 个元素。
-    - 【依据】$e,g,\dots,g^{m-1}$ 互不相同（F-01）；右乘 $x$ 是单射（消去律）。
+1. <a id="f-20-1"></a>$\langle g\rangle$ 以左乘作用于 $G$，$x$ 的轨道是 $\langle g\rangle x=\{x,gx,\dots,g^{m-1}x\}$。
+    - 【依据】[F-01](#f-01)（$\langle g\rangle=\{e,g,\dots,g^{m-1}\}$）；轨道的定义。
+2. <a id="f-20-2"></a>每条轨道恰有 $m$ 个元素。
+    - 【依据】$e,g,\dots,g^{m-1}$ 互不相同（[F-01](#f-01)）；右乘 $x$ 是单射（消去律）。
 3. 轨道共 $\lvert G\rvert/m$ 条。
     - 【依据】轨道划分；第 2 步。
 4. 在轨道 $\{x,gx,\dots,g^{m-1}x\}$ 上，$\lambda_g$ 是 $m$-轮换 $(x\ gx\ \cdots\ g^{m-1}x)$。
     - 【依据】$\lambda_g(g^ix)=g^{i+1}x$；$\lambda_g(g^{m-1}x)=g^mx=x$（$g^m=e$）。
 5. $\lambda_g$ 是这 $\lvert G\rvert/m$ 个不交 $m$-轮换之积。
     - 【依据】第 3、4 步；不交轮换各自只移动自己轨道里的点。
-6. $\mathrm{sgn}(\lambda_g)=(-1)^{(m-1)\lvert G\rvert/m}$。
-    - 【依据】F-19（$m$-轮换的符号为 $(-1)^{m-1}$）；置换奇偶性定理（$\mathrm{sgn}$ 是同态）；第 5 步。
+6. <a id="f-20-6"></a>$\mathrm{sgn}(\lambda_g)=(-1)^{(m-1)\lvert G\rvert/m}$。
+    - 【依据】[F-19](#f-19)（$m$-轮换的符号为 $(-1)^{m-1}$）；置换奇偶性定理（$\mathrm{sgn}$ 是同态）；第 5 步。
 
-### F-21 满足 $x^2=e$ 的有限交换群
+### <a id="f-21"></a>F-21 满足 $x^2=e$ 的有限交换群
+<!-- gen:start -->
+<details><summary>被引用于 1 处</summary>
+
+**hw06 Diff**：[G-19 卡 第 7 步](batches/hw06-diff.md#g-19-7)
+
+</details>
+<!-- gen:end -->
+
 **命题：** 设 $G$ 是有限交换群，且对一切 $x\in G$ 有 $x^2=e$，则 $G\cong\mathbb Z_2^n$，其中 $\lvert G\rvert=2^n$。
 
 **证明：**
@@ -324,7 +568,23 @@
 3. 这个向量空间同构保持加法，所以也是群同构 $G\cong\mathbb Z_2^n$。
     - 【依据】$\mathbb F_2^n$ 的加法就是 $\mathbb Z_2^n$ 的逐分量加法；同构的定义。
 
-### F-22 共轭作用于元素
+### <a id="f-22"></a>F-22 共轭作用于元素
+<!-- gen:start -->
+<details><summary>被引用于 23 处</summary>
+
+**基础事实**：[F-25 第 5 步](#f-25-5) · [F-25 第 6 步](#f-25-6)
+
+**hw04 Diff**：[拆解表 (2)](batches/hw04-diff.md#tbl-2) · [G-25 卡 第 11 步](batches/hw04-diff.md#g-25-11) · [G-26 卡 第 2 步](batches/hw04-diff.md#g-26-2) · [G-27 卡 第 1 步](batches/hw04-diff.md#g-27-1) · [G-27 卡 第 3 步](batches/hw04-diff.md#g-27-3) · [G-28 卡 第 12 步](batches/hw04-diff.md#g-28-12) · [G-29 卡 第 6 步](batches/hw04-diff.md#g-29-6) · [SKIP](batches/hw04-diff.md#skip) · [附录 (2)](batches/hw04-diff.md#app-2)
+
+**hw04 逐步**：[(1) 第 11 步](batches/hw04-stepwise.md#p-1-11) · [(2)](batches/hw04-stepwise.md#p-2) · [(S3) 第 6 步](batches/hw04-stepwise.md#p-s3-6) · [(S5) 第 8 步](batches/hw04-stepwise.md#p-s5-8)
+
+**hw05 Diff**：[G-31 卡 第 1 步](batches/hw05-diff.md#g-31-1) · [G-31 卡 第 5 步](batches/hw05-diff.md#g-31-5) · [G-29 补丁 第 2 步](batches/hw05-diff.md#patch-g-29-2)
+
+**hw05 逐步**：[(3) 第 1 步](batches/hw05-stepwise.md#p-3-1) · [(3) 第 2 步](batches/hw05-stepwise.md#p-3-2) · [(4) 第 1 步](batches/hw05-stepwise.md#p-4-1) · [(4) 第 3 步](batches/hw05-stepwise.md#p-4-3) · [(S6) 第 2 步](batches/hw05-stepwise.md#p-s6-2)
+
+</details>
+<!-- gen:end -->
+
 **命题：** (i) $g.a=gag^{-1}$ 是 $G$ 在集合 $G$ 上的作用；对子群 $H\le G$，$h.a=hah^{-1}$（$h\in H$）是 $H$ 在 $G$ 上的作用。(ii) 在 $G$ 的作用下，$a$ 的轨道是共轭类 $\operatorname{cl}(a)$，稳定化子是中心化子 $C_G(a)$；在 $H$ 的作用下，$a$ 的轨道是 $a^H$，稳定化子是 $C_H(a)=H\cap C_G(a)$。(iii) 共轭类两两相等或不交，并起来是 $G$；$a\in\operatorname{cl}(a)$；$a\in Z(G)\iff\operatorname{cl}(a)=\{a\}$。(iv) $G$ 有限时 $\lvert\operatorname{cl}(a)\rvert=[G:C_G(a)]$，它整除 $\lvert G\rvert$；$H$ 有限时 $\lvert a^H\rvert=[H:C_H(a)]$。
 
 **证明：**
@@ -341,7 +601,17 @@
 6. $G$ 有限时 $\lvert\operatorname{cl}(a)\rvert=[G:C_G(a)]$，它整除 $\lvert G\rvert$；$H$ 有限时 $\lvert a^H\rvert=[H:C_H(a)]$。
     - 【依据】轨道-稳定化子定理；Lagrange；第 3 步。
 
-### F-23 $k$-轮换在其支撑上的中心化子
+### <a id="f-23"></a>F-23 $k$-轮换在其支撑上的中心化子
+<!-- gen:start -->
+<details><summary>被引用于 2 处</summary>
+
+**索引**：[G-26 条目](lemma-library.md#g-26)
+
+**hw04 Diff**：[G-26 卡 第 14 步](batches/hw04-diff.md#g-26-14)
+
+</details>
+<!-- gen:end -->
+
 **命题：** 设 $k\ge1$，$S=\{a_1,\dots,a_k\}$，$c=(a_1\,a_2\,\cdots\,a_k)\in\operatorname{Sym}(S)$（$k=1$ 时 $c=\mathrm{id}$）。若 $\sigma\in\operatorname{Sym}(S)$ 满足 $\sigma c=c\sigma$，则存在整数 $t$ 使 $\sigma=c^t$。
 
 **证明：**
@@ -354,12 +624,26 @@
 4. $\sigma=c^t$。
     - 【依据】第 1、3 步：两者在 $S$ 的每个点上取值相同。
 
-### F-24 $D_n$ 中的共轭公式
+### <a id="f-24"></a>F-24 $D_n$ 中的共轭公式
+<!-- gen:start -->
+<details><summary>被引用于 5 处</summary>
+
+**hw04 Diff**：[附录 (S5)](batches/hw04-diff.md#app-s5)
+
+**hw04 逐步**：[(S5) 第 1 步](batches/hw04-stepwise.md#p-s5-1)
+
+**hw05 Diff**：[G-29 补丁 第 7 步](batches/hw05-diff.md#patch-g-29-7)
+
+**hw05 逐步**：[(S2) 第 6 步](batches/hw05-stepwise.md#p-s2-6) · [(S6) 第 5 步](batches/hw05-stepwise.md#p-s6-5)
+
+</details>
+<!-- gen:end -->
+
 **命题：** 在 $D_n$（$n\ge3$）中，对一切整数 $i,j$：(i) $sr^i=r^{-i}s$，$(r^is)^2=e$；(ii) $r^jr^ir^{-j}=r^i$，$(r^js)r^i(r^js)^{-1}=r^{-i}$；(iii) $r^j(r^is)r^{-j}=r^{i+2j}s$，$(r^js)(r^is)(r^js)^{-1}=r^{2j-i}s$；(iv) $n$ 奇时 $Z(D_n)=\{e\}$，$n$ 偶时 $Z(D_n)=\{e,r^{n/2}\}$。
 
 **证明：**
-1. $sr^is^{-1}=(srs^{-1})^i=r^{-i}$，所以 $sr^i=r^{-i}s$。
-    - 【依据】F-02（$c_s$ 是同态，保持整数次幂）；$srs^{-1}=r^{-1}$（$D_n$ 的定义）。
+1. <a id="f-24-1"></a>$sr^is^{-1}=(srs^{-1})^i=r^{-i}$，所以 $sr^i=r^{-i}s$。
+    - 【依据】[F-02](#f-02)（$c_s$ 是同态，保持整数次幂）；$srs^{-1}=r^{-1}$（$D_n$ 的定义）。
 2. $(r^is)^2=r^i(sr^i)s=r^ir^{-i}s^2=e$，所以 $(r^is)^{-1}=r^is$。
     - 【依据】第 1 步；$s^2=e$。
 3. $r^jr^ir^{-j}=r^i$；$(r^js)r^i(r^js)^{-1}=r^js\,r^i\,r^js=r^j(sr^{i+j})s=r^jr^{-(i+j)}s^2=r^{-i}$。
@@ -368,35 +652,61 @@
     - 【依据】第 1 步（取 $-j$）。
 5. $(r^js)(r^is)(r^js)^{-1}=r^j(sr^i)s\cdot r^js=r^jr^{-i}s^2\,r^js=r^{2j-i}s$。
     - 【依据】第 1、2 步；指数律。
-6. 反射 $r^is$ 不在中心：$r(r^is)r^{-1}=r^{i+2}s\neq r^is$。
-    - 【依据】第 4 步（取 $j=1$）；$n\ge3$，所以 $2\not\equiv0\pmod n$；F-01（$r^a=r^b\iff a\equiv b\pmod n$），以及 $D_n$ 的 $2n$ 个元素互不相同。
-7. $r^i\in Z(D_n)\iff r^i$ 与 $s$ 交换 $\iff r^{-i}=r^i\iff n\mid2i$。
-    - 【依据】第 3 步（$r^i$ 与一切 $r^j$ 交换；与 $r^js$ 交换 $\iff r^{-i}=r^i$）；F-01。
+6. <a id="f-24-6"></a>反射 $r^is$ 不在中心：$r(r^is)r^{-1}=r^{i+2}s\neq r^is$。
+    - 【依据】第 4 步（取 $j=1$）；$n\ge3$，所以 $2\not\equiv0\pmod n$；[F-01](#f-01)（$r^a=r^b\iff a\equiv b\pmod n$），以及 $D_n$ 的 $2n$ 个元素互不相同。
+7. <a id="f-24-7"></a>$r^i\in Z(D_n)\iff r^i$ 与 $s$ 交换 $\iff r^{-i}=r^i\iff n\mid2i$。
+    - 【依据】第 3 步（$r^i$ 与一切 $r^j$ 交换；与 $r^js$ 交换 $\iff r^{-i}=r^i$）；[F-01](#f-01)。
 8. $n$ 奇时 $n\mid2i\iff n\mid i$，所以 $Z(D_n)=\{e\}$；$n$ 偶时 $n\mid2i\iff\frac n2\mid i$，所以 $Z(D_n)=\{e,r^{n/2}\}$。
     - 【依据】第 6、7 步；Euclid 引理（$n$ 奇时 $\gcd(n,2)=1$）。
 
-### F-25 四元数群 $Q_8$
+### <a id="f-25"></a>F-25 四元数群 $Q_8$
+<!-- gen:start -->
+<details><summary>被引用于 4 处</summary>
+
+**hw05 Diff**：[G-33 卡 第 7 步](batches/hw05-diff.md#g-33-7) · [G-29 补丁 第 7 步](batches/hw05-diff.md#patch-g-29-7)
+
+**hw05 逐步**：[(S2) 第 1 步](batches/hw05-stepwise.md#p-s2-1) · [(S6) 第 5 步](batches/hw05-stepwise.md#p-s6-5)
+
+</details>
+<!-- gen:end -->
+
 **命题：** (i) $-1$ 是 $Q_8$ 中唯一的 2 阶元，$\pm i,\pm j,\pm k$ 的阶都是 4。(ii) $Q_8$ 的每个非平凡子群都含 $-1$。(iii) $Z(Q_8)=\{\pm1\}$，$Q_8$ 的共轭类为 $\{1\},\{-1\},\{\pm i\},\{\pm j\},\{\pm k\}$。
 
 **证明：**
-1. $(-1)^2=1$ 而 $-1\neq1$，所以 $\operatorname{ord}(-1)=2$。$(\pm i)^2=(\pm1)^2i^2=-1\neq1$，$(\pm i)^4=(-1)^2=1$，所以 $\operatorname{ord}(\pm i)=4$；$\pm j$、$\pm k$ 同理。
-    - 【依据】$Q_8$ 的定义（$-1$ 与一切元素交换）；F-01（$x^4=e$ 而 $x^2\neq e$ ⇒ $\operatorname{ord}x=4$）。
+1. <a id="f-25-1"></a>$(-1)^2=1$ 而 $-1\neq1$，所以 $\operatorname{ord}(-1)=2$。$(\pm i)^2=(\pm1)^2i^2=-1\neq1$，$(\pm i)^4=(-1)^2=1$，所以 $\operatorname{ord}(\pm i)=4$；$\pm j$、$\pm k$ 同理。
+    - 【依据】$Q_8$ 的定义（$-1$ 与一切元素交换）；[F-01](#f-01)（$x^4=e$ 而 $x^2\neq e$ ⇒ $\operatorname{ord}x=4$）。
 2. 所以 $-1$ 是唯一的 2 阶元。
     - 【依据】第 1 步列出了全部 8 个元素的阶。
 3. 设 $L\le Q_8$ 非平凡，则 $\lvert L\rvert\in\{2,4,8\}$ 是偶数，$L$ 有 2 阶元，这个元素只能是 $-1$。
     - 【依据】Lagrange；Cauchy 定理；第 2 步。
 4. $\pm1\in Z(Q_8)$；$ij=k\neq-k=ji$，所以 $\pm i\notin Z(Q_8)$（$(-i)j=-k$，$j(-i)=k$）；同理 $\pm j,\pm k\notin Z(Q_8)$。所以 $Z(Q_8)=\{\pm1\}$。
     - 【依据】$Q_8$ 的定义；$k\neq-k$（8 个元素互不相同）；对 $(j,k)$、$(k,i)$ 作同样的计算。
-5. $j^{-1}=-j$，$jij^{-1}=j\,i\,(-j)=-(ji)j=kj=-i$，所以 $\operatorname{cl}(i)\supseteq\{i,-i\}$。又 $\langle i\rangle\le C(i)\neq Q_8$，$\lvert\langle i\rangle\rvert=4$，所以 $C(i)=\langle i\rangle$，$\lvert\operatorname{cl}(i)\rvert=8/4=2$，$\operatorname{cl}(i)=\{\pm i\}$。
-    - 【依据】$Q_8$ 的定义（$j(-j)=-j^2=1$；$ji=-k$；$kj=-i$）；第 4 步（$i\notin Z$，所以 $C(i)\neq Q_8$）；Lagrange（$4\mid\lvert C(i)\rvert\mid8$）；F-22（$\lvert\operatorname{cl}(a)\rvert=[G:C_G(a)]$）。
-6. 同理 $\operatorname{cl}(j)=\{\pm j\}$，$\operatorname{cl}(k)=\{\pm k\}$；$\pm1$ 各成一类。共 5 个共轭类。
-    - 【依据】把第 5 步中的 $(i,j,k)$ 轮换成 $(j,k,i)$、$(k,i,j)$，乘法关系不变；F-22（中心元各成单元素类）。
+5. <a id="f-25-5"></a>$j^{-1}=-j$，$jij^{-1}=j\,i\,(-j)=-(ji)j=kj=-i$，所以 $\operatorname{cl}(i)\supseteq\{i,-i\}$。又 $\langle i\rangle\le C(i)\neq Q_8$，$\lvert\langle i\rangle\rvert=4$，所以 $C(i)=\langle i\rangle$，$\lvert\operatorname{cl}(i)\rvert=8/4=2$，$\operatorname{cl}(i)=\{\pm i\}$。
+    - 【依据】$Q_8$ 的定义（$j(-j)=-j^2=1$；$ji=-k$；$kj=-i$）；第 4 步（$i\notin Z$，所以 $C(i)\neq Q_8$）；Lagrange（$4\mid\lvert C(i)\rvert\mid8$）；[F-22](#f-22)（$\lvert\operatorname{cl}(a)\rvert=[G:C_G(a)]$）。
+6. <a id="f-25-6"></a>同理 $\operatorname{cl}(j)=\{\pm j\}$，$\operatorname{cl}(k)=\{\pm k\}$；$\pm1$ 各成一类。共 5 个共轭类。
+    - 【依据】把第 5 步中的 $(i,j,k)$ 轮换成 $(j,k,i)$、$(k,i,j)$，乘法关系不变；[F-22](#f-22)（中心元各成单元素类）。
 
 ---
 
 ## 第二部分：库引理逐步版（用作依据的 G 编号）
 
-### G-06 正规且交平凡推逐元交换
+### <a id="g-06"></a>G-06 正规且交平凡推逐元交换
+<!-- gen:start -->
+[↑ 索引](lemma-library.md#g-06)
+
+<details><summary>被引用于 6 处</summary>
+
+**基础事实**：[G-08 逐步版 第 2 步](#g-08-2)
+
+**索引**：[G-08 条目](lemma-library.md#g-08)
+
+**hw06 Diff**：[附录 (10)](batches/hw06-diff.md#app-10)
+
+**hw06 逐步**：[(4) 第 8 步](batches/hw06-stepwise.md#p-4-8) · [(5) 第 9 步](batches/hw06-stepwise.md#p-5-9) · [(10) 第 8 步](batches/hw06-stepwise.md#p-10-8)
+
+</details>
+<!-- gen:end -->
+
 **命题：** $H,K\trianglelefteq G$，$H\cap K=\{e\}$ ⇒ 对一切 $h\in H$、$k\in K$，$hk=kh$。
 
 **证明：**
@@ -407,18 +717,34 @@
 3. $c\in H\cap K=\{e\}$，所以 $hkh^{-1}k^{-1}=e$，即 $hk=kh$。
     - 【依据】第 1、2 步；等式两边右乘 $kh$。
 
-### G-08 内直积识别与子群乘积算阶公式
+### <a id="g-08"></a>G-08 内直积识别与子群乘积算阶公式
+<!-- gen:start -->
+[↑ 索引](lemma-library.md#g-08)
+
+<details><summary>被引用于 22 处</summary>
+
+**索引**：[G-11 条目](lemma-library.md#g-11) · [G-34 条目](lemma-library.md#g-34) · [反例池](lemma-library.md#pool)
+
+**hw06 Diff**：[拆解表 (10)(c)](batches/hw06-diff.md#tbl-10c) · [拆解表 (14)](batches/hw06-diff.md#tbl-14) · [G-21 卡 第 7 步](batches/hw06-diff.md#g-21-7) · [G-21 卡](batches/hw06-diff.md#g-21) · [G-11 卡](batches/hw06-diff.md#g-11) · [G-11 卡 第 4 步](batches/hw06-diff.md#g-11-4) · [G-11 卡 第 5 步](batches/hw06-diff.md#g-11-5) · [G-11 卡 第 16 步](batches/hw06-diff.md#g-11-16) · [反例池补丁](batches/hw06-diff.md#patch-pool) · [SKIP](batches/hw06-diff.md#skip) · [附录 (4)](batches/hw06-diff.md#app-4) · [附录 (10)](batches/hw06-diff.md#app-10) · [附录 (14)](batches/hw06-diff.md#app-14)
+
+**hw06 逐步**：[(5) 第 6 步](batches/hw06-stepwise.md#p-5-6) · [(10)](batches/hw06-stepwise.md#p-10) · [(14) 第 5 步](batches/hw06-stepwise.md#p-14-5) · [(14)](batches/hw06-stepwise.md#p-14)
+
+**hw05 Diff**：[G-34 卡](batches/hw05-diff.md#g-34) · [G-34 卡 第 9 步](batches/hw05-diff.md#g-34-9)
+
+</details>
+<!-- gen:end -->
+
 **命题：** (a) $H,K\trianglelefteq G$，$H\cap K=\{e\}$，$HK=G$ ⇒ $\Phi:H\times K\to G$，$\Phi(h,k)=hk$ 是同构。(b) 对有限子群 $H,K$，集合 $HK=\{hk\}$ 满足 $\lvert HK\rvert=\lvert H\rvert\lvert K\rvert/\lvert H\cap K\rvert$。
 
 **证明：**
 1. $\Phi((h,k)(h',k'))=\Phi(hh',kk')=hh'kk'$。
     - 【依据】外直积的逐分量运算。
-2. $\Phi(h,k)\Phi(h',k')=hkh'k'=hh'kk'$，所以 $\Phi$ 是同态。
-    - 【依据】G-06（交平凡的正规子群，元素彼此交换：$kh'=h'k$）；第 1 步。
+2. <a id="g-08-2"></a>$\Phi(h,k)\Phi(h',k')=hkh'k'=hh'kk'$，所以 $\Phi$ 是同态。
+    - 【依据】[G-06](#g-06)（交平凡的正规子群，元素彼此交换：$kh'=h'k$）；第 1 步。
 3. $\Phi$ 是满射。
     - 【依据】$HK=G$。
-4. $\Phi$ 是单射。
-    - 【依据】F-13（交平凡时 $hk$ 的表示唯一）。
+4. <a id="g-08-4"></a>$\Phi$ 是单射。
+    - 【依据】[F-13](#f-13)（交平凡时 $hk$ 的表示唯一）。
 5. $\Phi$ 是同构。这就证明了 (a)。
     - 【依据】第 2–4 步；同构的定义。
 6. 对 (b)，考虑满射 $\mu:H\times K\to HK$，$\mu(h,k)=hk$。对 $t\in H\cap K$ 有 $\mu(ht,t^{-1}k)=hk$。
@@ -430,37 +756,69 @@
 9. $\lvert H\rvert\lvert K\rvert=\lvert HK\rvert\cdot\lvert H\cap K\rvert$。
     - 【依据】第 8 步：$H\times K$ 按 $\mu$ 的原像分成 $\lvert HK\rvert$ 块，每块 $\lvert H\cap K\rvert$ 个元素。
 
-### G-09 交换互素元素乘积阶引理
+### <a id="g-09"></a>G-09 交换互素元素乘积阶引理
+<!-- gen:start -->
+[↑ 索引](lemma-library.md#g-09)
+
+<details><summary>被引用于 6 处</summary>
+
+**索引**：[G-23 条目](lemma-library.md#g-23)
+
+**hw06 Diff**：[G-23 卡](batches/hw06-diff.md#g-23) · [G-23 卡 第 8 步](batches/hw06-diff.md#g-23-8) · [附录 (9)](batches/hw06-diff.md#app-9)
+
+**hw06 逐步**：[(4) 第 9 步](batches/hw06-stepwise.md#p-4-9) · [(9) 第 8 步](batches/hw06-stepwise.md#p-9-8)
+
+</details>
+<!-- gen:end -->
+
 **命题：** $ab=ba$，$\operatorname{ord}a=m$、$\operatorname{ord}b=n$ 有限且 $\gcd(m,n)=1$ ⇒ $\operatorname{ord}(ab)=mn$。
 
 **证明：**
 1. 对任意正整数 $k$：$(ab)^k=a^kb^k$。
     - 【依据】对 $k$ 归纳：$(ab)^{k+1}=a^kb^k\,ab=a^k(b^ka)b=a^{k+1}b^{k+1}$，其中 $b^ka=ab^k$ 由 $ba=ab$ 反复使用得到。
-2. $(ab)^{mn}=(a^m)^n(b^n)^m=e$，所以 $s:=\operatorname{ord}(ab)$ 有限且 $s\mid mn$。
-    - 【依据】第 1 步；指数律；F-01（$y^t=e\iff\operatorname{ord}y\mid t$）。
+2. <a id="g-09-2"></a>$(ab)^{mn}=(a^m)^n(b^n)^m=e$，所以 $s:=\operatorname{ord}(ab)$ 有限且 $s\mid mn$。
+    - 【依据】第 1 步；指数律；[F-01](#f-01)（$y^t=e\iff\operatorname{ord}y\mid t$）。
 3. $a^s=b^{-s}$，它属于 $\langle a\rangle\cap\langle b\rangle$。
     - 【依据】第 1 步给出 $a^sb^s=(ab)^s=e$，两边右乘 $b^{-s}$。
-4. $\langle a\rangle\cap\langle b\rangle=\{e\}$。
-    - 【依据】F-01（$\lvert\langle a\rangle\rvert=m$，$\lvert\langle b\rangle\rvert=n$）；F-04（阶互素的有限子群交平凡）。
-5. $a^s=e$ 且 $b^s=e$，所以 $m\mid s$ 且 $n\mid s$。
-    - 【依据】第 3、4 步；F-01。
+4. <a id="g-09-4"></a>$\langle a\rangle\cap\langle b\rangle=\{e\}$。
+    - 【依据】[F-01](#f-01)（$\lvert\langle a\rangle\rvert=m$，$\lvert\langle b\rangle\rvert=n$）；[F-04](#f-04)（阶互素的有限子群交平凡）。
+5. <a id="g-09-5"></a>$a^s=e$ 且 $b^s=e$，所以 $m\mid s$ 且 $n\mid s$。
+    - 【依据】第 3、4 步；[F-01](#f-01)。
 6. $mn\mid s$。
     - 【依据】初等数论（$\gcd(m,n)=1$ 时 $\operatorname{lcm}(m,n)=mn$，公倍数是 $\operatorname{lcm}$ 的倍数）。
 7. $s=mn$。
     - 【依据】第 2、6 步（$s$ 与 $mn$ 互相整除且都是正数）。
 
-### G-10 直积元素阶公式（第 (i) 部分）
+### <a id="g-10"></a>G-10 直积元素阶公式（第 (i) 部分）
+<!-- gen:start -->
+[↑ 索引](lemma-library.md#g-10)
+<!-- gen:end -->
+
 **命题：** $(g_1,g_2)\in G_1\times G_2$，$\operatorname{ord}g_1=m$、$\operatorname{ord}g_2=n$ 有限 ⇒ $\operatorname{ord}(g_1,g_2)=\operatorname{lcm}(m,n)$。
 
 **证明：**
 1. $(g_1,g_2)^k=(g_1^k,g_2^k)$。
     - 【依据】外直积的逐分量运算，对 $k$ 归纳。
-2. $(g_1,g_2)^k=(e,e)\iff m\mid k$ 且 $n\mid k\iff\operatorname{lcm}(m,n)\mid k$。
-    - 【依据】第 1 步；F-01（$x^k=e\iff\operatorname{ord}x\mid k$）；初等数论（公倍数恰为 $\operatorname{lcm}$ 的倍数）。
+2. <a id="g-10-2"></a>$(g_1,g_2)^k=(e,e)\iff m\mid k$ 且 $n\mid k\iff\operatorname{lcm}(m,n)\mid k$。
+    - 【依据】第 1 步；[F-01](#f-01)（$x^k=e\iff\operatorname{ord}x\mid k$）；初等数论（公倍数恰为 $\operatorname{lcm}$ 的倍数）。
 3. 使 $(g_1,g_2)^k=(e,e)$ 的最小正整数 $k$ 是 $\operatorname{lcm}(m,n)$。
     - 【依据】第 2 步；阶的定义。
 
-### G-13 非平凡有限 $p$-群的中心非平凡（特例）
+### <a id="g-13"></a>G-13 非平凡有限 $p$-群的中心非平凡（特例）
+<!-- gen:start -->
+[↑ 索引](lemma-library.md#g-13)
+
+<details><summary>被引用于 4 处</summary>
+
+**基础事实**：[G-04 逐步版 第 5 步](#g-04-5)
+
+**索引**：[G-18 条目](lemma-library.md#g-18)
+
+**hw06 Diff**：[G-18 卡](batches/hw06-diff.md#g-18) · [G-18 卡 第 11 步](batches/hw06-diff.md#g-18-11)
+
+</details>
+<!-- gen:end -->
+
 **命题：** $\lvert G\rvert=p^n$，$n\ge1$ ⇒ $Z(G)\neq\{e\}$。
 
 **证明：**
@@ -475,7 +833,25 @@
 5. $\lvert Z(G)\rvert\ge p>1$，所以 $Z(G)\neq\{e\}$。
     - 【依据】$e\in Z(G)$ 给出 $\lvert Z(G)\rvert\ge1$；第 4 步。
 
-### G-04 商掉中心子群变循环推全群交换（含 $p^2$ 特例）
+### <a id="g-04"></a>G-04 商掉中心子群变循环推全群交换（含 $p^2$ 特例）
+<!-- gen:start -->
+[↑ 索引](lemma-library.md#g-04)
+
+<details><summary>被引用于 10 处</summary>
+
+**索引**：[G-11 条目](lemma-library.md#g-11) · [G-29 条目](lemma-library.md#g-29)
+
+**hw06 Diff**：[G-11 卡](batches/hw06-diff.md#g-11) · [G-11 卡 第 14 步](batches/hw06-diff.md#g-11-14) · [附录 (5)](batches/hw06-diff.md#app-5)
+
+**hw06 逐步**：[(5) 第 7 步](batches/hw06-stepwise.md#p-5-7)
+
+**hw05 Diff**：[G-29 补丁](batches/hw05-diff.md#patch-g-29) · [G-29 补丁 第 3 步](batches/hw05-diff.md#patch-g-29-3) · [附录 (S6)](batches/hw05-diff.md#app-s6)
+
+**hw05 逐步**：[(S6) 第 3 步](batches/hw05-stepwise.md#p-s6-3)
+
+</details>
+<!-- gen:end -->
+
 **命题：** (a) $H\le Z(G)$ 且 $G/H$ 循环 ⇒ $G$ 交换。(b) $\lvert G\rvert=p^2$（$p$ 素数）⇒ $G$ 交换。
 
 **证明：**
@@ -487,14 +863,24 @@
     - 【依据】$h,h'\in Z(G)$ 与一切元素交换；指数律。
 4. $xy=yx$，所以 $G$ 交换。这就证明了 (a)。
     - 【依据】第 3 步。
-5. 对 (b)：$\lvert Z(G)\rvert\in\{p,p^2\}$。
-    - 【依据】G-13（非平凡有限 $p$-群的中心非平凡）；中心是子群；Lagrange（$\lvert Z(G)\rvert$ 整除 $p^2$）。
+5. <a id="g-04-5"></a>对 (b)：$\lvert Z(G)\rvert\in\{p,p^2\}$。
+    - 【依据】[G-13](#g-13)（非平凡有限 $p$-群的中心非平凡）；中心是子群；Lagrange（$\lvert Z(G)\rvert$ 整除 $p^2$）。
 6. 若 $\lvert Z(G)\rvert=p^2$，则 $Z(G)=G$，$G$ 交换。
     - 【依据】中心的定义。
-7. 若 $\lvert Z(G)\rvert=p$，则 $\lvert G/Z(G)\rvert=p$，$G/Z(G)$ 循环，由 (a) 得 $G$ 交换。
-    - 【依据】Lagrange；F-05（素数阶群循环）；第 1–4 步（取 $H=Z(G)$）。
+7. <a id="g-04-7"></a>若 $\lvert Z(G)\rvert=p$，则 $\lvert G/Z(G)\rvert=p$，$G/Z(G)$ 循环，由 (a) 得 $G$ 交换。
+    - 【依据】Lagrange；[F-05](#f-05)（素数阶群循环）；第 1–4 步（取 $H=Z(G)$）。
 
-### G-07 平方恒等（$\forall x,\ x^2=e$）必交换
+### <a id="g-07"></a>G-07 平方恒等（$\forall x,\ x^2=e$）必交换
+<!-- gen:start -->
+[↑ 索引](lemma-library.md#g-07)
+
+<details><summary>被引用于 2 处</summary>
+
+**hw06 Diff**：[G-19 卡](batches/hw06-diff.md#g-19) · [G-19 卡 第 6 步](batches/hw06-diff.md#g-19-6)
+
+</details>
+<!-- gen:end -->
+
 **命题：** 若对一切 $x\in G$ 有 $x^2=e$，则 $G$ 交换。
 
 **证明：**
@@ -503,27 +889,43 @@
 2. 对一切 $x,y$：$xy=(xy)^{-1}=y^{-1}x^{-1}=yx$。
     - 【依据】第 1 步分别用于 $xy$、$y$、$x$；$(xy)^{-1}=y^{-1}x^{-1}$。
 
-### G-03 特征子群传递正规性
+### <a id="g-03"></a>G-03 特征子群传递正规性
+<!-- gen:start -->
+[↑ 索引](lemma-library.md#g-03)
+
+<details><summary>被引用于 8 处</summary>
+
+**索引**：[G-22 条目](lemma-library.md#g-22)
+
+**hw06 Diff**：[拆解表 (7)](batches/hw06-diff.md#tbl-7) · [G-17 卡 第 21 步](batches/hw06-diff.md#g-17-21) · [G-17 卡](batches/hw06-diff.md#g-17) · [G-21 卡](batches/hw06-diff.md#g-21) · [G-22 卡](batches/hw06-diff.md#g-22) · [G-22 卡 第 13 步](batches/hw06-diff.md#g-22-13) · [G-03 补丁 第 4 步](batches/hw06-diff.md#patch-g-03-4)
+
+</details>
+<!-- gen:end -->
+
 **命题：** 若 $K\operatorname{char}H$ 且 $H\trianglelefteq G$，则 $K\trianglelefteq G$。
 
 **证明：**
 1. 对 $g\in G$，$c_g(h)=ghg^{-1}$ 把 $H$ 映到 $H$。
     - 【依据】$H\trianglelefteq G$。
-2. $c_g$ 限制在 $H$ 上是 $H$ 的自同构。
-    - 【依据】F-02（共轭是同构，限制到 $H$ 上仍保持乘法且为单射）；第 1 步对 $g^{-1}$ 也成立，$c_{g^{-1}}$ 在 $H$ 上给出它的逆，所以是满射。
+2. <a id="g-03-2"></a>$c_g$ 限制在 $H$ 上是 $H$ 的自同构。
+    - 【依据】[F-02](#f-02)（共轭是同构，限制到 $H$ 上仍保持乘法且为单射）；第 1 步对 $g^{-1}$ 也成立，$c_{g^{-1}}$ 在 $H$ 上给出它的逆，所以是满射。
 3. $gKg^{-1}=c_g(K)=K$。
     - 【依据】第 2 步；$K\operatorname{char}H$（$K$ 在 $H$ 的一切自同构下不变）。
 4. $K\trianglelefteq G$。
     - 【依据】第 3 步对一切 $g$ 成立；正规子群的定义。
 
-### G-02 指标阶乘判别法
+### <a id="g-02"></a>G-02 指标阶乘判别法
+<!-- gen:start -->
+[↑ 索引](lemma-library.md#g-02)
+<!-- gen:end -->
+
 > 这里是 G-02(b) 的逐步证明；v0.4 升级后的完整卡片（含 (a) 正规核、(c) 单群版）及其详细证明见 `batches/hw05-diff.md`。
 
 **命题：** 设 $G$ 有限，$H\le G$，$[G:H]=n$，且 $\lvert G\rvert\nmid n!$。则 $K=\bigcap_{x\in G}xHx^{-1}$ 是 $G$ 的非平凡正规子群，且 $K\le H$。
 
 **证明：**
-1. $G$ 左乘作用于 $G/H$，得同态 $\rho:G\to\operatorname{Sym}(G/H)\cong S_n$，其核为 $K$，$K\le H$，$K\trianglelefteq G$。
-    - 【依据】F-08（左乘作用于 $G/H$ 给出同态，核为 $\bigcap xHx^{-1}$，含于 $H$ 且正规）；对 $n$ 个陪集编号得 $\operatorname{Sym}(G/H)\cong S_n$。
+1. <a id="g-02-1"></a>$G$ 左乘作用于 $G/H$，得同态 $\rho:G\to\operatorname{Sym}(G/H)\cong S_n$，其核为 $K$，$K\le H$，$K\trianglelefteq G$。
+    - 【依据】[F-08](#f-08)（左乘作用于 $G/H$ 给出同态，核为 $\bigcap xHx^{-1}$，含于 $H$ 且正规）；对 $n$ 个陪集编号得 $\operatorname{Sym}(G/H)\cong S_n$。
 2. $G/K\cong\rho(G)\le S_n$，所以 $\lvert G/K\rvert$ 整除 $n!$。
     - 【依据】第一同构定理；同态像是子群；Lagrange（在 $S_n$ 中，$\lvert S_n\rvert=n!$）。
 3. 若 $K=\{e\}$，则 $\lvert G\rvert=\lvert G/K\rvert$ 整除 $n!$，与假设矛盾；所以 $K\neq\{e\}$。
