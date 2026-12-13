@@ -9,8 +9,9 @@
 
 - **定义**：群、子群、陪集、正规子群（对一切 $g$ 有 $gHg^{-1}=H$；只验证 $gHg^{-1}\subseteq H$ 对一切 $g$ 成立也够，因为对 $g^{-1}$ 使用它就得到反包含）、商群（运算 $(xN)(yN)=xyN$）、同态与同构（同构 = 保持乘法的双射）、群作用、轨道与稳定化子、正规化子 $N_G(H)=\{g:gHg^{-1}=H\}$、中心与中心化子、元素的阶（使 $x^n=e$ 的最小正整数 $n$）、Sylow $p$-子群（阶等于 $\lvert G\rvert$ 的 $p$-部分的子群）、外直积（逐分量运算）、内直积（$H,K\trianglelefteq G$，$H\cap K=\{e\}$，$HK=G$）、单群（没有非平凡真正规子群）、特征子群（在 $G$ 的一切自同构下不变的子群，记作 $K\operatorname{char}G$）、交错群 $A_n=\ker\mathrm{sgn}$、二面体群 $D_n$（$n\ge3$，正 $n$ 边形的对称群：由旋转 $r$ 与反射 $s$ 生成，$\operatorname{ord}r=n$，$\operatorname{ord}s=2$，$srs^{-1}=r^{-1}$，$2n$ 个元素 $r^is^j$（$0\le i<n$，$j\in\{0,1\}$）互不相同；$n=p$ 为素数时即 $D_p$）、共轭类 $\operatorname{cl}(a)=\{gag^{-1}:g\in G\}$（也记作 $a^G$；$H\le G$ 时 $a^H=\{hah^{-1}:h\in H\}$）、传递作用（只有一条轨道）、忠实作用（作用的核平凡）、不动点集 $X^g=\{x:g.x=x\}$、$\operatorname{core}_G(H)=\bigcap_{g\in G}gHg^{-1}$、轮换型（置换的不交轮换分解中各轮换长度组成的多重集，计入 1-轮换）、正则作用（传递且稳定化子平凡）、四元数群 $Q_8=\{\pm1,\pm i,\pm j,\pm k\}$（$-1$ 与一切元素交换，$(-1)^2=1$，$i^2=j^2=k^2=-1$，$ij=k=-ji$，$jk=i=-kj$，$ki=j=-ik$）。
 - **定义级常用事实**：子群判别法（非空且对 $xy^{-1}$ 封闭）；子群之交是子群；陪集划分（左陪集两两相等或不交、并起来是 $G$，每个陪集含 $\lvert H\rvert$ 个元素；右陪集同样成立）；陪集相等的判别（$aH=bH\iff a^{-1}b\in H$）；同态的核是正规子群、同态像是子群；同态单射 $\iff$ 核平凡；轨道划分（作用的轨道两两不交、并起来是整个集合）；交换群的子群都正规；消去律；指数律（$x^{m+n}=x^mx^n$，$(x^m)^n=x^{mn}$）；置换的不交轮换分解（每个置换都是不交轮换之积，含 1-轮换时在不计顺序的意义下唯一；不交轮换可交换）。
-- **初等数论**：带余除法；Euclid 引理（$a\mid bc$ 且 $\gcd(a,b)=1$ ⇒ $a\mid c$）；算术基本定理（特别地，$p^n$ 的正因子只有 $p^j$，$0\le j\le n$）；$\gcd$、$\operatorname{lcm}$ 的基本性质（公倍数恰为 $\operatorname{lcm}$ 的倍数，$\gcd(m,n)=1\Rightarrow\operatorname{lcm}(m,n)=mn$）。
-- **线性代数**：有限维向量空间有基；域 $F$ 上的 $n$ 维向量空间同构于 $F^n$。
+- **初等数论**：带余除法；Euclid 引理（$a\mid bc$ 且 $\gcd(a,b)=1$ ⇒ $a\mid c$）；算术基本定理（特别地，$p^n$ 的正因子只有 $p^j$，$0\le j\le n$）；$\gcd$、$\operatorname{lcm}$ 的基本性质（公倍数恰为 $\operatorname{lcm}$ 的倍数，$\gcd(m,n)=1\Rightarrow\operatorname{lcm}(m,n)=mn$，$\gcd(cx,cy)=c\gcd(x,y)$（$c\ge1$），$\gcd(k,m)=\gcd(k+qm,m)$）；Bézout（存在整数 $u,v$ 使 $um+vn=\gcd(m,n)$）。
+- **线性代数**：有限维向量空间有基；域 $F$ 上的 $n$ 维向量空间同构于 $F^n$；行列式乘法性 $\det(AB)=\det A\det B$，方阵 $A$ 可逆 $\iff\det A\neq0$。
+- **数系与复数**：$\mathbb Z\subset\mathbb Q\subset\mathbb R\subset\mathbb C$ 在加法下都是群；$\mathbb Q^*,\mathbb R^*,\mathbb C^*$（非零元）在乘法下都是群（域的公理）。复数的模满足 $\lvert zw\rvert=\lvert z\rvert\lvert w\rvert$，$\lvert z\rvert=0\iff z=0$，$z\bar z=\lvert z\rvert^2$。Euler 公式：$e^{i\theta}=\cos\theta+i\sin\theta$（$\theta\in\mathbb R$），$e^{i(\alpha+\beta)}=e^{i\alpha}e^{i\beta}$，$\lvert e^{i\theta}\rvert=1$。极坐标：每个非零复数可写成 $z=\lvert z\rvert e^{i\theta}$（$\theta\in\mathbb R$）。$e^{i\theta}=1\iff\theta\in2\pi\mathbb Z$。每个正实数 $r$ 有正的 $n$ 次方根 $r^{1/n}$。
 - **具名定理**：Lagrange 定理（有限群中 $\lvert G\rvert=\lvert H\rvert[G:H]$）；第一同构定理（满同态 $\varphi:G\to H$ ⇒ $G/\ker\varphi\cong H$）；轨道-稳定化子定理（轨道长 $=[G:\operatorname{Stab}]$）；类方程；Cauchy 定理（素数 $p$ 整除 $\lvert G\rvert$ ⇒ $G$ 有 $p$ 阶元）；Sylow 第一定理（Sylow $p$-子群存在）；Sylow 第二定理（任意两个 Sylow $p$-子群共轭；每个 $p$-子群都含于某个 Sylow $p$-子群）；Sylow 第三定理（$\lvert G\rvert=p^am$，$p\nmid m$ ⇒ $n_p\mid m$ 且 $n_p\equiv1\pmod p$）；置换奇偶性定理（$\mathrm{sgn}$ 是同态，对换的符号为 $-1$）。
 
 **基础事实 F-xx**：上面没有列出、但证明中要用的小事实，下面逐条给出逐步证明。F-k 的证明只引用上面的内容和编号小于 k 的 F，所以没有循环论证。
@@ -23,9 +24,9 @@
 
 ### <a id="f-01"></a>F-01 元素的阶
 <!-- gen:start -->
-<details><summary>被引用于 51 处</summary>
+<details><summary>被引用于 101 处</summary>
 
-**基础事实**：[F-05 第 1 步](#f-05-1) · [F-05 第 3 步](#f-05-3) · [F-06 第 4 步](#f-06-4) · [F-12 第 2 步](#f-12-2) · [F-14 第 1 步](#f-14-1) · [F-14 第 2 步](#f-14-2) · [F-14 第 4 步](#f-14-4) · [F-18 第 3 步](#f-18-3) · [F-20 第 1 步](#f-20-1) · [F-20 第 2 步](#f-20-2) · [F-24 第 6 步](#f-24-6) · [F-24 第 7 步](#f-24-7) · [F-25 第 1 步](#f-25-1) · [G-09 逐步版 第 2 步](#g-09-2) · [G-09 逐步版 第 4 步](#g-09-4) · [G-09 逐步版 第 5 步](#g-09-5) · [G-10 逐步版 第 2 步](#g-10-2)
+**基础事实**：[F-05 第 1 步](#f-05-1) · [F-05 第 3 步](#f-05-3) · [F-06 第 4 步](#f-06-4) · [F-12 第 2 步](#f-12-2) · [F-14 第 1 步](#f-14-1) · [F-14 第 2 步](#f-14-2) · [F-14 第 4 步](#f-14-4) · [F-18 第 3 步](#f-18-3) · [F-20 第 1 步](#f-20-1) · [F-20 第 2 步](#f-20-2) · [F-24 第 6 步](#f-24-6) · [F-24 第 7 步](#f-24-7) · [F-25 第 1 步](#f-25-1) · [F-26 第 5 步](#f-26-5) · [G-09 逐步版 第 2 步](#g-09-2) · [G-09 逐步版 第 4 步](#g-09-4) · [G-09 逐步版 第 5 步](#g-09-5) · [G-10 逐步版 第 2 步](#g-10-2)
 
 **hw06 Diff**：[G-17 卡 第 1 步](batches/hw06-diff.md#g-17-1) · [G-17 卡 第 6 步](batches/hw06-diff.md#g-17-6) · [G-17 卡 第 8 步](batches/hw06-diff.md#g-17-8) · [G-17 卡 第 11 步](batches/hw06-diff.md#g-17-11) · [G-19 卡 第 1 步](batches/hw06-diff.md#g-19-1) · [G-20 卡 第 2 步](batches/hw06-diff.md#g-20-2) · [G-20 卡 第 4 步](batches/hw06-diff.md#g-20-4) · [G-23 卡 第 2 步](batches/hw06-diff.md#g-23-2) · [G-23 卡 第 3 步](batches/hw06-diff.md#g-23-3) · [G-23 卡 第 5 步](batches/hw06-diff.md#g-23-5) · [G-23 卡 第 7 步](batches/hw06-diff.md#g-23-7) · [G-23 卡 第 8 步](batches/hw06-diff.md#g-23-8) · [G-23 卡 第 9 步](batches/hw06-diff.md#g-23-9) · [G-23 卡 第 12 步](batches/hw06-diff.md#g-23-12) · [G-24 卡 第 5 步](batches/hw06-diff.md#g-24-5) · [G-10 卡 第 2 步](batches/hw06-diff.md#g-10-2) · [G-10 卡 第 7 步](batches/hw06-diff.md#g-10-7) · [G-10 卡 第 8 步](batches/hw06-diff.md#g-10-8) · [G-11 卡 第 15 步](batches/hw06-diff.md#g-11-15) · [G-11 卡 第 16 步](batches/hw06-diff.md#g-11-16)
 
@@ -36,6 +37,14 @@
 **hw05 Diff**：[G-33 卡 第 8 步](batches/hw05-diff.md#g-33-8)
 
 **hw05 逐步**：[(1) 第 3 步](batches/hw05-stepwise.md#p-1-3)
+
+**hw02 Diff**：[G-35 卡 第 6 步](batches/hw02-diff.md#g-35-6) · [G-35 卡 第 8 步](batches/hw02-diff.md#g-35-8) · [G-35 卡 第 9 步](batches/hw02-diff.md#g-35-9) · [G-36 卡 第 1 步](batches/hw02-diff.md#g-36-1) · [G-36 卡 第 2 步](batches/hw02-diff.md#g-36-2) · [G-36 卡 第 3 步](batches/hw02-diff.md#g-36-3) · [G-36 卡 第 4 步](batches/hw02-diff.md#g-36-4) · [G-36 卡 第 5 步](batches/hw02-diff.md#g-36-5) · [G-36 卡 第 7 步](batches/hw02-diff.md#g-36-7) · [G-36 卡 第 9 步](batches/hw02-diff.md#g-36-9) · [G-37 卡 第 3 步](batches/hw02-diff.md#g-37-3) · [G-37 卡 第 7 步](batches/hw02-diff.md#g-37-7) · [G-09 补丁 第 3 步](batches/hw02-diff.md#patch-g-09-3) · [G-12 补丁 第 2 步](batches/hw02-diff.md#patch-g-12-2) · [G-12 补丁 第 3 步](batches/hw02-diff.md#patch-g-12-3) · [G-12 补丁 第 4 步](batches/hw02-diff.md#patch-g-12-4) · [G-20 补丁 第 1 步](batches/hw02-diff.md#patch-g-20-1) · [G-30 补丁 第 4 步](batches/hw02-diff.md#patch-g-30-4) · [专题 A](batches/hw02-diff.md#topic-a)
+
+**hw02 逐步**：[(3) 第 5 步](batches/hw02-stepwise.md#p-3-5) · [(3) 第 6 步](batches/hw02-stepwise.md#p-3-6) · [(4) 第 2 步](batches/hw02-stepwise.md#p-4-2) · [(4) 第 7 步](batches/hw02-stepwise.md#p-4-7) · [(4) 第 8 步](batches/hw02-stepwise.md#p-4-8) · [(4) 第 10 步](batches/hw02-stepwise.md#p-4-10) · [(4) 第 12 步](batches/hw02-stepwise.md#p-4-12) · [(5) 第 7 步](batches/hw02-stepwise.md#p-5-7) · [(10) 第 2 步](batches/hw02-stepwise.md#p-10-2) · [(11) 第 2 步](batches/hw02-stepwise.md#p-11-2) · [(S1) 第 1 步](batches/hw02-stepwise.md#p-s1-1) · [(S1) 第 4 步](batches/hw02-stepwise.md#p-s1-4) · [(S2) 第 4 步](batches/hw02-stepwise.md#p-s2-4) · [(S3) 第 1 步](batches/hw02-stepwise.md#p-s3-1) · [(S3) 第 3 步](batches/hw02-stepwise.md#p-s3-3) · [(S3) 第 5 步](batches/hw02-stepwise.md#p-s3-5) · [(S4) 第 3 步](batches/hw02-stepwise.md#p-s4-3) · [(S5) 第 1 步](batches/hw02-stepwise.md#p-s5-1)
+
+**hw03 Diff**：[G-39 卡 第 13 步](batches/hw03-diff.md#g-39-13) · [G-40 卡 第 9 步](batches/hw03-diff.md#g-40-9) · [G-41 卡 第 4 步](batches/hw03-diff.md#g-41-4) · [G-41 卡 第 6 步](batches/hw03-diff.md#g-41-6) · [G-41 卡 第 7 步](batches/hw03-diff.md#g-41-7) · [G-41 卡 第 12 步](batches/hw03-diff.md#g-41-12)
+
+**hw03 逐步**：[(3) 第 5 步](batches/hw03-stepwise.md#p-3-5) · [(S2) 第 5 步](batches/hw03-stepwise.md#p-s2-5) · [(S2) 第 6 步](batches/hw03-stepwise.md#p-s2-6) · [(S5) 第 5 步](batches/hw03-stepwise.md#p-s5-5) · [(S6) 第 5 步](batches/hw03-stepwise.md#p-s6-5) · [(S6) 第 6 步](batches/hw03-stepwise.md#p-s6-6)
 
 </details>
 <!-- gen:end -->
@@ -62,7 +71,7 @@
 
 ### <a id="f-02"></a>F-02 共轭是自同构
 <!-- gen:start -->
-<details><summary>被引用于 19 处</summary>
+<details><summary>被引用于 34 处</summary>
 
 **基础事实**：[F-09 第 5 步](#f-09-5) · [F-10 第 5 步](#f-10-5) · [F-24 第 1 步](#f-24-1) · [G-03 逐步版 第 2 步](#g-03-2)
 
@@ -73,6 +82,14 @@
 **hw04 Diff**：[G-25 卡 第 4 步](batches/hw04-diff.md#g-25-4) · [G-26 卡 第 8 步](batches/hw04-diff.md#g-26-8) · [G-30 卡 第 2 步](batches/hw04-diff.md#g-30-2)
 
 **hw04 逐步**：[(3) 第 1 步](batches/hw04-stepwise.md#p-3-1) · [(S4) 第 3 步](batches/hw04-stepwise.md#p-s4-3)
+
+**hw02 Diff**：[G-35 卡 第 2 步](batches/hw02-diff.md#g-35-2) · [G-03 补丁](batches/hw02-diff.md#patch-g-03) · [G-03 补丁 第 4 步](batches/hw02-diff.md#patch-g-03-4) · [G-05 补丁 第 1 步](batches/hw02-diff.md#patch-g-05-1) · [专题 A](batches/hw02-diff.md#topic-a)
+
+**hw02 逐步**：[(1) 第 5 步](batches/hw02-stepwise.md#p-1-5) · [(9) 第 1 步](batches/hw02-stepwise.md#p-9-1)
+
+**hw03 Diff**：[G-40 卡 第 1 步](batches/hw03-diff.md#g-40-1) · [G-42 卡 第 11 步](batches/hw03-diff.md#g-42-11) · [G-43 卡 第 3 步](batches/hw03-diff.md#g-43-3) · [G-43 卡 第 5 步](batches/hw03-diff.md#g-43-5) · [G-27 补丁 第 1 步](batches/hw03-diff.md#patch-g-27-1) · [专题 F](batches/hw03-diff.md#topic-f)
+
+**hw03 逐步**：[(2) 第 1 步](batches/hw03-stepwise.md#p-2-1) · [(S9) 第 3 步](batches/hw03-stepwise.md#p-s9-3)
 
 </details>
 <!-- gen:end -->
@@ -95,7 +112,7 @@
 
 ### <a id="f-03"></a>F-03 指数为 2 的子群必正规
 <!-- gen:start -->
-<details><summary>被引用于 7 处</summary>
+<details><summary>被引用于 8 处</summary>
 
 **hw06 Diff**：[G-23 卡 第 2 步](batches/hw06-diff.md#g-23-2)
 
@@ -104,6 +121,8 @@
 **hw04 Diff**：[G-26 卡](batches/hw04-diff.md#g-26) · [G-26 卡 第 1 步](batches/hw04-diff.md#g-26-1) · [G-27 卡](batches/hw04-diff.md#g-27) · [G-27 卡 第 11 步](batches/hw04-diff.md#g-27-11)
 
 **hw04 逐步**：[(S2) 第 8 步](batches/hw04-stepwise.md#p-s2-8)
+
+**hw02 Diff**：[专题 D](batches/hw02-diff.md#topic-d)
 
 </details>
 <!-- gen:end -->
@@ -126,13 +145,17 @@
 
 ### <a id="f-04"></a>F-04 阶互素的子群交平凡
 <!-- gen:start -->
-<details><summary>被引用于 4 处</summary>
+<details><summary>被引用于 9 处</summary>
 
 **基础事实**：[G-09 逐步版 第 4 步](#g-09-4)
 
 **hw06 Diff**：[G-11 卡 第 4 步](batches/hw06-diff.md#g-11-4)
 
 **hw06 逐步**：[(4) 第 7 步](batches/hw06-stepwise.md#p-4-7) · [(5) 第 5 步](batches/hw06-stepwise.md#p-5-5)
+
+**hw02 Diff**：[拆解表 (2)](batches/hw02-diff.md#tbl-2) · [SKIP](batches/hw02-diff.md#skip) · [专题 C](batches/hw02-diff.md#topic-c) · [附录 (2)](batches/hw02-diff.md#app-2)
+
+**hw02 逐步**：[(2)](batches/hw02-stepwise.md#p-2)
 
 </details>
 <!-- gen:end -->
@@ -149,7 +172,7 @@
 
 ### <a id="f-05"></a>F-05 素数阶群循环
 <!-- gen:start -->
-<details><summary>被引用于 9 处</summary>
+<details><summary>被引用于 12 处</summary>
 
 **基础事实**：[G-04 逐步版 第 7 步](#g-04-7)
 
@@ -160,6 +183,12 @@
 **hw05 Diff**：[G-02 卡 第 8 步](batches/hw05-diff.md#g-02-8) · [G-29 补丁 第 3 步](batches/hw05-diff.md#patch-g-29-3)
 
 **hw05 逐步**：[(S6) 第 3 步](batches/hw05-stepwise.md#p-s6-3)
+
+**hw02 Diff**：[G-05 补丁 第 5 步](batches/hw02-diff.md#patch-g-05-5)
+
+**hw03 Diff**：[G-41 卡 第 9 步](batches/hw03-diff.md#g-41-9)
+
+**hw03 逐步**：[(S4) 第 5 步](batches/hw03-stepwise.md#p-s4-5)
 
 </details>
 <!-- gen:end -->
@@ -176,11 +205,19 @@
 
 ### <a id="f-06"></a>F-06 $\mathbb Z_n$ 中元素的阶
 <!-- gen:start -->
-<details><summary>被引用于 3 处</summary>
+<details><summary>被引用于 10 处</summary>
 
 **hw06 逐步**：[(11) 第 7 步](batches/hw06-stepwise.md#p-11-7) · [(11) 第 8 步](batches/hw06-stepwise.md#p-11-8)
 
 **hw05 Diff**：[G-33 卡 第 8 步](batches/hw05-diff.md#g-33-8)
+
+**hw02 Diff**：[G-36 卡 第 1 步](batches/hw02-diff.md#g-36-1) · [专题 B](batches/hw02-diff.md#topic-b)
+
+**hw02 逐步**：[(4) 第 2 步](batches/hw02-stepwise.md#p-4-2)
+
+**hw03 Diff**：[G-41 卡 第 6 步](batches/hw03-diff.md#g-41-6) · [G-41 卡 第 8 步](batches/hw03-diff.md#g-41-8)
+
+**hw03 逐步**：[(3) 第 5 步](batches/hw03-stepwise.md#p-3-5) · [(S4) 第 2 步](batches/hw03-stepwise.md#p-s4-2)
 
 </details>
 <!-- gen:end -->
@@ -220,7 +257,7 @@
 
 ### <a id="f-08"></a>F-08 作用与到对称群的同态
 <!-- gen:start -->
-<details><summary>被引用于 21 处</summary>
+<details><summary>被引用于 22 处</summary>
 
 **基础事实**：[G-02 逐步版 第 1 步](#g-02-1)
 
@@ -233,6 +270,8 @@
 **hw05 Diff**：[G-02 卡 第 1 步](batches/hw05-diff.md#g-02-1) · [G-33 卡 第 3 步](batches/hw05-diff.md#g-33-3) · [G-33 卡 第 5 步](batches/hw05-diff.md#g-33-5) · [G-33 卡](batches/hw05-diff.md#g-33) · [G-34 卡 第 1 步](batches/hw05-diff.md#g-34-1) · [G-28 补丁 第 4 步](batches/hw05-diff.md#patch-g-28-4) · [G-17 补丁 第 6 步](batches/hw05-diff.md#patch-g-17-6)
 
 **hw05 逐步**：[(1) 第 1 步](batches/hw05-stepwise.md#p-1-1) · [(2) 第 1 步](batches/hw05-stepwise.md#p-2-1) · [(S2) 第 6 步](batches/hw05-stepwise.md#p-s2-6) · [(S3) 第 1 步](batches/hw05-stepwise.md#p-s3-1) · [(S4) 第 1 步](batches/hw05-stepwise.md#p-s4-1)
+
+**hw03 逐步**：[(S3) 第 2 步](batches/hw03-stepwise.md#p-s3-2)
 
 </details>
 <!-- gen:end -->
@@ -257,7 +296,7 @@
 
 ### <a id="f-09"></a>F-09 正规化子
 <!-- gen:start -->
-<details><summary>被引用于 25 处</summary>
+<details><summary>被引用于 32 处</summary>
 
 **hw06 Diff**：[G-18 卡 第 6 步](batches/hw06-diff.md#g-18-6) · [G-18 卡 第 15 步](batches/hw06-diff.md#g-18-15) · [G-21 卡 第 6 步](batches/hw06-diff.md#g-21-6) · [G-22 卡 第 1 步](batches/hw06-diff.md#g-22-1) · [G-22 卡 第 5 步](batches/hw06-diff.md#g-22-5) · [G-22 卡 第 6 步](batches/hw06-diff.md#g-22-6) · [G-22 卡 第 8 步](batches/hw06-diff.md#g-22-8) · [G-22 卡 第 9 步](batches/hw06-diff.md#g-22-9) · [G-22 卡 第 10 步](batches/hw06-diff.md#g-22-10) · [G-22 卡 第 11 步](batches/hw06-diff.md#g-22-11) · [G-22 卡 第 14 步](batches/hw06-diff.md#g-22-14) · [G-14 补丁 第 3 步](batches/hw06-diff.md#patch-g-14-3)
 
@@ -266,6 +305,10 @@
 **hw04 Diff**：[拆解表 (3)](batches/hw04-diff.md#tbl-3) · [G-28 卡 第 13 步](batches/hw04-diff.md#g-28-13) · [G-30 卡 第 1 步](batches/hw04-diff.md#g-30-1) · [SKIP](batches/hw04-diff.md#skip) · [附录 (3)](batches/hw04-diff.md#app-3)
 
 **hw04 逐步**：[(3) 第 6 步](batches/hw04-stepwise.md#p-3-6) · [(3)](batches/hw04-stepwise.md#p-3) · [(S4) 第 2 步](batches/hw04-stepwise.md#p-s4-2)
+
+**hw02 Diff**：[拆解表 (8)](batches/hw02-diff.md#tbl-8) · [G-05 补丁 第 6 步](batches/hw02-diff.md#patch-g-05-6) · [SKIP](batches/hw02-diff.md#skip) · [专题 D](batches/hw02-diff.md#topic-d)
+
+**hw02 逐步**：[(8) 第 3 步](batches/hw02-stepwise.md#p-8-3) · [(8) 第 4 步](batches/hw02-stepwise.md#p-8-4) · [(8) 第 7 步](batches/hw02-stepwise.md#p-8-7)
 
 </details>
 <!-- gen:end -->
@@ -336,11 +379,17 @@
 
 ### <a id="f-12"></a>F-12 商群中元素的阶
 <!-- gen:start -->
-<details><summary>被引用于 2 处</summary>
+<details><summary>被引用于 5 处</summary>
+
+**基础事实**：[F-26](#f-26)
 
 **hw06 Diff**：[G-20 卡 第 1 步](batches/hw06-diff.md#g-20-1)
 
 **hw06 逐步**：[(8) 第 7 步](batches/hw06-stepwise.md#p-8-7)
+
+**hw02 Diff**：[G-20 补丁 第 2 步](batches/hw02-diff.md#patch-g-20-2)
+
+**hw02 逐步**：[(11) 第 1 步](batches/hw02-stepwise.md#p-11-1)
 
 </details>
 <!-- gen:end -->
@@ -376,11 +425,19 @@
 
 ### <a id="f-14"></a>F-14 $n$ 阶循环群同构于 $\mathbb Z_n$
 <!-- gen:start -->
-<details><summary>被引用于 7 处</summary>
+<details><summary>被引用于 13 处</summary>
 
 **hw06 Diff**：[G-23 卡 第 8 步](batches/hw06-diff.md#g-23-8) · [G-10 卡 第 9 步](batches/hw06-diff.md#g-10-9) · [G-11 卡 第 11 步](batches/hw06-diff.md#g-11-11) · [G-11 卡 第 15 步](batches/hw06-diff.md#g-11-15) · [G-11 卡 第 16 步](batches/hw06-diff.md#g-11-16) · [G-11 卡 第 17 步](batches/hw06-diff.md#g-11-17)
 
 **hw06 逐步**：[(9) 第 9 步](batches/hw06-stepwise.md#p-9-9)
+
+**hw02 Diff**：[G-36 卡 第 1 步](batches/hw02-diff.md#g-36-1) · [G-37 卡 第 4 步](batches/hw02-diff.md#g-37-4) · [专题 B](batches/hw02-diff.md#topic-b)
+
+**hw02 逐步**：[(4) 第 2 步](batches/hw02-stepwise.md#p-4-2)
+
+**hw03 Diff**：[G-41 卡 第 9 步](batches/hw03-diff.md#g-41-9)
+
+**hw03 逐步**：[(S4) 第 5 步](batches/hw03-stepwise.md#p-s4-5)
 
 </details>
 <!-- gen:end -->
@@ -399,9 +456,17 @@
 
 ### <a id="f-15"></a>F-15 同构保持元素的阶与子群的阶
 <!-- gen:start -->
-<details><summary>被引用于 5 处</summary>
+<details><summary>被引用于 11 处</summary>
+
+**基础事实**：[F-26](#f-26)
 
 **hw06 Diff**：[G-17 卡 第 14 步](batches/hw06-diff.md#g-17-14) · [G-20 卡 第 9 步](batches/hw06-diff.md#g-20-9) · [G-22 卡 第 12 步](batches/hw06-diff.md#g-22-12) · [G-10 卡 第 5 步](batches/hw06-diff.md#g-10-5) · [G-03 补丁 第 2 步](batches/hw06-diff.md#patch-g-03-2)
+
+**hw02 Diff**：[G-36 卡 第 1 步](batches/hw02-diff.md#g-36-1) · [G-03 补丁 第 1 步](batches/hw02-diff.md#patch-g-03-1)
+
+**hw02 逐步**：[(4) 第 2 步](batches/hw02-stepwise.md#p-4-2)
+
+**hw03 Diff**：[G-27 补丁 第 2 步](batches/hw03-diff.md#patch-g-27-2) · [专题 F](batches/hw03-diff.md#topic-f)
 
 </details>
 <!-- gen:end -->
@@ -422,11 +487,15 @@
 
 ### <a id="f-16"></a>F-16 正规子群与子群之积
 <!-- gen:start -->
-<details><summary>被引用于 3 处</summary>
+<details><summary>被引用于 7 处</summary>
 
 **hw06 Diff**：[G-11 卡 第 3 步](batches/hw06-diff.md#g-11-3) · [G-08 补丁 第 2 步](batches/hw06-diff.md#patch-g-08-2)
 
 **hw05 Diff**：[G-32 卡 第 7 步](batches/hw05-diff.md#g-32-7)
+
+**hw02 Diff**：[拆解表 (7)](batches/hw02-diff.md#tbl-7) · [G-38 卡 第 11 步](batches/hw02-diff.md#g-38-11)
+
+**hw02 逐步**：[(6) 第 5 步](batches/hw02-stepwise.md#p-6-5) · [(7) 第 3 步](batches/hw02-stepwise.md#p-7-3)
 
 </details>
 <!-- gen:end -->
@@ -449,11 +518,15 @@
 
 ### <a id="f-17"></a>F-17 循环群的子群与同态像都循环
 <!-- gen:start -->
-<details><summary>被引用于 5 处</summary>
+<details><summary>被引用于 9 处</summary>
 
 **基础事实**：[F-18 第 1 步](#f-18-1)
 
 **hw06 Diff**：[G-17 卡 第 18 步](batches/hw06-diff.md#g-17-18) · [G-10 卡 第 4 步](batches/hw06-diff.md#g-10-4) · [G-11 卡 第 7 步](batches/hw06-diff.md#g-11-7) · [G-11 卡 第 8 步](batches/hw06-diff.md#g-11-8)
+
+**hw03 Diff**：[G-40 卡 第 5 步](batches/hw03-diff.md#g-40-5) · [G-40 卡 第 6 步](batches/hw03-diff.md#g-40-6)
+
+**hw03 逐步**：[(S5) 第 1 步](batches/hw03-stepwise.md#p-s5-1) · [(S5) 第 2 步](batches/hw03-stepwise.md#p-s5-2)
 
 </details>
 <!-- gen:end -->
@@ -476,9 +549,13 @@
 
 ### <a id="f-18"></a>F-18 无限循环群与 $\mathbb Z$ 的子群
 <!-- gen:start -->
-<details><summary>被引用于 2 处</summary>
+<details><summary>被引用于 5 处</summary>
 
 **hw06 Diff**：[G-10 卡 第 5 步](batches/hw06-diff.md#g-10-5) · [G-10 卡 第 6 步](batches/hw06-diff.md#g-10-6)
+
+**hw02 Diff**：[G-36 卡 第 10 步](batches/hw02-diff.md#g-36-10) · [专题 C](batches/hw02-diff.md#topic-c)
+
+**hw02 逐步**：[(5) 第 5 步](batches/hw02-stepwise.md#p-5-5)
 
 </details>
 <!-- gen:end -->
@@ -499,13 +576,17 @@
 
 ### <a id="f-19"></a>F-19 轮换的符号
 <!-- gen:start -->
-<details><summary>被引用于 7 处</summary>
+<details><summary>被引用于 16 处</summary>
 
-**基础事实**：[F-20 第 6 步](#f-20-6)
+**基础事实**：[F-20 第 6 步](#f-20-6) · [F-29 第 1 步](#f-29-1)
 
 **hw04 Diff**：[G-25 卡](batches/hw04-diff.md#g-25) · [G-26 卡 第 10 步](batches/hw04-diff.md#g-26-10) · [G-26 卡 第 15 步](batches/hw04-diff.md#g-26-15) · [G-27 卡 第 9 步](batches/hw04-diff.md#g-27-9)
 
 **hw04 逐步**：[(1) 第 5 步](batches/hw04-stepwise.md#p-1-5) · [(S1) 第 1 步](batches/hw04-stepwise.md#p-s1-1)
+
+**hw03 Diff**：[G-42 卡 第 3 步](batches/hw03-diff.md#g-42-3) · [G-43 卡 第 6 步](batches/hw03-diff.md#g-43-6) · [G-43 卡 第 8 步](batches/hw03-diff.md#g-43-8) · [专题 H](batches/hw03-diff.md#topic-h)
+
+**hw03 逐步**：[(4) 第 4 步](batches/hw03-stepwise.md#p-4-4) · [(4) 第 10 步](batches/hw03-stepwise.md#p-4-10) · [(5) 第 4 步](batches/hw03-stepwise.md#p-5-4) · [(S8) 第 1 步](batches/hw03-stepwise.md#p-s8-1)
 
 </details>
 <!-- gen:end -->
@@ -551,9 +632,13 @@
 
 ### <a id="f-21"></a>F-21 满足 $x^2=e$ 的有限交换群
 <!-- gen:start -->
-<details><summary>被引用于 1 处</summary>
+<details><summary>被引用于 3 处</summary>
 
 **hw06 Diff**：[G-19 卡 第 7 步](batches/hw06-diff.md#g-19-7)
+
+**hw03 Diff**：[G-40 卡 第 9 步](batches/hw03-diff.md#g-40-9)
+
+**hw03 逐步**：[(S5) 第 5 步](batches/hw03-stepwise.md#p-s5-5)
 
 </details>
 <!-- gen:end -->
@@ -570,7 +655,7 @@
 
 ### <a id="f-22"></a>F-22 共轭作用于元素
 <!-- gen:start -->
-<details><summary>被引用于 23 处</summary>
+<details><summary>被引用于 24 处</summary>
 
 **基础事实**：[F-25 第 5 步](#f-25-5) · [F-25 第 6 步](#f-25-6)
 
@@ -581,6 +666,8 @@
 **hw05 Diff**：[G-31 卡 第 1 步](batches/hw05-diff.md#g-31-1) · [G-31 卡 第 5 步](batches/hw05-diff.md#g-31-5) · [G-29 补丁 第 2 步](batches/hw05-diff.md#patch-g-29-2)
 
 **hw05 逐步**：[(3) 第 1 步](batches/hw05-stepwise.md#p-3-1) · [(3) 第 2 步](batches/hw05-stepwise.md#p-3-2) · [(4) 第 1 步](batches/hw05-stepwise.md#p-4-1) · [(4) 第 3 步](batches/hw05-stepwise.md#p-4-3) · [(S6) 第 2 步](batches/hw05-stepwise.md#p-s6-2)
+
+**hw03 逐步**：[(S3) 第 2 步](batches/hw03-stepwise.md#p-s3-2)
 
 </details>
 <!-- gen:end -->
@@ -626,7 +713,7 @@
 
 ### <a id="f-24"></a>F-24 $D_n$ 中的共轭公式
 <!-- gen:start -->
-<details><summary>被引用于 5 处</summary>
+<details><summary>被引用于 8 处</summary>
 
 **hw04 Diff**：[附录 (S5)](batches/hw04-diff.md#app-s5)
 
@@ -635,6 +722,10 @@
 **hw05 Diff**：[G-29 补丁 第 7 步](batches/hw05-diff.md#patch-g-29-7)
 
 **hw05 逐步**：[(S2) 第 6 步](batches/hw05-stepwise.md#p-s2-6) · [(S6) 第 5 步](batches/hw05-stepwise.md#p-s6-5)
+
+**hw03 Diff**：[G-40 卡 第 9 步](batches/hw03-diff.md#g-40-9)
+
+**hw03 逐步**：[(S5) 第 4 步](batches/hw03-stepwise.md#p-s5-4) · [(S9) 第 7 步](batches/hw03-stepwise.md#p-s9-7)
 
 </details>
 <!-- gen:end -->
@@ -661,11 +752,15 @@
 
 ### <a id="f-25"></a>F-25 四元数群 $Q_8$
 <!-- gen:start -->
-<details><summary>被引用于 4 处</summary>
+<details><summary>被引用于 6 处</summary>
 
 **hw05 Diff**：[G-33 卡 第 7 步](batches/hw05-diff.md#g-33-7) · [G-29 补丁 第 7 步](batches/hw05-diff.md#patch-g-29-7)
 
 **hw05 逐步**：[(S2) 第 1 步](batches/hw05-stepwise.md#p-s2-1) · [(S6) 第 5 步](batches/hw05-stepwise.md#p-s6-5)
+
+**hw03 Diff**：[G-40 卡 第 9 步](batches/hw03-diff.md#g-40-9)
+
+**hw03 逐步**：[(S5) 第 4 步](batches/hw03-stepwise.md#p-s5-4)
 
 </details>
 <!-- gen:end -->
@@ -685,6 +780,126 @@
     - 【依据】$Q_8$ 的定义（$j(-j)=-j^2=1$；$ji=-k$；$kj=-i$）；第 4 步（$i\notin Z$，所以 $C(i)\neq Q_8$）；Lagrange（$4\mid\lvert C(i)\rvert\mid8$）；[F-22](#f-22)（$\lvert\operatorname{cl}(a)\rvert=[G:C_G(a)]$）。
 6. <a id="f-25-6"></a>同理 $\operatorname{cl}(j)=\{\pm j\}$，$\operatorname{cl}(k)=\{\pm k\}$；$\pm1$ 各成一类。共 5 个共轭类。
     - 【依据】把第 5 步中的 $(i,j,k)$ 轮换成 $(j,k,i)$、$(k,i,j)$，乘法关系不变；[F-22](#f-22)（中心元各成单元素类）。
+
+### <a id="f-26"></a>F-26 同态保持幂；像的阶整除原阶
+<!-- gen:start -->
+<details><summary>被引用于 15 处</summary>
+
+**hw02 Diff**：[G-35 卡 第 5 步](batches/hw02-diff.md#g-35-5) · [G-05 补丁 第 5 步](batches/hw02-diff.md#patch-g-05-5) · [专题 A](batches/hw02-diff.md#topic-a)
+
+**hw02 逐步**：[(10) 第 1 步](batches/hw02-stepwise.md#p-10-1)
+
+**hw03 Diff**：[G-39 卡 第 3 步](batches/hw03-diff.md#g-39-3) · [G-39 卡 第 6 步](batches/hw03-diff.md#g-39-6) · [G-40 卡 第 4 步](batches/hw03-diff.md#g-40-4) · [G-41 卡 第 1 步](batches/hw03-diff.md#g-41-1) · [G-41 卡 第 4 步](batches/hw03-diff.md#g-41-4) · [专题 E](batches/hw03-diff.md#topic-e)
+
+**hw03 逐步**：[(3) 第 1 步](batches/hw03-stepwise.md#p-3-1) · [(3) 第 2 步](batches/hw03-stepwise.md#p-3-2) · [(S4) 第 3 步](batches/hw03-stepwise.md#p-s4-3) · [(S4) 第 5 步](batches/hw03-stepwise.md#p-s4-5) · [(S6) 第 5 步](batches/hw03-stepwise.md#p-s6-5)
+
+</details>
+<!-- gen:end -->
+
+
+**命题：** 设 $f:G\to G'$ 是群同态。(i) $f(e)=e'$，$f(x^{-1})=f(x)^{-1}$，且对一切整数 $k$ 有 $f(x^k)=f(x)^k$。(ii) 若 $x$ 的阶为有限的 $n$，则 $f(x)$ 的阶有限且整除 $n$。(iii) 若 $f$ 是单射，则 $\operatorname{ord}f(x)=\operatorname{ord}x$（含阶无限的情形）。（[F-12](#f-12) 是 (ii) 取商映射的特例，[F-15(i)](#f-15) 是 (iii) 取同构的特例。）
+
+**证明：**
+1. $f(e)=f(ee)=f(e)f(e)$，两边左乘 $f(e)^{-1}$，得 $f(e)=e'$。
+    - 【依据】同态的定义；消去律。
+2. $f(x)f(x^{-1})=f(xx^{-1})=f(e)=e'$，所以 $f(x^{-1})=f(x)^{-1}$。
+    - 【依据】同态的定义；第 1 步；逆元唯一。
+3. 对一切整数 $k$ 有 $f(x^k)=f(x)^k$。
+    - 【依据】$k\ge0$ 时对 $k$ 归纳：$k=0$ 即第 1 步，$f(x^{k+1})=f(x^k)f(x)=f(x)^kf(x)=f(x)^{k+1}$；$k<0$ 时 $f(x^k)=f\big((x^{-k})^{-1}\big)=f(x^{-k})^{-1}=\big(f(x)^{-k}\big)^{-1}=f(x)^k$（第 2 步；指数律）。
+4. 设 $\operatorname{ord}x=n$，则 $f(x)^n=f(x^n)=f(e)=e'$。
+    - 【依据】第 1、3 步。
+5. <a id="f-26-5"></a>$f(x)$ 的阶有限，且整除 $n$。
+    - 【依据】第 4 步（有正整数 $n$ 使 $f(x)^n=e'$，所以阶有限）；[F-01](#f-01)（$y^m=e\iff\operatorname{ord}y\mid m$）。
+6. 若 $f$ 是单射，则对正整数 $m$：$f(x)^m=e'\iff f(x^m)=f(e)\iff x^m=e$。所以 $f(x)$ 与 $x$ 的阶相同；两者"使幂等于单位元的正整数"的集合为空时，阶都无限。
+    - 【依据】第 1、3 步；单射的定义；阶的定义。
+
+### <a id="f-27"></a>F-27 Euler 函数与因子个数
+<!-- gen:start -->
+<details><summary>被引用于 7 处</summary>
+
+**hw02 Diff**：[G-36 卡 第 7 步](batches/hw02-diff.md#g-36-7) · [专题 B](batches/hw02-diff.md#topic-b)
+
+**hw02 逐步**：[(4) 第 4 步](batches/hw02-stepwise.md#p-4-4) · [(4) 第 5 步](batches/hw02-stepwise.md#p-4-5) · [(4) 第 9 步](batches/hw02-stepwise.md#p-4-9) · [(4) 第 10 步](batches/hw02-stepwise.md#p-4-10)
+
+**hw03 逐步**：[(S4) 第 4 步](batches/hw03-stepwise.md#p-s4-4)
+
+</details>
+<!-- gen:end -->
+
+
+**命题：** 对正整数 $n$，记 $\varphi(n)=\#\{1\le k\le n:\gcd(k,n)=1\}$，$\tau(n)$ 为 $n$ 的正因子个数。(i) $p$ 为素数、$a\ge1$ 时，$\varphi(p^a)=p^a-p^{a-1}=p^{a-1}(p-1)$。(ii) $\gcd(m,n)=1\Rightarrow\varphi(mn)=\varphi(m)\varphi(n)$。(iii) 若 $n=p_1^{a_1}\cdots p_r^{a_r}$（$p_i$ 为互不相同的素数，$a_i\ge1$），则 $\varphi(n)=\prod_ip_i^{a_i-1}(p_i-1)$，$\tau(n)=\prod_i(a_i+1)$。（计数时也可以让 $k$ 取遍 $0,1,\dots,n-1$：$\gcd(0,n)=\gcd(n,n)=n$，两种取法的计数相同。）
+
+**证明：**
+1. 对 $1\le k\le p^a$：$\gcd(k,p^a)\neq1\iff p\mid k$。
+    - 【依据】算术基本定理（$\gcd(k,p^a)$ 是 $p^a$ 的正因子，只能是某个 $p^j$；它不等于 1 当且仅当 $j\ge1$，即 $p\mid k$）。
+2. $1\le k\le p^a$ 中 $p$ 的倍数是 $p,2p,\dots,p^{a-1}\cdot p$，共 $p^{a-1}$ 个，所以 $\varphi(p^a)=p^a-p^{a-1}$。
+    - 【依据】第 1 步；直接计数。
+3. 设 $\gcd(m,n)=1$。映射 $\rho:k\mapsto(k\bmod m,\ k\bmod n)$ 把 $\{0,\dots,mn-1\}$ 映到 $\{0,\dots,m-1\}\times\{0,\dots,n-1\}$，且是单射：若 $\rho(k)=\rho(k')$，则 $m$、$n$ 都整除 $k-k'$，所以 $mn\mid k-k'$；而 $\lvert k-k'\rvert<mn$，故 $k=k'$。
+    - 【依据】带余除法；初等数论（公倍数是 $\operatorname{lcm}$ 的倍数，$\gcd(m,n)=1\Rightarrow\operatorname{lcm}(m,n)=mn$）。
+4. 两边都有 $mn$ 个元素，所以 $\rho$ 是双射（中国剩余定理）。
+    - 【依据】第 3 步；有限集之间、两边等大的单射是双射。
+5. $\gcd(k,mn)=1\iff\gcd(k,m)=1$ 且 $\gcd(k,n)=1\iff\gcd(k\bmod m,m)=1$ 且 $\gcd(k\bmod n,n)=1$。
+    - 【依据】算术基本定理（$k$ 与 $mn$ 有公共素因子 $\iff$ $k$ 与 $m$ 或 $n$ 有公共素因子）；初等数论（$\gcd(k,m)=\gcd(k+qm,m)$）。
+6. $\rho$ 把 $\{k:\gcd(k,mn)=1\}$ 双射到 $\{r:\gcd(r,m)=1\}\times\{s:\gcd(s,n)=1\}$，所以 $\varphi(mn)=\varphi(m)\varphi(n)$。
+    - 【依据】第 4、5 步；命题后括注的计数约定（代表元取 $0,\dots,N-1$）。
+7. 不同素数的方幂两两互素，对 $r$ 归纳并用第 2、6 步，得 $\varphi(n)=\prod_ip_i^{a_i-1}(p_i-1)$。
+    - 【依据】算术基本定理；第 2、6 步。
+8. $n$ 的正因子恰为 $p_1^{b_1}\cdots p_r^{b_r}$（$0\le b_i\le a_i$），且不同的指数组给出不同的数，所以 $\tau(n)=\prod_i(a_i+1)$。
+    - 【依据】算术基本定理（因子分解的存在与唯一）。
+
+### <a id="f-28"></a>F-28 不交轮换之积的幂、阶与逆
+<!-- gen:start -->
+<details><summary>被引用于 16 处</summary>
+
+**hw03 Diff**：[G-41 卡 第 12 步](batches/hw03-diff.md#g-41-12) · [G-42 卡 第 2 步](batches/hw03-diff.md#g-42-2) · [G-43 卡 第 2 步](batches/hw03-diff.md#g-43-2) · [G-43 卡 第 3 步](batches/hw03-diff.md#g-43-3) · [G-43 卡 第 8 步](batches/hw03-diff.md#g-43-8) · [G-27 补丁 第 3 步](batches/hw03-diff.md#patch-g-27-3) · [专题 H](batches/hw03-diff.md#topic-h)
+
+**hw03 逐步**：[(4) 第 8 步](batches/hw03-stepwise.md#p-4-8) · [(4) 第 9 步](batches/hw03-stepwise.md#p-4-9) · [(4) 第 11 步](batches/hw03-stepwise.md#p-4-11) · [(6) 第 1 步](batches/hw03-stepwise.md#p-6-1) · [(6) 第 3 步](batches/hw03-stepwise.md#p-6-3) · [(7) 第 2 步](batches/hw03-stepwise.md#p-7-2) · [(S6) 第 6 步](batches/hw03-stepwise.md#p-s6-6) · [(S9) 第 1 步](batches/hw03-stepwise.md#p-s9-1) · [(S9) 第 7 步](batches/hw03-stepwise.md#p-s9-7)
+
+</details>
+<!-- gen:end -->
+
+
+**命题：** (i) 设 $c=(a_1\,a_2\,\cdots\,a_k)$（$k\ge1$），下标按模 $k$ 理解。则对 $m\ge0$ 有 $c^m(a_i)=a_{i+m}$，$c^m$ 固定 $\{a_1,\dots,a_k\}$ 以外的点；$c^m=e\iff k\mid m$，所以 $\operatorname{ord}c=k$；$c^{-1}=(a_k\,a_{k-1}\,\cdots\,a_1)$。(ii) 设 $\sigma=c_1c_2\cdots c_r$，$c_i$ 是两两不交的轮换，长为 $\ell_i$。则对一切整数 $m$，$\sigma^m=c_1^m\cdots c_r^m$；$\sigma^m=e\iff$ 每个 $c_i^m=e$。所以 $\operatorname{ord}\sigma=\operatorname{lcm}(\ell_1,\dots,\ell_r)$，且 $\sigma^{-1}=c_1^{-1}\cdots c_r^{-1}$（把每个轮换倒过来写）。
+
+**证明：**
+1. $c(a_i)=a_{i+1}$，对 $m$ 归纳得 $c^m(a_i)=a_{i+m}$；$c$ 固定 $\{a_1,\dots,a_k\}$ 以外的点，所以 $c^m$ 也固定它们。
+    - 【依据】轮换的定义（$c(a_k)=a_1$）。
+2. $c^m=e\iff$ 对一切 $i$ 有 $a_{i+m}=a_i\iff k\mid m$。所以 $\operatorname{ord}c=k$。
+    - 【依据】第 1 步；$a_1,\dots,a_k$ 互不相同；阶的定义。
+3. $(a_k\,a_{k-1}\,\cdots\,a_1)$ 把 $a_{i+1}$ 送回 $a_i$，与 $c$ 复合为恒等，所以它是 $c^{-1}$。
+    - 【依据】第 1 步；逐点计算。
+4. 对一切整数 $m$，$\sigma^m=c_1^m\cdots c_r^m$。
+    - 【依据】§0（不交轮换可交换）：$m\ge0$ 时对 $m$ 归纳，把各个 $c_i$ 换到一起；$m<0$ 时先由 $\sigma^{-1}=c_r^{-1}\cdots c_1^{-1}=c_1^{-1}\cdots c_r^{-1}$ 再用同样的论证（$c_i^{-1}$ 与 $c_j^{-1}$ 的支撑同样不交）。
+5. 记 $S_i$ 为 $c_i$ 的支撑。对 $x\in S_i$，$\sigma^m(x)=c_i^m(x)$；不属于任何 $S_i$ 的点被 $\sigma^m$ 固定。所以 $\sigma^m=e\iff$ 每个 $c_i^m$ 在 $S_i$ 上是恒等 $\iff$ 每个 $c_i^m=e$。
+    - 【依据】第 1、4 步（$c_j^m$ 固定 $S_j$ 以外的点，且把 $S_j$ 映到 $S_j$）；支撑两两不交。
+6. $\sigma^m=e\iff$ 每个 $\ell_i\mid m\iff\operatorname{lcm}(\ell_1,\dots,\ell_r)\mid m$，所以 $\operatorname{ord}\sigma=\operatorname{lcm}(\ell_1,\dots,\ell_r)$。
+    - 【依据】第 2、5 步；初等数论（公倍数恰为 $\operatorname{lcm}$ 的倍数）。
+7. $\sigma^{-1}=c_1^{-1}\cdots c_r^{-1}$，每个 $c_i^{-1}$ 由第 3 步得到。
+    - 【依据】第 3、4 步（取 $m=-1$）。
+
+### <a id="f-29"></a>F-29 对换与相邻对换生成 $S_n$
+<!-- gen:start -->
+<details><summary>被引用于 13 处</summary>
+
+**hw03 Diff**：[G-42 卡 第 10 步](batches/hw03-diff.md#g-42-10) · [G-43 卡 第 1 步](batches/hw03-diff.md#g-43-1) · [G-43 卡 第 6 步](batches/hw03-diff.md#g-43-6) · [G-43 卡 第 8 步](batches/hw03-diff.md#g-43-8) · [G-27 补丁 第 5 步](batches/hw03-diff.md#patch-g-27-5) · [专题 H](batches/hw03-diff.md#topic-h) · [专题 I](batches/hw03-diff.md#topic-i)
+
+**hw03 逐步**：[(4) 第 6 步](batches/hw03-stepwise.md#p-4-6) · [(5) 第 1 步](batches/hw03-stepwise.md#p-5-1) · [(5) 第 2 步](batches/hw03-stepwise.md#p-5-2) · [(5) 第 4 步](batches/hw03-stepwise.md#p-5-4) · [(6) 第 2 步](batches/hw03-stepwise.md#p-6-2) · [(S8) 第 2 步](batches/hw03-stepwise.md#p-s8-2)
+
+</details>
+<!-- gen:end -->
+
+
+**命题：** 设 $n\ge2$，记 $s_k=(k\ \ k{+}1)$（$1\le k<n$）。(i) $S_n$ 的每个元素都是对换之积（恒等置换 $=(1\,2)(1\,2)$）。(ii) 对互不相同的 $1,i,j$：$(i\,j)=(1\,i)(1\,j)(1\,i)$。(iii) 对 $i<j$：$(i\,j)=s_{j-1}s_{j-2}\cdots s_{i+1}\,s_i\,s_{i+1}\cdots s_{j-1}$，共 $2(j-i)-1$ 个相邻对换。所以 $S_n$ 由 $\{(1\,i):2\le i\le n\}$ 生成，也由 $\{s_k:1\le k<n\}$ 生成。
+
+**证明：**
+1. <a id="f-29-1"></a>每个置换是不交轮换之积；$m$-轮换（$m\ge2$）是 $m-1$ 个对换之积，1-轮换是恒等。所以每个非恒等置换是对换之积；恒等置换 $=(1\,2)(1\,2)$。
+    - 【依据】§0（不交轮换分解）；[F-19](#f-19)（$(a_1\,\cdots\,a_m)=(a_1\,a_m)(a_1\,a_{m-1})\cdots(a_1\,a_2)$）。
+2. $(1\,i)(1\,j)(1\,i)$ 把 $1\mapsto i\mapsto i\mapsto1$，$i\mapsto1\mapsto j\mapsto j$，$j\mapsto j\mapsto1\mapsto i$，其余点不动（从右往左依次作用），所以它等于 $(i\,j)$。
+    - 【依据】逐点计算；$1,i,j$ 互不相同。
+3. 对 $j-i$ 归纳证 (iii)：$j=i+1$ 时 $(i\,j)=s_i$。若 $j-i\ge2$，则 $s_{j-1}(i\ \ j{-}1)s_{j-1}$ 把 $i\mapsto i\mapsto j-1\mapsto j$，$j\mapsto j-1\mapsto i\mapsto i$，$j-1\mapsto j\mapsto j\mapsto j-1$，其余点不动，所以等于 $(i\,j)$；把归纳假设代入 $(i\ \ j{-}1)$，个数为 $2(j-1-i)-1+2=2(j-i)-1$。
+    - 【依据】逐点计算（从右往左）；归纳假设。
+4. 由第 1 步，$S_n$ 由全体对换生成；由第 2 步，每个对换都属于 $\langle(1\,i):2\le i\le n\rangle$；由第 3 步，每个对换都属于 $\langle s_k:1\le k<n\rangle$。
+    - 【依据】第 1–3 步；生成子群对乘法封闭。
 
 ---
 
@@ -721,7 +936,7 @@
 <!-- gen:start -->
 [↑ 索引](lemma-library.md#g-08)
 
-<details><summary>被引用于 22 处</summary>
+<details><summary>被引用于 25 处</summary>
 
 **索引**：[G-11 条目](lemma-library.md#g-11) · [G-34 条目](lemma-library.md#g-34) · [反例池](lemma-library.md#pool)
 
@@ -730,6 +945,10 @@
 **hw06 逐步**：[(5) 第 6 步](batches/hw06-stepwise.md#p-5-6) · [(10)](batches/hw06-stepwise.md#p-10) · [(14) 第 5 步](batches/hw06-stepwise.md#p-14-5) · [(14)](batches/hw06-stepwise.md#p-14)
 
 **hw05 Diff**：[G-34 卡](batches/hw05-diff.md#g-34) · [G-34 卡 第 9 步](batches/hw05-diff.md#g-34-9)
+
+**hw02 Diff**：[G-38 卡](batches/hw02-diff.md#g-38) · [G-38 卡 第 8 步](batches/hw02-diff.md#g-38-8)
+
+**hw03 Diff**：[专题 E](batches/hw03-diff.md#topic-e)
 
 </details>
 <!-- gen:end -->
@@ -760,13 +979,17 @@
 <!-- gen:start -->
 [↑ 索引](lemma-library.md#g-09)
 
-<details><summary>被引用于 6 处</summary>
+<details><summary>被引用于 13 处</summary>
 
-**索引**：[G-23 条目](lemma-library.md#g-23)
+**索引**：[G-23 条目](lemma-library.md#g-23) · [反例池](lemma-library.md#pool)
 
 **hw06 Diff**：[G-23 卡](batches/hw06-diff.md#g-23) · [G-23 卡 第 8 步](batches/hw06-diff.md#g-23-8) · [附录 (9)](batches/hw06-diff.md#app-9)
 
 **hw06 逐步**：[(4) 第 9 步](batches/hw06-stepwise.md#p-4-9) · [(9) 第 8 步](batches/hw06-stepwise.md#p-9-8)
+
+**hw02 Diff**：[拆解表 (S2)](batches/hw02-diff.md#tbl-s2) · [G-09 补丁 第 5 步](batches/hw02-diff.md#patch-g-09-5) · [反例池补丁](batches/hw02-diff.md#patch-pool) · [专题 A](batches/hw02-diff.md#topic-a) · [附录 (S2)](batches/hw02-diff.md#app-s2)
+
+**hw02 逐步**：[(S2)](batches/hw02-stepwise.md#p-s2)
 
 </details>
 <!-- gen:end -->
@@ -837,9 +1060,9 @@
 <!-- gen:start -->
 [↑ 索引](lemma-library.md#g-04)
 
-<details><summary>被引用于 10 处</summary>
+<details><summary>被引用于 18 处</summary>
 
-**索引**：[G-11 条目](lemma-library.md#g-11) · [G-29 条目](lemma-library.md#g-29)
+**索引**：[G-11 条目](lemma-library.md#g-11) · [G-29 条目](lemma-library.md#g-29) · [G-40 条目](lemma-library.md#g-40)
 
 **hw06 Diff**：[G-11 卡](batches/hw06-diff.md#g-11) · [G-11 卡 第 14 步](batches/hw06-diff.md#g-11-14) · [附录 (5)](batches/hw06-diff.md#app-5)
 
@@ -848,6 +1071,10 @@
 **hw05 Diff**：[G-29 补丁](batches/hw05-diff.md#patch-g-29) · [G-29 补丁 第 3 步](batches/hw05-diff.md#patch-g-29-3) · [附录 (S6)](batches/hw05-diff.md#app-s6)
 
 **hw05 逐步**：[(S6) 第 3 步](batches/hw05-stepwise.md#p-s6-3)
+
+**hw03 Diff**：[拆解表 (S5)](batches/hw03-diff.md#tbl-s5) · [G-40 卡](batches/hw03-diff.md#g-40) · [G-40 卡 第 5 步](batches/hw03-diff.md#g-40-5) · [专题 F](batches/hw03-diff.md#topic-f) · [附录 (S5)](batches/hw03-diff.md#app-s5)
+
+**hw03 逐步**：[(S5) 第 2 步](batches/hw03-stepwise.md#p-s5-2) · [(S5) 第 5 步](batches/hw03-stepwise.md#p-s5-5)
 
 </details>
 <!-- gen:end -->
@@ -874,9 +1101,13 @@
 <!-- gen:start -->
 [↑ 索引](lemma-library.md#g-07)
 
-<details><summary>被引用于 2 处</summary>
+<details><summary>被引用于 4 处</summary>
 
 **hw06 Diff**：[G-19 卡](batches/hw06-diff.md#g-19) · [G-19 卡 第 6 步](batches/hw06-diff.md#g-19-6)
+
+**hw03 Diff**：[G-40 卡 第 9 步](batches/hw03-diff.md#g-40-9)
+
+**hw03 逐步**：[(S5) 第 5 步](batches/hw03-stepwise.md#p-s5-5)
 
 </details>
 <!-- gen:end -->
@@ -893,11 +1124,17 @@
 <!-- gen:start -->
 [↑ 索引](lemma-library.md#g-03)
 
-<details><summary>被引用于 8 处</summary>
+<details><summary>被引用于 19 处</summary>
 
-**索引**：[G-22 条目](lemma-library.md#g-22)
+**索引**：[G-22 条目](lemma-library.md#g-22) · [G-38 条目](lemma-library.md#g-38) · [反例池](lemma-library.md#pool)
 
 **hw06 Diff**：[拆解表 (7)](batches/hw06-diff.md#tbl-7) · [G-17 卡 第 21 步](batches/hw06-diff.md#g-17-21) · [G-17 卡](batches/hw06-diff.md#g-17) · [G-21 卡](batches/hw06-diff.md#g-21) · [G-22 卡](batches/hw06-diff.md#g-22) · [G-22 卡 第 13 步](batches/hw06-diff.md#g-22-13) · [G-03 补丁 第 4 步](batches/hw06-diff.md#patch-g-03-4)
+
+**hw02 Diff**：[拆解表 (9)](batches/hw02-diff.md#tbl-9) · [G-38 卡](batches/hw02-diff.md#g-38) · [G-03 补丁](batches/hw02-diff.md#patch-g-03) · [G-03 补丁 第 5 步](batches/hw02-diff.md#patch-g-03-5) · [反例池补丁](batches/hw02-diff.md#patch-pool) · [专题 D](batches/hw02-diff.md#topic-d) · [附录 (9)](batches/hw02-diff.md#app-9)
+
+**hw02 逐步**：[(9)](batches/hw02-stepwise.md#p-9)
+
+**hw03 Diff**：[专题 F](batches/hw03-diff.md#topic-f)
 
 </details>
 <!-- gen:end -->

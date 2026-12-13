@@ -6,7 +6,7 @@
     python3 tools/linkify.py --check    # 只检查，不改文件
 
 生成的内容：
-- 锚点 <a id="..."></a>：放在标题行开头、被引用的步骤开头、拆解表行首列、附录段落开头、索引条目开头。
+- 锚点 <a id="..."></a>：放在标题行开头（含"专题小结"与"专题 X"标题）、被引用的步骤开头、拆解表行首列、附录段落开头、索引条目开头。
 - 引用链接：[F-22](../foundations.md#f-22)、[G-25(1)](#g-25)、[题 (5)](hw05-stepwise.md#p-5) 等。
 - <!-- gen:start --> ... <!-- gen:end --> 块：放在标题行下方，含"↑ 索引"链接与可折叠的"被引用于"列表。
 - lemma-library.md 每个条目下的"*位置*"与"*被引用于*"子条目。
@@ -248,6 +248,13 @@ def scan(path, text):
                 elif h.startswith('补充题'):
                     hid = 'supplement'
                     ctx = Ctx(hid, '补充题')
+                elif '专题小结' in h:
+                    hid = 'topics'
+                    ctx = Ctx(hid, '专题小结')
+                elif re.match(r'专题\s*([A-Z])', h):
+                    x = re.match(r'专题\s*([A-Z])', h).group(1)
+                    hid = 'topic-' + x.lower()
+                    ctx = Ctx(hid, '专题 ' + x)
                 elif line.startswith('# '):
                     ctx = Ctx(None, '开头')
             elif kind == 'step':

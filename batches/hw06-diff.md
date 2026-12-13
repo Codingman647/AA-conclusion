@@ -248,13 +248,17 @@
 <!-- gen:start -->
 [↑ 索引](../lemma-library.md#g-20)
 
-<details><summary>被引用于 13 处</summary>
+<details><summary>被引用于 22 处</summary>
 
 **索引**：[G-03 条目](../lemma-library.md#g-03) · [反例池](../lemma-library.md#pool)
 
 **hw06 Diff**：[拆解表 (8)(a)(b)](#tbl-8ab) · [G-17 卡](#g-17) · [G-17 卡 第 12 步](#g-17-12) · [G-17 卡 第 20 步](#g-17-20) · [G-21 卡](#g-21) · [G-21 卡 第 9 步](#g-21-9) · [G-03 补丁](#patch-g-03) · [G-03 补丁 第 1 步](#patch-g-03-1) · [反例池补丁](#patch-pool) · [附录 (8)](#app-8)
 
 **hw06 逐步**：[(8)](hw06-stepwise.md#p-8)
+
+**hw02 Diff**：[拆解表 (11)](hw02-diff.md#tbl-11) · [拆解表 (S5)](hw02-diff.md#tbl-s5) · [G-20 补丁](hw02-diff.md#patch-g-20) · [反例池补丁](hw02-diff.md#patch-pool) · [专题 D](hw02-diff.md#topic-d) · [附录 (11)](hw02-diff.md#app-11) · [附录 (S5)](hw02-diff.md#app-s5)
+
+**hw02 逐步**：[(11)](hw02-stepwise.md#p-11) · [(S5)](hw02-stepwise.md#p-s5)
 
 </details>
 <!-- gen:end -->
@@ -507,15 +511,19 @@
 <!-- gen:start -->
 [↑ 索引](../lemma-library.md#g-24)
 
-<details><summary>被引用于 6 处</summary>
+<details><summary>被引用于 11 处</summary>
 
-**索引**：[反例池](../lemma-library.md#pool)
+**索引**：[G-41 条目](../lemma-library.md#g-41) · [反例池](../lemma-library.md#pool)
 
 **hw06 Diff**：[拆解表 (11)](#tbl-11) · [反例池补丁](#patch-pool) · [附录 (11)](#app-11)
 
 **hw06 逐步**：[(11)](hw06-stepwise.md#p-11)
 
 **hw05 Diff**：[G-33 卡 第 8 步](hw05-diff.md#g-33-8)
+
+**hw02 Diff**：[专题 B](hw02-diff.md#topic-b)
+
+**hw03 Diff**：[G-41 卡](hw03-diff.md#g-41) · [G-41 卡 第 5 步](hw03-diff.md#g-41-5) · [专题 G](hw03-diff.md#topic-g)
 
 </details>
 <!-- gen:end -->
