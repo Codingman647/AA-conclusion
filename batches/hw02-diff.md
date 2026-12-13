@@ -126,7 +126,7 @@
 
 **hw03 逐步**：[(S4) 第 5 步](hw03-stepwise.md#p-s4-5) · [(S6) 第 3 步](hw03-stepwise.md#p-s6-3)
 
-**hw07 Diff**：[拆解表 (8)](hw07-diff.md#tbl-8) · [G-51 卡](hw07-diff.md#g-51) · [G-36 补丁](hw07-diff.md#patch-g-36) · [G-36 补丁 第 2 步](hw07-diff.md#patch-g-36-2) · [附录 (8)](hw07-diff.md#app-8)
+**hw07 Diff**：[拆解表 (8)](hw07-diff.md#tbl-8) · [G-57 卡](hw07-diff.md#g-57) · [G-36 补丁](hw07-diff.md#patch-g-36) · [G-36 补丁 第 2 步](hw07-diff.md#patch-g-36-2) · [附录 (8)](hw07-diff.md#app-8)
 
 </details>
 <!-- gen:end -->

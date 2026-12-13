@@ -1,8 +1,8 @@
 # 第七次作业 · 16 题逐步有据证明
 
 > 每一步下面的【依据】说明这一步凭什么成立，被引用的内容都在括号里写出。
-> 引用规则、基础事实 F-01~F-36 及其证明见 `foundations.md`（本批新增 F-30~F-36；§0 新增"环论"一项：环、理想、商环、整环、除环、域、素理想与极大理想等定义，以及环的第一同构定理）。作为依据使用的库卡片的证明位置：本批新卡 G-44~G-52 与本批补丁见 `batches/hw07-diff.md`；其余卡片见各自所在的批次。
-> 环论约定（`conventions.md` C.9）：环不要求含幺；环同态不要求 $f(1)=1$（要求时称为保幺）；零因子指非零元；"理想"指双边理想；素理想、极大理想都是真理想。
+> 引用规则、基础事实 F-01~F-43 及其证明见 `foundations.md`（本批新增 F-37~F-43；§0 新增"环论"一项（第七次作业在第八次作业之后并入，所以编号接在 F-36 之后）：环、理想、商环、整环、除环、域、素理想与极大理想等定义，以及环的第一同构定理）。作为依据使用的库卡片的证明位置：本批新卡 G-50~G-58 与本批补丁见 `batches/hw07-diff.md`；其余卡片见各自所在的批次。
+> 环论约定（`conventions.md` C.11）：环不要求含幺；环同态不要求 $f(1)=1$（要求时称为保幺）；零因子指非零元；"理想"指双边理想；素理想、极大理想都是真理想。
 > 每题末尾的"参见"只指向引理库中的相关卡片，不作为推理依据。
 > (S1)~(S7) 是补充题（经典题，非作业原题），专题分组见 `batches/hw07-diff.md` 开头。
 
@@ -12,7 +12,7 @@
 **题：** 计算整数加法群 $(\mathbb Z,+)$ 的所有群同态构成的自同态环。
 
 1. <a id="p-1-1"></a>$\operatorname{End}(\mathbb Z)$ 在逐点加法与复合下是含幺环，单位元为 $\mathrm{id}$。
-    - 【依据】[F-35(i)](../foundations.md#f-35)（交换群的自同态环是含幺环）；$(\mathbb Z,+)$ 是交换群。
+    - 【依据】[F-42(i)](../foundations.md#f-42)（交换群的自同态环是含幺环）；$(\mathbb Z,+)$ 是交换群。
 2. <a id="p-1-2"></a>对 $f\in\operatorname{End}(\mathbb Z)$ 与 $k\in\mathbb Z$，$f(k)=f(k\cdot1)=kf(1)$，所以 $f$ 由 $f(1)$ 决定。
     - 【依据】[F-26(i)](../foundations.md#f-26)（同态保持整数次幂；写成加法记号即 $f(k\cdot1)=kf(1)$）。
 3. 对 $m\in\mathbb Z$，$\mu_m:k\mapsto mk$ 是 $(\mathbb Z,+)$ 的自同态，且 $\mu_m(1)=m$。
@@ -22,11 +22,11 @@
 5. $\Phi(f+g)=f(1)+g(1)=\Phi(f)+\Phi(g)$；$\Phi(f\circ g)=f\big(g(1)\big)=g(1)f(1)=\Phi(f)\Phi(g)$；$\Phi(\mathrm{id})=1$。
     - 【依据】逐点加法的定义；第 2 步（取 $k=g(1)$）；$\mathbb Z$ 的乘法交换。
 6. <a id="p-1-6"></a>所以 $\Phi$ 是保幺的环同构，$\operatorname{End}(\mathbb Z)\cong\mathbb Z$。特别地，$\operatorname{End}(\mathbb Z)$ 是交换环，并且是整环；它的单位群 $\operatorname{Aut}(\mathbb Z)=\{\mu_1,\mu_{-1}\}=\{\pm\mathrm{id}\}$。
-    - 【依据】第 4、5 步；同构保持交换、整环（§0）；[F-35(ii)](../foundations.md#f-35)（单位恰为自同构）；[F-33(vii)](../foundations.md#f-33)（对 $\Phi$、$\Phi^{-1}$ 使用：保幺同态把单位映成单位）；§0（$\mathbb Z$ 的单位只有 $\pm1$）。
+    - 【依据】第 4、5 步；同构保持交换、整环（§0）；[F-42(ii)](../foundations.md#f-42)（单位恰为自同构）；[F-40(vii)](../foundations.md#f-40)（对 $\Phi$、$\Phi^{-1}$ 使用：保幺同态把单位映成单位）；§0（$\mathbb Z$ 的单位只有 $\pm1$）。
 
 **结论：** $\operatorname{End}(\mathbb Z,+)=\{k\mapsto mk:m\in\mathbb Z\}$，且 $f\mapsto f(1)$ 是环同构 $\operatorname{End}(\mathbb Z)\cong\mathbb Z$。
 
-∎ 参见 [G-44](hw07-diff.md#g-44)。
+∎ 参见 [G-50](hw07-diff.md#g-50)。
 
 ---
 
@@ -80,7 +80,7 @@
 
 另证（环公理）：$a\mapsto\begin{pmatrix}a_0+a_1\mathrm i&a_2+a_3\mathrm i\\-a_2+a_3\mathrm i&a_0-a_1\mathrm i\end{pmatrix}$ 把 $\mathbb H$ 单射地映入 $M_2(\mathbb C)$，并把加法、乘法变成矩阵的加法、乘法；这一点的证明不用 $\mathbb H$ 的结合律（[补充题 S2](#p-s2) 第 7–11 步）。于是结合律、分配律从矩阵环继承。
 
-∎ 参见 [G-46](hw07-diff.md#g-46)、[G-45](hw07-diff.md#g-45)。
+∎ 参见 [G-52](hw07-diff.md#g-52)、[G-51](hw07-diff.md#g-51)。
 
 ---
 
@@ -104,7 +104,7 @@
 7. $\varphi$ 是保幺的环同构，$\mathbb C\cong R$。特别地，$R$ 是域；在这个同构下 $\lvert z\rvert^2=a^2+b^2=\det\varphi(z)$，$\varphi(\bar z)=\varphi(z)^{T}$。
     - 【依据】第 5、6 步；同构保持域的性质（§0）；直接计算。
 
-∎ 参见 [G-45](hw07-diff.md#g-45)。
+∎ 参见 [G-51](hw07-diff.md#g-51)。
 
 ---
 
@@ -144,7 +144,7 @@
 
 第 9 步用到"链"：任意两个 $I_a,I_b$ 都含于同一个 $I_c$。没有这个条件时，并一般不是理想（见 (b)）。
 
-∎ 参见 [G-47](hw07-diff.md#g-47)、[G-30](hw04-diff.md#g-30)。
+∎ 参见 [G-53](hw07-diff.md#g-53)、[G-30](hw04-diff.md#g-30)。
 
 ---
 
@@ -156,7 +156,7 @@
 1. $\mathbb R$ 是交换含幺环，$1\neq0$，每个非零实数都有乘法逆元。
     - 【依据】§0（$\mathbb R$ 是域）。
 2. <a id="p-5-2"></a>设 $I$ 是 $\mathbb R$ 的理想，$I\neq\{0\}$。取 $a\in I$，$a\neq0$，则 $a$ 是单位，所以 $I=\mathbb R$。
-    - 【依据】第 1 步；[F-31(iii)](../foundations.md#f-31)（含单位的理想等于全环）。
+    - 【依据】第 1 步；[F-38(iii)](../foundations.md#f-38)（含单位的理想等于全环）。
 3. $\mathbb R\neq\{0\}$，且 $\mathbb R$ 的理想只有 $\{0\}$ 与 $\mathbb R$，所以 $\mathbb R$ 是单环。
     - 【依据】第 2 步；单环的定义。
 
@@ -169,11 +169,11 @@
 6. $E_{pq}=(a_{ij}^{-1}I_n)(a_{ij}E_{pq})\in\mathcal I$。
     - 【依据】$a_{ij}\neq0$ 在 $\mathbb R$ 中可逆；§0（标量矩阵 $(rI_n)A=(ra_{st})$）；$\mathcal I$ 是理想。
 7. <a id="p-5-7"></a>$I_n=E_{11}+E_{22}+\cdots+E_{nn}\in\mathcal I$，所以 $\mathcal I=M_n(\mathbb R)$。
-    - 【依据】第 6 步；$\mathcal I$ 对加法封闭；[F-31(iii)](../foundations.md#f-31)（$1\in\mathcal I\Rightarrow\mathcal I$ 为全环；$M_n(\mathbb R)$ 中 $I_n\neq0$）。
+    - 【依据】第 6 步；$\mathcal I$ 对加法封闭；[F-38(iii)](../foundations.md#f-38)（$1\in\mathcal I\Rightarrow\mathcal I$ 为全环；$M_n(\mathbb R)$ 中 $I_n\neq0$）。
 8. $M_n(\mathbb R)\neq\{0\}$，且它的理想只有 $\{0\}$ 与它本身，所以 $M_n(\mathbb R)$ 是单环。
     - 【依据】第 7 步；单环的定义。
 
-∎ 参见 [G-48](hw07-diff.md#g-48)。
+∎ 参见 [G-54](hw07-diff.md#g-54)。
 
 ---
 
@@ -183,7 +183,7 @@
 1. <a id="p-6-1"></a>环同态 $f:\mathbb Z_{12}\to\mathbb Z_{18}$ 首先是加法群同态，所以 $f(k)=kb$（$b=f(1)$），且在 $\mathbb Z_{18}$ 中 $12b=0$，即 $18\mid12b$，等价于 $3\mid b$：$b\in\{0,3,6,9,12,15\}$。反之这 6 个 $b$ 都给出良定的加法群同态 $f_b(k)=kb$。
     - 【依据】[G-41(ii)(iii)](hw03-diff.md#g-41)（$\mathbb Z_m\to\mathbb Z_n$ 的同态为 $k\mapsto kb$，$mb=0$；$b$ 取遍 $\langle n/\gcd(m,n)\rangle$）；$\gcd(12,18)=6$，$18/6=3$。
 2. <a id="p-6-2"></a>若 $f$ 是环同态，则 $b=f(1)=f(1\cdot1)=b^2$。
-    - 【依据】[F-33(ii)](../foundations.md#f-33)（$f(1)$ 是幂等元）。
+    - 【依据】[F-40(ii)](../foundations.md#f-40)（$f(1)$ 是幂等元）。
 3. 在 $\mathbb Z_{18}$ 中：$0^2=0$，$3^2=9$，$6^2=0$，$9^2=9$，$12^2=0$，$15^2=9$。满足 $b^2=b$ 的只有 $b=0$ 与 $b=9$。
     - 【依据】直接计算（$36=2\cdot18$，$81=4\cdot18+9$，$144=8\cdot18$，$225=12\cdot18+9$）。
 4. 反之 $b\in\{0,9\}$ 时 $f_b$ 是环同态：它保持加法；对 $k,l\in\mathbb Z_{12}$，$f_b(kl)=klb=klb^2=(kb)(lb)=f_b(k)f_b(l)$。
@@ -191,11 +191,11 @@
 5. 所以恰有 2 个环同态：零同态 $f_0$（$\ker f_0=\mathbb Z_{12}$，像为 $\{0\}$）；$f_9:k\mapsto9k$（$\ker f_9=\{k:18\mid9k\}=\{k:2\mid k\}=\{0,2,4,6,8,10\}=\langle2\rangle$，像为 $\{0,9\}$）。
     - 【依据】第 2–4 步；$18\mid9k\iff2\mid k$。
 6. <a id="p-6-6"></a>这两个同态都不保幺：$f_0(1)=0$，$f_9(1)=9\neq1$。事实上不存在保幺的环同态 $\mathbb Z_{12}\to\mathbb Z_{18}$：否则 $0=f(12\cdot1)=12f(1)=12\neq0$。
-    - 【依据】[F-33(i)](../foundations.md#f-33)（$f(ma)=mf(a)$）；$\mathbb Z_{18}$ 中 $12\neq0$。
+    - 【依据】[F-40(i)](../foundations.md#f-40)（$f(ma)=mf(a)$）；$\mathbb Z_{18}$ 中 $12\neq0$。
 7. 检验：$\lvert\ker f_9\rvert\cdot\lvert\operatorname{im}f_9\rvert=6\cdot2=12=\lvert\mathbb Z_{12}\rvert$；$\operatorname{im}f_9=\{0,9\}$ 是以 $9$ 为单位元的环（$9\cdot9=9$，$9+9=0$），$\mathbb Z_{12}/\langle2\rangle\cong\{0,9\}\cong\mathbb Z_2$。
     - 【依据】环的第一同构定理（对 $f_9:\mathbb Z_{12}\to\operatorname{im}f_9$）；Lagrange（加法群）；直接计算。
 
-∎ 参见 [G-49](hw07-diff.md#g-49)、[G-41](hw03-diff.md#g-41)。
+∎ 参见 [G-55](hw07-diff.md#g-55)、[G-41](hw03-diff.md#g-41)。
 
 ---
 
@@ -207,18 +207,18 @@
 **准备**
 
 1. <a id="p-7-1"></a>$f(1)=1$。
-    - 【依据】[F-33(ii)](../foundations.md#f-33)（满同态保幺）。
+    - 【依据】[F-40(ii)](../foundations.md#f-40)（满同态保幺）。
 2. <a id="p-7-2"></a>$f(J)$ 是 $S$ 的理想，且 $f^{-1}\big(f(J)\big)=J$。
-    - 【依据】[F-33(iv)](../foundations.md#f-33)（满同态下理想的像是理想）；[F-33(v)](../foundations.md#f-33)（$K\subseteq J\Rightarrow f^{-1}(f(J))=J$）。
+    - 【依据】[F-40(iv)](../foundations.md#f-40)（满同态下理想的像是理想）；[F-40(v)](../foundations.md#f-40)（$K\subseteq J\Rightarrow f^{-1}(f(J))=J$）。
 3. $J=R\iff f(J)=S$。
     - 【依据】⇒：$f(R)=S$（$f$ 满）；⇐：由第 2 步，$J=f^{-1}\big(f(J)\big)=f^{-1}(S)=R$。
 4. <a id="p-7-4"></a>对 $S$ 的理想 $L$：$f^{-1}(L)$ 是 $R$ 中含 $K$ 的理想，且 $f\big(f^{-1}(L)\big)=L$。
-    - 【依据】[F-33(iii)](../foundations.md#f-33)；[F-33(vi)](../foundations.md#f-33)。
+    - 【依据】[F-40(iii)](../foundations.md#f-40)；[F-40(vi)](../foundations.md#f-40)。
 
 **(a)**
 
 5. <a id="p-7-5"></a>设 $J=(a)=aR$。则 $f(J)=\{f(a)f(r):r\in R\}=f(a)f(R)=f(a)S=\big(f(a)\big)$，是 $S$ 的主理想。（这一步不需要 $K\subseteq J$。）
-    - 【依据】[F-32(i)](../foundations.md#f-32)（$(a)=aR$）；$f$ 保持乘法；$f$ 满。
+    - 【依据】[F-39(i)](../foundations.md#f-39)（$(a)=aR$）；$f$ 保持乘法；$f$ 满。
 
 **(b)**
 
@@ -237,15 +237,15 @@
 **(a) 的逆命题的反例**（逆命题：若 $f(J)$ 是 $S$ 的主理想，则 $J$ 是 $R$ 的主理想）
 
 10. <a id="p-7-10"></a>取 $R=\mathbb Z[x]$，$S=\mathbb Z$，$f=\varepsilon:p\mapsto p(0)$。它是满同态，$K=\ker\varepsilon=(x)$。
-    - 【依据】[F-36(ii)](../foundations.md#f-36)。
+    - 【依据】[F-43(ii)](../foundations.md#f-43)。
 11. <a id="p-7-11"></a>取 $J=(2,x)=\{2u+xv:u,v\in\mathbb Z[x]\}$，则 $K=(x)\subseteq J$，且 $f(J)=\{2u(0):u\in\mathbb Z[x]\}=2\mathbb Z=(2)$ 是主理想。
-    - 【依据】[F-32(i)](../foundations.md#f-32)；$\varepsilon(2u+xv)=2u(0)$；$u$ 取常数多项式时 $u(0)$ 取遍 $\mathbb Z$。
+    - 【依据】[F-39(i)](../foundations.md#f-39)；$\varepsilon(2u+xv)=2u(0)$；$u$ 取常数多项式时 $u(0)$ 取遍 $\mathbb Z$。
 12. <a id="p-7-12"></a>$J$ 不是主理想。设 $J=(g)$。由 $2\in(g)$，有 $2=gh$，所以 $g$ 是常数 $c\in\mathbb Z$，且 $c\mid2$；由 $x\in(g)$，有 $x=cq$，比较 $x$ 的系数得 $c\mid1$，所以 $c=\pm1$，从而 $1\in J$。但 $J$ 中元素的常数项 $2u(0)$ 都是偶数，矛盾。
-    - 【依据】[F-36(i)](../foundations.md#f-36)（$\mathbb Z$ 是整环；乘积是非零常数时两个因子都是常数）；[F-32(ii)](../foundations.md#f-32)；第 11 步。
+    - 【依据】[F-43(i)](../foundations.md#f-43)（$\mathbb Z$ 是整环；乘积是非零常数时两个因子都是常数）；[F-39(ii)](../foundations.md#f-39)；第 11 步。
 13. 所以 $J=(2,x)$ 包含 $\ker f$，$f(J)$ 是主理想而 $J$ 不是：(a) 的逆命题不成立。
     - 【依据】第 10–12 步。
 
-∎ 参见 [G-50](hw07-diff.md#g-50)。
+∎ 参见 [G-56](hw07-diff.md#g-56)。
 
 ---
 
@@ -259,14 +259,14 @@
 2. 若 $a\neq0$ 且 $g=\gcd(a,36)>1$，则 $a\cdot\frac{36}g=\frac ag\cdot36=0$，而 $1\le\frac{36}g<36$，即 $\frac{36}g\neq0$，所以 $a$ 是零因子。
     - 【依据】直接计算；零因子的定义。
 3. <a id="p-8-3"></a>单位不是零因子，所以非零元恰好分成两类：$\gcd(a,36)=1$ 的是单位而不是零因子，$\gcd(a,36)>1$ 的是零因子而不是单位。
-    - 【依据】[F-31(ii)](../foundations.md#f-31)；第 1、2 步。
+    - 【依据】[F-38(ii)](../foundations.md#f-38)；第 1、2 步。
 4. <a id="p-8-4"></a>$36=2^2\cdot3^2$，$\gcd(a,36)=1\iff2\nmid a$ 且 $3\nmid a$。所以单位为 $1,5,7,11,13,17,19,23,25,29,31,35$，共 $12=\varphi(36)$ 个；零因子为其余 23 个非零元：$2,3,4,6,8,9,10,12,14,15,16,18,20,21,22,24,26,27,28,30,32,33,34$。
     - 【依据】算术基本定理；第 3 步；[F-27(iii)](../foundations.md#f-27)（$\varphi(36)=2\cdot1\cdot3\cdot2=12$）；直接计数（$35-12=23$）。
 
 **理想**
 
 5. <a id="p-8-5"></a>$\mathbb Z_{36}$ 的理想恰为 $\langle d\rangle$，$d\in\{1,2,3,4,6,9,12,18,36\}$，共 9 个；对 $0\le a<36$ 有 $a\in\langle d\rangle\iff d\mid a$；$\langle d\rangle\subseteq\langle d'\rangle\iff d'\mid d$；$\lvert\langle d\rangle\rvert=36/d$。
-    - 【依据】[F-34(iii)](../foundations.md#f-34)；[F-27(iii)](../foundations.md#f-27)（$\tau(36)=3\cdot3=9$）。
+    - 【依据】[F-41(iii)](../foundations.md#f-41)；[F-27(iii)](../foundations.md#f-27)（$\tau(36)=3\cdot3=9$）。
 
 **素理想**
 
@@ -290,7 +290,7 @@
 
 另证（素理想、极大理想）：$\pi:\mathbb Z\to\mathbb Z_{36}$ 是满同态，核为 $36\mathbb Z$。由[题 (7)(b)(c)](#p-7)，$\mathbb Z_{36}$ 的素（极大）理想恰为 $\pi(P)$，$P$ 取遍 $\mathbb Z$ 中含 $36\mathbb Z$ 的素（极大）理想，即 $2\mathbb Z$、$3\mathbb Z$（[补充题 S6](#p-s6)(b)），它们的像为 $\langle2\rangle$、$\langle3\rangle$。
 
-∎ 参见 [G-51](hw07-diff.md#g-51)、[G-50](hw07-diff.md#g-50)。
+∎ 参见 [G-57](hw07-diff.md#g-57)、[G-56](hw07-diff.md#g-56)。
 
 ---
 
@@ -298,19 +298,19 @@
 **题：** 设 $R$ 是含幺交换环，证明：若 $R$ 是有限环，则 $R$ 中非零元要么是单位，要么是零因子。
 
 1. <a id="p-9-1"></a>若 $R=\{0\}$，$R$ 没有非零元，命题自然成立。以下设 $R\neq\{0\}$，即 $1\neq0$。
-    - 【依据】[F-30(v)](../foundations.md#f-30)。
+    - 【依据】[F-37(v)](../foundations.md#f-37)。
 2. 设 $a\in R$，$a\neq0$，令 $\lambda_a:R\to R$，$x\mapsto ax$。
     - 【依据】定义。
 3. 情形 A：$\lambda_a$ 是单射。$R$ 有限，所以 $\lambda_a$ 也是满射，有 $b$ 使 $ab=1$；$R$ 交换，所以 $ba=1$，$a$ 是单位。
     - 【依据】有限集到自身的单射是满射；交换律；单位的定义。
 4. <a id="p-9-4"></a>情形 B：$\lambda_a$ 不是单射。有 $x\neq y$ 使 $ax=ay$，于是 $a(x-y)=0$ 且 $x-y\neq0$，所以 $a$ 是零因子。
-    - 【依据】[F-30(iii)](../foundations.md#f-30)；零因子的定义。
+    - 【依据】[F-37(iii)](../foundations.md#f-37)；零因子的定义。
 5. <a id="p-9-5"></a>两种情形必居其一，所以非零元要么是单位、要么是零因子；单位不是零因子，所以两者恰居其一。
-    - 【依据】第 3、4 步；[F-31(ii)](../foundations.md#f-31)。
+    - 【依据】第 3、4 步；[F-38(ii)](../foundations.md#f-38)。
 6. 有限性不能去掉：在 $\mathbb Z$ 中，$2$ 既不是单位（$2b=1$ 没有整数解），也不是零因子（$\mathbb Z$ 是整环）。
     - 【依据】§0（$\mathbb Z$ 是整环，单位只有 $\pm1$）。
 
-∎ 参见 [G-52](hw07-diff.md#g-52)。
+∎ 参见 [G-58](hw07-diff.md#g-58)。
 
 ---
 
@@ -320,13 +320,13 @@
 **(a)**
 
 1. <a id="p-s1-1"></a>$\operatorname{End}(\mathbb Z_n)$ 是含幺环。
-    - 【依据】[F-35(i)](../foundations.md#f-35)。
+    - 【依据】[F-42(i)](../foundations.md#f-42)。
 2. <a id="p-s1-2"></a>每个 $f\in\operatorname{End}(\mathbb Z_n)$ 满足 $f(k)=kf(1)$；反之对每个 $b\in\mathbb Z_n$，$\mu_b:k\mapsto kb$ 是良定的自同态。
     - 【依据】[F-26(i)](../foundations.md#f-26)；[G-41(ii)](hw03-diff.md#g-41)（$\mathbb Z_n\to G$ 的同态与满足 $nx=0$ 的 $x$ 一一对应；在 $\mathbb Z_n$ 中 $nb=0$ 对一切 $b$ 成立）。
 3. <a id="p-s1-3"></a>$\Phi:f\mapsto f(1)$ 是 $\operatorname{End}(\mathbb Z_n)\to\mathbb Z_n$ 的双射；$\Phi(f+g)=\Phi(f)+\Phi(g)$；$\Phi(f\circ g)=f\big(g(1)\big)=g(1)f(1)=\Phi(f)\Phi(g)$；$\Phi(\mathrm{id})=1$。所以 $\Phi$ 是保幺的环同构。
-    - 【依据】第 2 步（取 $k=g(1)$；$\mathbb Z_n$ 中 $b$ 的 $c$ 倍就是乘积 $c\cdot b$，见 [F-34](../foundations.md#f-34) 第 4 步）；$\mathbb Z_n$ 交换。
+    - 【依据】第 2 步（取 $k=g(1)$；$\mathbb Z_n$ 中 $b$ 的 $c$ 倍就是乘积 $c\cdot b$，见 [F-41](../foundations.md#f-41) 第 4 步）；$\mathbb Z_n$ 交换。
 4. <a id="p-s1-4"></a>环同构把单位一一映成单位，所以 $\Phi$ 限制为单位群的同构 $U\big(\operatorname{End}(\mathbb Z_n)\big)=\operatorname{Aut}(\mathbb Z_n)\cong U(\mathbb Z_n)=\{a:\gcd(a,n)=1\}=U(n)$。
-    - 【依据】[F-35(ii)](../foundations.md#f-35)；[F-33(vii)](../foundations.md#f-33)（对 $\Phi$、$\Phi^{-1}$ 使用）；$\Phi$ 保持乘法；[补充题 S7](#p-s7)(c)（$a$ 是单位 $\iff\gcd(a,n)=1$），也见 [G-41(iv)](hw03-diff.md#g-41)。
+    - 【依据】[F-42(ii)](../foundations.md#f-42)；[F-40(vii)](../foundations.md#f-40)（对 $\Phi$、$\Phi^{-1}$ 使用）；$\Phi$ 保持乘法；[补充题 S7](#p-s7)(c)（$a$ 是单位 $\iff\gcd(a,n)=1$），也见 [G-41(iv)](hw03-diff.md#g-41)。
 
 **(b)** 把 $\mathbb Z\oplus\mathbb Z$ 的元素写成列向量，$e_1=(1,0)^T$，$e_2=(0,1)^T$。
 
@@ -339,7 +339,7 @@
 8. $M_2(\mathbb Z)$ 不交换：$E_{12}E_{21}=E_{11}\neq E_{22}=E_{21}E_{12}$。所以 $\operatorname{End}(\mathbb Z\oplus\mathbb Z)$ 不交换。
     - 【依据】§0（矩阵单位的乘法）；同构保持交换性。
 
-∎ 参见 [G-44](hw07-diff.md#g-44)。
+∎ 参见 [G-50](hw07-diff.md#g-50)。
 
 ---
 
@@ -353,7 +353,7 @@
 2. 共轭 $a\mapsto\bar a$ 保持加法，且对实数 $c$ 有 $\overline{ca}=c\bar a$。
     - 【依据】直接计算（逐分量）。
 3. <a id="p-s2-3"></a>对基元 $x,y\in\{1,i,j,k\}$ 有 $\overline{xy}=\bar y\bar x$：$x$ 或 $y$ 为 1 时显然；$x=y\neq1$ 时 $\overline{x^2}=\overline{-1}=-1=(-x)(-x)$；$x\neq y$ 都不为 1 时，由乘法表 $xy=\pm w$（$w$ 是第三个基元）且 $yx=-xy$，所以 $\overline{xy}=-xy=yx=(-y)(-x)=\bar y\bar x$。
-    - 【依据】[题 (2)](#p-2) 第 1 步的乘法表；[F-30(ii)](../foundations.md#f-30)（$(-y)(-x)=yx$）。
+    - 【依据】[题 (2)](#p-2) 第 1 步的乘法表；[F-37(ii)](../foundations.md#f-37)（$(-y)(-x)=yx$）。
 4. 对一切 $a,b$，$\overline{ab}=\sum_{s,t}a_sb_t\overline{e_se_t}=\sum_{s,t}a_sb_t\,\bar e_t\bar e_s=\bar b\bar a$。
     - 【依据】[题 (2)](#p-2) 第 3、4 步（双线性，实数可以提出）；第 2、3 步。
 5. $N(ab)=(ab)\overline{ab}=a\,(b\bar b)\,\bar a=a\,N(b)\,\bar a=N(b)\,(a\bar a)=N(a)N(b)$。
@@ -385,7 +385,7 @@
 15. 这样的 $x$ 有无穷多个，例如 $x_\theta=\cos\theta\,i+\sin\theta\,j$（$0\le\theta<2\pi$）两两不同。所以二次方程 $x^2+1=0$ 在 $\mathbb H$ 中有无穷多个根。
     - 【依据】第 14 步（$\cos^2\theta+\sin^2\theta=1$）；不同的 $\theta\in[0,2\pi)$ 给出不同的 $e^{\mathrm i\theta}=\cos\theta+\mathrm i\sin\theta$（§0：$e^{\mathrm i\theta}=1\iff\theta\in2\pi\mathbb Z$）。
 
-∎ 参见 [G-46](hw07-diff.md#g-46)、[G-45](hw07-diff.md#g-45)。
+∎ 参见 [G-52](hw07-diff.md#g-52)、[G-51](hw07-diff.md#g-51)。
 
 ---
 
@@ -399,7 +399,7 @@
 2. $x=x+0$、$y=0+y$，所以 $I\cup J\subseteq I+J$；若理想 $L\supseteq I\cup J$，则 $L$ 含一切 $x+y$，所以 $I+J\subseteq L$。
     - 【依据】理想对加法封闭。
 3. <a id="p-s3-3"></a>$IJ$ 含 $0=0\cdot0$；两个有限和之差仍是这种有限和（$-(xy)=(-x)y$，$-x\in I$）；$r\sum_kx_ky_k=\sum_k(rx_k)y_k$，$\big(\sum_kx_ky_k\big)r=\sum_kx_k(y_kr)$，且 $rx_k\in I$，$y_kr\in J$。所以 $IJ$ 是理想。
-    - 【依据】[F-30(i)(ii)](../foundations.md#f-30)；分配律、结合律；理想判别法。
+    - 【依据】[F-37(i)(ii)](../foundations.md#f-37)；分配律、结合律；理想判别法。
 4. 对 $x\in I$、$y\in J$：$xy\in I$（$I$ 是右理想）且 $xy\in J$（$J$ 是左理想），所以 $xy\in I\cap J$；$I\cap J$ 是理想，对加法封闭，所以 $IJ\subseteq I\cap J$。
     - 【依据】理想的定义；[题 (4)(a)](#p-4)（理想之交是理想）。
 
@@ -413,15 +413,15 @@
 **(c)**
 
 7. <a id="p-s3-7"></a>$(m)+(n)=\{um+vn:u,v\in\mathbb Z\}$。每个 $um+vn$ 都被 $g=\gcd(m,n)$ 整除，所以 $(m)+(n)\subseteq(g)$；由 Bézout，$g\in(m)+(n)$，而 $(m)+(n)$ 是理想，所以 $(g)\subseteq(m)+(n)$。故 $(m)+(n)=(g)$。
-    - 【依据】[F-32(i)](../foundations.md#f-32)（$(m)=m\mathbb Z$）；第 1 步；Bézout；[F-32(ii)](../foundations.md#f-32)。
+    - 【依据】[F-39(i)](../foundations.md#f-39)（$(m)=m\mathbb Z$）；第 1 步；Bézout；[F-39(ii)](../foundations.md#f-39)。
 8. $(m)\cap(n)$ 是 $m,n$ 的公倍数之集，恰为 $\operatorname{lcm}(m,n)$ 的倍数之集，即 $(\operatorname{lcm}(m,n))$。
     - 【依据】§0 初等数论（公倍数恰为 $\operatorname{lcm}$ 的倍数）。
 9. <a id="p-s3-9"></a>$(m)(n)$ 的元素 $\sum_k(mu_k)(nv_k)=mn\sum_ku_kv_k\in(mn)$；反之 $mn=m\cdot n\in(m)(n)$，而 $(m)(n)$ 是理想，所以 $(mn)\subseteq(m)(n)$。故 $(m)(n)=(mn)$。
-    - 【依据】第 3 步；[F-32(i)(ii)](../foundations.md#f-32)。
+    - 【依据】第 3 步；[F-39(i)(ii)](../foundations.md#f-39)。
 10. 取 $I=J=(2)$：$IJ=(4)$，$I\cap J=(2)$，而 $2\notin(4)$，所以 $IJ\neq I\cap J$；这里 $I+J=(2)\neq\mathbb Z$，(b) 的条件不满足。$\gcd(m,n)=1$ 时 $(m)+(n)=\mathbb Z$，且 $(m)(n)=(mn)=(\operatorname{lcm}(m,n))=(m)\cap(n)$，与 (b) 一致。
     - 【依据】第 7–9 步；§0（$\gcd(m,n)=1\Rightarrow\operatorname{lcm}(m,n)=mn$）。
 
-∎ 参见 [G-47](hw07-diff.md#g-47)。
+∎ 参见 [G-53](hw07-diff.md#g-53)。
 
 ---
 
@@ -431,9 +431,9 @@
 **(a)**
 
 1. <a id="p-s4-1"></a>（⇒）设 $R$ 是域。若理想 $I\neq\{0\}$，取 $a\in I$，$a\neq0$，$a$ 是单位，所以 $I=R$。
-    - 【依据】域的定义；[F-31(iii)](../foundations.md#f-31)。
+    - 【依据】域的定义；[F-38(iii)](../foundations.md#f-38)。
 2. <a id="p-s4-2"></a>（⇐）设 $R$ 的理想只有 $\{0\}$ 与 $R$。对 $a\neq0$，$(a)=aR$ 含 $a\neq0$，所以 $(a)=R$，$a$ 是单位。$R$ 交换、$1\neq0$、非零元都是单位，所以是域。
-    - 【依据】[F-32(i)(iii)](../foundations.md#f-32)（$(a)=R\iff a$ 是单位）；域的定义。
+    - 【依据】[F-39(i)(iii)](../foundations.md#f-39)（$(a)=R\iff a$ 是单位）；域的定义。
 
 **(b)**
 
@@ -450,7 +450,7 @@
 8. 所以 $\mathcal A=M_n(I)$。若 $M_n(I)=M_n(I')$，比较 $(1,1)$ 元得 $I=I'$。所以 $I\mapsto M_n(I)$ 是 $R$ 的理想到 $M_n(R)$ 的理想的双射。
     - 【依据】第 4–7 步；$aE_{11}\in M_n(I)\iff a\in I$。
 9. <a id="p-s4-9"></a>$\mathbb Z$ 的理想为 $m\mathbb Z$（$m\ge0$），所以 $M_n(\mathbb Z)$ 的理想恰为 $M_n(m\mathbb Z)$（$m\ge0$），两两不同。特别地，$M_n(2\mathbb Z)$ 是非平凡理想，$M_n(\mathbb Z)$ 不是单环。
-    - 【依据】[F-34(i)](../foundations.md#f-34)；第 8 步。
+    - 【依据】[F-41(i)](../foundations.md#f-41)；第 8 步。
 10. 取 $R=\mathbb R$：$\mathbb R$ 的理想只有 $\{0\}$ 与 $\mathbb R$，所以 $M_n(\mathbb R)$ 的理想只有 $M_n(\{0\})=\{0\}$ 与 $M_n(\mathbb R)$。这是[题 (5)(b)](#p-5) 的另证。
     - 【依据】[题 (5)(a)](#p-5)；第 8 步。
 
@@ -461,9 +461,9 @@
 12. $L$ 不是右理想：$E_{11}\in L$，$E_{11}E_{12}=E_{12}\notin L$。
     - 【依据】§0（矩阵单位的乘法）。
 13. <a id="p-s4-13"></a>$M_2(\mathbb R)$ 是含幺环，$I_2\neq0$，它的（双边）理想只有 $\{0\}$ 与它本身，但它不是除环：$E_{11}\neq0$，$E_{11}E_{22}=0$，$E_{11}$ 是零因子，不是单位。所以对非交换环，"理想只有平凡的"推不出"除环"，(a) 中"交换"不能删去。
-    - 【依据】[题 (5)(b)](#p-5)；§0（矩阵单位的乘法）；[F-31(ii)](../foundations.md#f-31)（单位不是零因子）。
+    - 【依据】[题 (5)(b)](#p-5)；§0（矩阵单位的乘法）；[F-38(ii)](../foundations.md#f-38)（单位不是零因子）。
 
-∎ 参见 [G-48](hw07-diff.md#g-48)。
+∎ 参见 [G-54](hw07-diff.md#g-54)。
 
 ---
 
@@ -472,10 +472,10 @@
 
 **(a)**
 
-1. <a id="p-s5-1"></a>环同态 $f:\mathbb Z_m\to\mathbb Z_n$ 是加法群同态，所以 $f=f_e$，$e=f(1)$，$me=0$；反之 $me=0$ 时 $f_e$ 是良定的加法群同态，且 $\ker f_e$ 是由 $o_e=\operatorname{ord}e=n/\gcd(n,e)$ 生成的子群（它是理想，[F-34(iii)](../foundations.md#f-34)）。
-    - 【依据】[G-41(ii)(iii)](hw03-diff.md#g-41)；[F-06](../foundations.md#f-06)（$\mathbb Z_n$ 中 $\operatorname{ord}e=n/\gcd(e,n)$）；[F-34(iii)](../foundations.md#f-34)（$\mathbb Z_m$ 的加法子群都是理想）。
+1. <a id="p-s5-1"></a>环同态 $f:\mathbb Z_m\to\mathbb Z_n$ 是加法群同态，所以 $f=f_e$，$e=f(1)$，$me=0$；反之 $me=0$ 时 $f_e$ 是良定的加法群同态，且 $\ker f_e$ 是由 $o_e=\operatorname{ord}e=n/\gcd(n,e)$ 生成的子群（它是理想，[F-41(iii)](../foundations.md#f-41)）。
+    - 【依据】[G-41(ii)(iii)](hw03-diff.md#g-41)；[F-06](../foundations.md#f-06)（$\mathbb Z_n$ 中 $\operatorname{ord}e=n/\gcd(e,n)$）；[F-41(iii)](../foundations.md#f-41)（$\mathbb Z_m$ 的加法子群都是理想）。
 2. <a id="p-s5-2"></a>若 $f$ 是环同态，则 $e=f(1)=e^2$。
-    - 【依据】[F-33(ii)](../foundations.md#f-33)。
+    - 【依据】[F-40(ii)](../foundations.md#f-40)。
 3. 反之若 $e^2=e$、$me=0$，则 $f_e(kl)=kle=kle^2=(ke)(le)=f_e(k)f_e(l)$，$f_e$ 是环同态。
     - 【依据】第 1 步；$\mathbb Z_n$ 交换；结合律。
 4. $f_e$ 保幺 $\iff e=1$。$e=1$ 满足 $e^2=e$，而 $m\cdot1=0$ 在 $\mathbb Z_n$ 中成立 $\iff n\mid m$。所以保幺的环同态存在 $\iff n\mid m$，且此时唯一，即 $k\mapsto k\bmod n$。
@@ -491,7 +491,7 @@
 **(c)**
 
 7. <a id="p-s5-7"></a>环同态 $f:\mathbb Z\to\mathbb Z_n$ 满足 $f(k)=kf(1)$，且 $e=f(1)$ 幂等；反之对幂等元 $e$，$k\mapsto ke$ 保持加法，且 $(ke)(le)=kle^2=kle$，是环同态。所以环同态与幂等元一一对应。
-    - 【依据】[F-33(i)(ii)](../foundations.md#f-33)；加法群的指数律；[F-30(iv)](../foundations.md#f-30)（$(ke)(le)=(kl)e^2$）。
+    - 【依据】[F-40(i)(ii)](../foundations.md#f-40)；加法群的指数律；[F-37(iv)](../foundations.md#f-37)（$(ke)(le)=(kl)e^2$）。
 8. 设 $n=p_1^{a_1}\cdots p_r^{a_r}$（$p_i$ 为互不相同的素数，$a_i\ge1$）。$e$ 是幂等元 $\iff n\mid e(e-1)\iff$ 对每个 $i$，$p_i^{a_i}\mid e$ 或 $p_i^{a_i}\mid e-1$。
     - 【依据】$e^2=e$ 在 $\mathbb Z_n$ 中 $\iff n\mid e^2-e$；$\gcd(e,e-1)=1$，所以 $p_i$ 不能同时整除 $e$ 与 $e-1$，$p_i^{a_i}\mid e(e-1)$ 时 $p_i^{a_i}$ 整除其中一个（算术基本定理）；反之各 $p_i^{a_i}$ 两两互素，都整除 $e(e-1)$ 时乘积 $n$ 也整除它（§0：公倍数是 $\operatorname{lcm}$ 的倍数）。
 9. <a id="p-s5-9"></a>由中国剩余定理，$e\bmod n\mapsto(e\bmod p_1^{a_1},\dots,e\bmod p_r^{a_r})$ 是双射。由第 8 步，幂等元恰好对应每个分量取 $0$ 或 $1$ 的那些元素，共 $2^r$ 个。
@@ -500,17 +500,17 @@
 **(d)**
 
 10. <a id="p-s5-10"></a>设 $f:\mathbb Z[i]\to\mathbb Z_5$ 是环同态，$e=f(1)$。$e^2=e$，即 $e(e-1)=0$。$\mathbb Z_5$ 的非零元都与 5 互素，都是单位，从而都不是零因子，所以 $e=0$ 或 $e=1$。
-    - 【依据】[F-33(ii)](../foundations.md#f-33)；[补充题 S7](#p-s7)(c)（$\gcd(a,5)=1\Rightarrow a$ 是单位）；[F-31(ii)](../foundations.md#f-31)。
+    - 【依据】[F-40(ii)](../foundations.md#f-40)；[补充题 S7](#p-s7)(c)（$\gcd(a,5)=1\Rightarrow a$ 是单位）；[F-38(ii)](../foundations.md#f-38)。
 11. <a id="p-s5-11"></a>$e=0$ 时，$f(z)=f(z)e=0$ 对一切 $z$ 成立，$f$ 是零同态。
-    - 【依据】[F-33(ii)](../foundations.md#f-33)（$f(a)=f(a)e$）；[F-30(i)](../foundations.md#f-30)。
+    - 【依据】[F-40(ii)](../foundations.md#f-40)（$f(a)=f(a)e$）；[F-37(i)](../foundations.md#f-37)。
 12. <a id="p-s5-12"></a>$e=1$ 时，记 $t=f(i)$，则 $t^2=f(i^2)=f(-1)=-1=4$，所以 $t\in\{2,3\}$；且 $f(a+bi)=a+bt$（$a,b\in\mathbb Z$）。
-    - 【依据】[F-33(i)](../foundations.md#f-33)（$f(a\cdot1)=ae=a$，$f(-1)=-f(1)$）；$f(bi)=f\big((b\cdot1)i\big)=f(b\cdot1)f(i)=bt$；$\mathbb Z_5$ 中 $0,1,2,3,4$ 的平方为 $0,1,4,4,1$。
+    - 【依据】[F-40(i)](../foundations.md#f-40)（$f(a\cdot1)=ae=a$，$f(-1)=-f(1)$）；$f(bi)=f\big((b\cdot1)i\big)=f(b\cdot1)f(i)=bt$；$\mathbb Z_5$ 中 $0,1,2,3,4$ 的平方为 $0,1,4,4,1$。
 13. <a id="p-s5-13"></a>反之对 $t\in\{2,3\}$，$f_t(a+bi)=(a+bt)\bmod5$ 是环同态：它保持加法；$(a+bi)(c+di)=(ac-bd)+(ad+bc)i\mapsto ac-bd+(ad+bc)t$，而 $(a+bt)(c+dt)=ac+(ad+bc)t+bdt^2=ac-bd+(ad+bc)t$。
-    - 【依据】$\mathbb Z[i]$ 中元素写成 $a+bi$ 的方式唯一；直接计算；$t^2=-1$；[F-34(ii)](../foundations.md#f-34)（$\mathbb Z\to\mathbb Z_5$ 保持运算）。
+    - 【依据】$\mathbb Z[i]$ 中元素写成 $a+bi$ 的方式唯一；直接计算；$t^2=-1$；[F-41(ii)](../foundations.md#f-41)（$\mathbb Z\to\mathbb Z_5$ 保持运算）。
 14. 所以 $\mathbb Z[i]\to\mathbb Z_5$ 的环同态共 3 个：零同态，$f_2$，$f_3$；后两个保幺且是满射。
     - 【依据】第 10–13 步。
 
-∎ 参见 [G-49](hw07-diff.md#g-49)。
+∎ 参见 [G-55](hw07-diff.md#g-55)。
 
 ---
 
@@ -520,39 +520,39 @@
 **(a)**
 
 1. <a id="p-s6-1"></a>自然映射 $\pi:R\to R/I$ 是满同态，$\ker\pi=I$；$R/I$ 是交换含幺环，单位元为 $1+I$；$R/I=\{0\}\iff1\in I\iff I=R$。
-    - 【依据】§0（商环）；[F-32(iii)](../foundations.md#f-32)；$a+I=0+I\iff a\in I$。
+    - 【依据】§0（商环）；[F-39(iii)](../foundations.md#f-39)；$a+I=0+I\iff a\in I$。
 2. 对 $f=\pi$、$J=I$ 用[题 (7)](#p-7)：$\ker\pi=I\subseteq I$，$\pi(I)=\{0+I\}$。所以 $I$ 是素理想 $\iff\{0\}$ 是 $R/I$ 的素理想；$I$ 是极大理想 $\iff\{0\}$ 是 $R/I$ 的极大理想。
     - 【依据】[题 (7)(b)(c)](#p-7)（满同态 $\pi$，$J=I\supseteq\ker\pi$）。
 3. <a id="p-s6-3"></a>对交换含幺环 $T$：$\{0\}$ 是素理想 $\iff T\neq\{0\}$ 且（$xy=0\Rightarrow x=0$ 或 $y=0$）$\iff T$ 是整环。
-    - 【依据】素理想、整环、零因子的定义；[F-30(v)](../foundations.md#f-30)（$T\neq\{0\}\iff1\neq0$）。
+    - 【依据】素理想、整环、零因子的定义；[F-37(v)](../foundations.md#f-37)（$T\neq\{0\}\iff1\neq0$）。
 4. <a id="p-s6-4"></a>对交换含幺环 $T$：$\{0\}$ 是极大理想 $\iff T\neq\{0\}$ 且 $T$ 的理想只有 $\{0\}$ 与 $T$ $\iff T$ 是域。
-    - 【依据】极大理想的定义；[F-30(v)](../foundations.md#f-30)；[补充题 S4](#p-s4)(a)。
+    - 【依据】极大理想的定义；[F-37(v)](../foundations.md#f-37)；[补充题 S4](#p-s4)(a)。
 5. <a id="p-s6-5"></a>取 $T=R/I$，由第 2–4 步得两个等价；域是整环，所以极大理想都是素理想。
-    - 【依据】第 2–4 步；[F-31(iv)](../foundations.md#f-31)。
+    - 【依据】第 2–4 步；[F-38(iv)](../foundations.md#f-38)。
 
 **(b)**
 
 6. <a id="p-s6-6"></a>$\mathbb Z$ 的理想为 $n\mathbb Z$（$n\ge0$）。$n=1$ 时 $1\mathbb Z=\mathbb Z$ 不是真理想。$n=0$ 时 $\mathbb Z/0\mathbb Z\cong\mathbb Z$ 是整环、不是域（$2$ 不可逆），所以 $(0)$ 是素理想、不是极大理想。
-    - 【依据】[F-34(i)](../foundations.md#f-34)；第 5 步；§0（$\mathbb Z$ 是整环，单位只有 $\pm1$）；$\pi:\mathbb Z\to\mathbb Z/0\mathbb Z$ 的核为 $\{0\}$，是同构。
+    - 【依据】[F-41(i)](../foundations.md#f-41)；第 5 步；§0（$\mathbb Z$ 是整环，单位只有 $\pm1$）；$\pi:\mathbb Z\to\mathbb Z/0\mathbb Z$ 的核为 $\{0\}$，是同构。
 7. <a id="p-s6-7"></a>$n\ge2$ 时 $\mathbb Z/n\mathbb Z\cong\mathbb Z_n$。若 $n=p$ 是素数，$\mathbb Z_p$ 的非零元 $a$ 与 $p$ 互素，由 Bézout 可逆，$\mathbb Z_p$ 是域；若 $n=st$（$1<s,t<n$），则 $s\cdot t=0$ 而 $s,t\neq0$，$\mathbb Z_n$ 不是整环。所以 $n\mathbb Z$ 是素理想 $\iff$ 是极大理想 $\iff n$ 是素数。
-    - 【依据】[F-34(ii)](../foundations.md#f-34)；Bézout；同构保持整环、域（§0）；第 5 步。
+    - 【依据】[F-41(ii)](../foundations.md#f-41)；Bézout；同构保持整环、域（§0）；第 5 步。
 8. 所以 $\mathbb Z$ 的素理想为 $(0)$ 与 $(p)$（$p$ 为素数），极大理想为 $(p)$（$p$ 为素数）。
     - 【依据】第 6、7 步。
 
 **(c)**
 
 9. <a id="p-s6-9"></a>$\varepsilon:\mathbb Z[x]\to\mathbb Z$，$p\mapsto p(0)$ 是满同态，核为 $(x)$，所以 $\mathbb Z[x]/(x)\cong\mathbb Z$ 是整环、不是域。由 (a)，$(x)$ 是素理想、不是极大理想（具体地，$(x)\subsetneq(2,x)\subsetneq\mathbb Z[x]$：$2\notin(x)$，$1\notin(2,x)$）。
-    - 【依据】[F-36(ii)](../foundations.md#f-36)；环的第一同构定理；第 5、6 步；[题 (7)](#p-7) 第 11、12 步。
+    - 【依据】[F-43(ii)](../foundations.md#f-43)；环的第一同构定理；第 5、6 步；[题 (7)](#p-7) 第 11、12 步。
 10. <a id="p-s6-10"></a>$\psi:\mathbb Z[x]\to\mathbb Z_2$，$p\mapsto p(0)\bmod2$ 是满同态（两个满同态的复合）。
-    - 【依据】[F-36(ii)](../foundations.md#f-36)；[F-34(ii)](../foundations.md#f-34)。
+    - 【依据】[F-43(ii)](../foundations.md#f-43)；[F-41(ii)](../foundations.md#f-41)。
 11. <a id="p-s6-11"></a>$\ker\psi=(2,x)$：$2u+xv$ 的常数项 $2u(0)$ 是偶数；反之若 $p(0)=2c$，则 $p=2c+\big(p-p(0)\big)$，而 $p-p(0)\in\ker\varepsilon=(x)$，所以 $p\in(2,x)$。
-    - 【依据】[F-32(i)](../foundations.md#f-32)；[F-36(ii)](../foundations.md#f-36)。
+    - 【依据】[F-39(i)](../foundations.md#f-39)；[F-43(ii)](../foundations.md#f-43)。
 12. $\mathbb Z[x]/(2,x)\cong\mathbb Z_2$ 是域，由 (a)，$(2,x)$ 是极大理想。
     - 【依据】第 10、11 步；环的第一同构定理；第 7 步（$\mathbb Z_2$ 是域）；第 5 步。
 13. $(2,x)$ 不是主理想。
     - 【依据】[题 (7)](#p-7) 第 12 步。
 
-∎ 参见 [G-50](hw07-diff.md#g-50)。
+∎ 参见 [G-56](hw07-diff.md#g-56)。
 
 ---
 
@@ -574,9 +574,9 @@
 3. 若 $\gcd(a,n)=1$，由 Bézout 有整数 $u$ 使 $ua\equiv1\pmod n$，所以 $a$ 是单位。
     - 【依据】Bézout；$\mathbb Z_n$ 交换。
 4. <a id="p-s7-4"></a>若 $a\neq0$ 且 $g=\gcd(a,n)>1$，则 $a\cdot\frac ng=\frac ag\cdot n=0$，而 $0<\frac ng<n$，所以 $a$ 是零因子，从而不是单位；$a=0$ 也不是单位（$0\cdot u=0\neq1$）。
-    - 【依据】直接计算；[F-31(ii)](../foundations.md#f-31)；[F-30(i)](../foundations.md#f-30)。
+    - 【依据】直接计算；[F-38(ii)](../foundations.md#f-38)；[F-37(i)](../foundations.md#f-37)。
 5. <a id="p-s7-5"></a>所以 $a$ 是单位 $\iff\gcd(a,n)=1$；非零元 $a$ 是零因子 $\iff\gcd(a,n)>1$（$\gcd(a,n)=1$ 时 $a$ 是单位，不是零因子）。
-    - 【依据】第 3、4 步；[F-31(ii)](../foundations.md#f-31)。
+    - 【依据】第 3、4 步；[F-38(ii)](../foundations.md#f-38)。
 6. 若 $a^k=0$，即 $n\mid a^k$，则 $n$ 的每个素因子 $p$ 整除 $a^k$，从而整除 $a$。
     - 【依据】Euclid 引理（反复使用）。
 7. 反之设 $n=p_1^{a_1}\cdots p_r^{a_r}$，且每个 $p_i\mid a$。令 $K=\max_ia_i$，则 $p_1^K\cdots p_r^K\mid a^K$，而 $n\mid p_1^K\cdots p_r^K$，所以 $a^K=0$。
@@ -584,4 +584,4 @@
 8. $36=2^2\cdot3^2$，所以 $\mathbb Z_{36}$ 的幂零元恰为 $6$ 的倍数：$0,6,12,18,24,30$，且它们的平方都是 $0$。
     - 【依据】第 6、7 步（$K=2$）。
 
-∎ 参见 [G-51](hw07-diff.md#g-51)、[G-52](hw07-diff.md#g-52)。
+∎ 参见 [G-57](hw07-diff.md#g-57)、[G-58](hw07-diff.md#g-58)。

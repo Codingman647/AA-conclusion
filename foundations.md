@@ -10,14 +10,11 @@
 - **定义**：群、子群、陪集、正规子群（对一切 $g$ 有 $gHg^{-1}=H$；只验证 $gHg^{-1}\subseteq H$ 对一切 $g$ 成立也够，因为对 $g^{-1}$ 使用它就得到反包含）、商群（运算 $(xN)(yN)=xyN$）、同态与同构（同构 = 保持乘法的双射）、群作用、轨道与稳定化子、正规化子 $N_G(H)=\{g:gHg^{-1}=H\}$、中心与中心化子、元素的阶（使 $x^n=e$ 的最小正整数 $n$）、Sylow $p$-子群（阶等于 $\lvert G\rvert$ 的 $p$-部分的子群）、外直积（逐分量运算）、内直积（$H,K\trianglelefteq G$，$H\cap K=\{e\}$，$HK=G$）、单群（没有非平凡真正规子群）、特征子群（在 $G$ 的一切自同构下不变的子群，记作 $K\operatorname{char}G$）、交错群 $A_n=\ker\mathrm{sgn}$、二面体群 $D_n$（$n\ge3$，正 $n$ 边形的对称群：由旋转 $r$ 与反射 $s$ 生成，$\operatorname{ord}r=n$，$\operatorname{ord}s=2$，$srs^{-1}=r^{-1}$，$2n$ 个元素 $r^is^j$（$0\le i<n$，$j\in\{0,1\}$）互不相同；$n=p$ 为素数时即 $D_p$）、共轭类 $\operatorname{cl}(a)=\{gag^{-1}:g\in G\}$（也记作 $a^G$；$H\le G$ 时 $a^H=\{hah^{-1}:h\in H\}$）、传递作用（只有一条轨道）、忠实作用（作用的核平凡）、不动点集 $X^g=\{x:g.x=x\}$、$\operatorname{core}_G(H)=\bigcap_{g\in G}gHg^{-1}$、轮换型（置换的不交轮换分解中各轮换长度组成的多重集，计入 1-轮换）、正则作用（传递且稳定化子平凡）、四元数群 $Q_8=\{\pm1,\pm i,\pm j,\pm k\}$（$-1$ 与一切元素交换，$(-1)^2=1$，$i^2=j^2=k^2=-1$，$ij=k=-ji$，$jk=i=-kj$，$ki=j=-ik$）。
 - **定义级常用事实**：子群判别法（非空且对 $xy^{-1}$ 封闭）；子群之交是子群；陪集划分（左陪集两两相等或不交、并起来是 $G$，每个陪集含 $\lvert H\rvert$ 个元素；右陪集同样成立）；陪集相等的判别（$aH=bH\iff a^{-1}b\in H$）；同态的核是正规子群、同态像是子群；同态单射 $\iff$ 核平凡；轨道划分（作用的轨道两两不交、并起来是整个集合）；交换群的子群都正规；消去律；指数律（$x^{m+n}=x^mx^n$，$(x^m)^n=x^{mn}$）；置换的不交轮换分解（每个置换都是不交轮换之积，含 1-轮换时在不计顺序的意义下唯一；不交轮换可交换）。
 - **初等数论**：带余除法；Euclid 引理（$a\mid bc$ 且 $\gcd(a,b)=1$ ⇒ $a\mid c$）；算术基本定理（特别地，$p^n$ 的正因子只有 $p^j$，$0\le j\le n$）；$\gcd$、$\operatorname{lcm}$ 的基本性质（公倍数恰为 $\operatorname{lcm}$ 的倍数，$\gcd(m,n)=1\Rightarrow\operatorname{lcm}(m,n)=mn$，$\gcd(cx,cy)=c\gcd(x,y)$（$c\ge1$），$\gcd(k,m)=\gcd(k+qm,m)$）；Bézout（存在整数 $u,v$ 使 $um+vn=\gcd(m,n)$）。
-- **线性代数**：有限维向量空间有基；域 $F$ 上的 $n$ 维向量空间同构于 $F^n$；行列式乘法性 $\det(AB)=\det A\det B$，方阵 $A$ 可逆 $\iff\det A\neq0$。矩阵乘法满足结合律，对加法满足左、右分配律；对任意环 $R$，$M_n(R)$ 在矩阵加法与乘法下是环，$R$ 含幺时以单位矩阵 $I_n$ 为单位元。$R$ 含幺时，矩阵单位满足 $(aE_{ij})(bE_{kl})=\delta_{jk}(ab)E_{il}$，每个矩阵可写成 $A=\sum_{i,j}a_{ij}E_{ij}$，标量矩阵满足 $(rI_n)A=(ra_{ij})$、$A(rI_n)=(a_{ij}r)$。整数矩阵 $M\in M_n(\mathbb Z)$ 给出 $\mathbb Z^n$（列向量）的加法自同态 $v\mapsto Mv$。
-- **数系与复数**：$\mathbb Z\subset\mathbb Q\subset\mathbb R\subset\mathbb C$ 在加法下都是群；$\mathbb Q^*,\mathbb R^*,\mathbb C^*$（非零元）在乘法下都是群（域的公理）。复数的模满足 $\lvert zw\rvert=\lvert z\rvert\lvert w\rvert$，$\lvert z\rvert=0\iff z=0$，$z\bar z=\lvert z\rvert^2$。Euler 公式：$e^{i\theta}=\cos\theta+i\sin\theta$（$\theta\in\mathbb R$），$e^{i(\alpha+\beta)}=e^{i\alpha}e^{i\beta}$，$\lvert e^{i\theta}\rvert=1$。极坐标：每个非零复数可写成 $z=\lvert z\rvert e^{i\theta}$（$\theta\in\mathbb R$）。$e^{i\theta}=1\iff\theta\in2\pi\mathbb Z$。每个正实数 $r$ 有正的 $n$ 次方根 $r^{1/n}$。$\mathbb Z$ 是整环，单位只有 $\pm1$；$\mathbb Q,\mathbb R,\mathbb C$ 是域。复共轭满足 $\overline{z+w}=\bar z+\bar w$，$\overline{zw}=\bar z\bar w$。
-- **具名定理**：Lagrange 定理（有限群中 $\lvert G\rvert=\lvert H\rvert[G:H]$）；第一同构定理（满同态 $\varphi:G\to H$ ⇒ $G/\ker\varphi\cong H$）；轨道-稳定化子定理（轨道长 $=[G:\operatorname{Stab}]$）；类方程；Cauchy 定理（素数 $p$ 整除 $\lvert G\rvert$ ⇒ $G$ 有 $p$ 阶元）；Sylow 第一定理（Sylow $p$-子群存在）；Sylow 第二定理（任意两个 Sylow $p$-子群共轭；每个 $p$-子群都含于某个 Sylow $p$-子群）；Sylow 第三定理（$\lvert G\rvert=p^am$，$p\nmid m$ ⇒ $n_p\mid m$ 且 $n_p\equiv1\pmod p$）；置换奇偶性定理（$\mathrm{sgn}$ 是同态，对换的符号为 $-1$）。
-- **环论**（自第七次作业起）：
+- **环论**（第七次作业起；域、$K[x]$ 的定义与常用事实另见下面"域与多项式"两项）：
   - *定义*：
     - 环 $(R,+,\cdot)$：$(R,+)$ 是交换群，乘法满足结合律，且对加法满足左、右分配律；**不要求**有乘法单位元。含幺环：有乘法单位元 $1$。交换环：乘法可交换。零环 $\{0\}$。
     - 子环：对减法与乘法封闭的非空子集。左理想：加法子群 $I$，且对一切 $r\in R$ 有 $rI\subseteq I$；右理想同理（$Ir\subseteq I$）；理想（双边理想）：既是左理想又是右理想。"理想"不加说明时指双边理想。平凡理想：$\{0\}$ 与 $R$；真理想：$I\neq R$。
-    - 交换含幺环 $R$ 中：主理想 $(a)=aR=\{ar:r\in R\}$；$(a_1,\dots,a_n)=a_1R+\cdots+a_nR$（[F-32](#f-32) 证明它们是含这些元素的最小理想）。
+    - 交换含幺环 $R$ 中：主理想 $(a)=aR=\{ar:r\in R\}$；$(a_1,\dots,a_n)=a_1R+\cdots+a_nR$（[F-39](#f-39) 证明它们是含这些元素的最小理想）。
     - 理想的和 $I+J=\{x+y:x\in I,\ y\in J\}$；积 $IJ$ 为一切有限和 $\sum_kx_ky_k$（$x_k\in I$，$y_k\in J$）组成的集合。
     - 商环 $R/I$（$I$ 为理想）：加法商群 $R/I$ 上的乘法 $(a+I)(b+I)=ab+I$；自然映射 $\pi:R\to R/I$，$a\mapsto a+I$。
     - 含幺环中：单位（存在 $b$ 使 $ab=ba=1$）与单位群 $U(R)$；零因子（**非零**元 $a$，存在非零 $b$ 使 $ab=0$ 或 $ba=0$；本库约定 $0$ 不算零因子）；幂零元（某个 $a^k=0$，$k\ge1$）；幂等元（$e^2=e$）。
@@ -27,11 +24,16 @@
     - 环同态：$f(a+b)=f(a)+f(b)$，$f(ab)=f(a)f(b)$；**不要求** $f(1)=1$，要求时称为保幺的。核 $\ker f=\{a:f(a)=0\}$；单同态、满同态；环同构（保持加法与乘法的双射）。
     - 剩余类环 $\mathbb Z_n=\{0,1,\dots,n-1\}$（$n\ge1$），加法与乘法都取模 $n$ 的余数；整数 $a$ 在 $\mathbb Z_n$ 中表示它模 $n$ 的余数。
     - 矩阵环 $M_n(R)$；矩阵单位 $E_{ij}$（$R$ 含幺，$(i,j)$ 位置为 1、其余为 0）；$aE_{ij}$ 表示 $(i,j)$ 位置为 $a$、其余为 0 的矩阵。
-    - 交换群 $A$（加法记号）的自同态环 $\operatorname{End}(A)$：全体群同态 $A\to A$，加法 $(f+g)(x)=f(x)+g(x)$，乘法为复合 $fg=f\circ g$（[F-35](#f-35) 证明它是环）。
+    - 交换群 $A$（加法记号）的自同态环 $\operatorname{End}(A)$：全体群同态 $A\to A$，加法 $(f+g)(x)=f(x)+g(x)$，乘法为复合 $fg=f\circ g$（[F-42](#f-42) 证明它是环）。
     - 多项式环 $R[x]$（$R$ 交换含幺）：系数在 $R$ 中、只有有限个非零系数的形式表达式 $\sum p_ix^i$，按通常的方式相加、相乘（$x^k$ 的系数为 $\sum_{i+j=k}f_ig_j$）；它是交换含幺环。非零多项式的次数 $\deg$；常数项 $p(0)=p_0$。
     - Gauss 整数环 $\mathbb Z[i]=\{a+bi:a,b\in\mathbb Z\}$：$\mathbb C$ 中对减法与乘法封闭、含 1 的子集，因而是交换含幺环。
   - *定义级常用事实*：子环判别法（非空且对减法、乘法封闭 ⇒ 子环，在继承的运算下是环）；理想判别法（非空、对减法封闭，且对一切 $r\in R$ 有 $ra,ar\in I$）；理想都是加法子群；环同态的核是理想、像是子环；环同态单射 $\iff$ 核为 $\{0\}$；环同构的逆映射是环同构，同构保持交换、含幺、整环、域等性质；商环 $R/I$ 的乘法良定，$R/I$ 是环（$R$ 交换时 $R/I$ 交换，$R$ 含幺时 $1+I$ 是 $R/I$ 的单位元），$\pi$ 是满同态，$\ker\pi=I$，且 $a+I=0+I\iff a\in I$；有限和的分配律 $\big(\sum_ia_i\big)\big(\sum_jb_j\big)=\sum_{i,j}a_ib_j$。
   - *具名定理*：环的第一同构定理（环的满同态 $f:R\to S$ ⇒ $a+\ker f\mapsto f(a)$ 是环同构 $R/\ker f\cong S$）。
+- **域与多项式的定义**（第八次作业起）：交换环、域、子域（含 $1$、对加减乘及非零元求逆封闭的子集）；域扩张 $F/K$（$K$ 是 $F$ 的子域），$F$ 自然是 $K$ 上的向量空间，扩张次数 $[F:K]=\dim_KF$（可以是 $\infty$），有限扩张（$[F:K]<\infty$）；中间域（满足 $K\subseteq E\subseteq F$ 的子域 $E$）；$K(S)$（$F$ 中包含 $K\cup S$ 的全部子域之交），$K(u_1,\dots,u_n)=K(\{u_1,\dots,u_n\})$，单扩张（$F=K(u)$），本原元（满足 $F=K(u)$ 的 $u$）；$K[u]=\{f(u):f\in K[x]\}$；代数元（存在非零 $f\in K[x]$ 使 $f(u)=0$）与超越元（不是代数元的元素），代数扩张（每个元素都代数），$K=\mathbb Q$ 时称代数数、超越数；多项式环 $K[x]$、次数、首一多项式；不可约多项式（次数 $\ge1$，且不能写成两个次数更低的多项式之积）；有理函数域 $K(x)$（元素为 $f/g$，$f,g\in K[x]$，$g\neq0$）；极小多项式（以 $u$ 为根的首一多项式中次数最小者，存在与唯一见 [F-32](#f-32)），$u$ 在 $K$ 上的次数指 $[K(u):K]$。
+- **域与多项式的常用事实**：子域之交是子域；域中两个非零元之积非零（无零因子），所以 $K[x]$ 中 $\deg(fg)=\deg f+\deg g$（$f,g\neq0$），且 $fg=fh$、$f\neq0$ ⇒ $g=h$；多项式带余除法（$g\neq0$ 时有唯一的 $q,r$ 使 $f=qg+r$，$r=0$ 或 $\deg r<\deg g$）；因式定理（$f(a)=0\iff(x-a)\mid f$）；$n$ 次非零多项式在域中至多有 $n$ 个根；$K[x]$ 中的 $\gcd$ 与 Bézout（存在 $a,b\in K[x]$ 使 $af+bg=\gcd(f,g)$）；不可约多项式的 Euclid 引理（$p$ 不可约，$p\mid fg$ ⇒ $p\mid f$ 或 $p\mid g$）；唯一分解（次数 $\ge1$ 的多项式等于一个非零常数乘若干首一不可约多项式，不计顺序唯一），特别地，两个不同的首一不可约多项式互素，同时整除 $f$ 时它们的乘积也整除 $f$；代入保持运算（对含 $K$ 的交换环 $R$ 中的元素 $r$，$f\mapsto f(r)$ 保持加法与乘法，把 $K$ 中的元素映成自身）；系数比较（两个多项式相等当且仅当各次系数相等）。
+- **线性代数**：有限维向量空间有基；域 $F$ 上的 $n$ 维向量空间同构于 $F^n$；行列式乘法性 $\det(AB)=\det A\det B$，方阵 $A$ 可逆 $\iff\det A\neq0$。（第八次作业起）$n$ 维空间中任意 $n+1$ 个向量线性相关；有限个向量张成的空间是有限维的，维数不超过向量的个数；有限维空间的子空间也有限维，维数不超过全空间的维数，维数相等时子空间等于全空间；线性无关的向量个数不超过维数；线性映射的复合对应矩阵的乘积；Cayley–Hamilton 定理（$\chi_A(t)=\det(tI-A)$ 满足 $\chi_A(A)=0$）。（第七次作业起）矩阵乘法满足结合律，对加法满足左、右分配律；对任意环 $R$，$M_n(R)$ 在矩阵加法与乘法下是环，$R$ 含幺时以单位矩阵 $I_n$ 为单位元。$R$ 含幺时，矩阵单位满足 $(aE_{ij})(bE_{kl})=\delta_{jk}(ab)E_{il}$，每个矩阵可写成 $A=\sum_{i,j}a_{ij}E_{ij}$，标量矩阵满足 $(rI_n)A=(ra_{ij})$、$A(rI_n)=(a_{ij}r)$。整数矩阵 $M\in M_n(\mathbb Z)$ 给出 $\mathbb Z^n$（列向量）的加法自同态 $v\mapsto Mv$。
+- **数系与复数**：$\mathbb Z\subset\mathbb Q\subset\mathbb R\subset\mathbb C$ 在加法下都是群；$\mathbb Q^*,\mathbb R^*,\mathbb C^*$（非零元）在乘法下都是群（域的公理）。复数的模满足 $\lvert zw\rvert=\lvert z\rvert\lvert w\rvert$，$\lvert z\rvert=0\iff z=0$，$z\bar z=\lvert z\rvert^2$。Euler 公式：$e^{i\theta}=\cos\theta+i\sin\theta$（$\theta\in\mathbb R$），$e^{i(\alpha+\beta)}=e^{i\alpha}e^{i\beta}$，$\lvert e^{i\theta}\rvert=1$。极坐标：每个非零复数可写成 $z=\lvert z\rvert e^{i\theta}$（$\theta\in\mathbb R$）。$e^{i\theta}=1\iff\theta\in2\pi\mathbb Z$。每个正实数 $r$ 有正的 $n$ 次方根 $r^{1/n}$。（第八次作业起）$\mathbb Q\subseteq\mathbb R\subseteq\mathbb C$ 都是域，前者是后者的子域；$\mathbb C$ 中每个元素唯一地写成 $a+bi$（$a,b\in\mathbb R$），$i\notin\mathbb R$；实数的平方非负；$\sqrt[3]2$ 指 $2$ 的实立方根，正实数 $r$ 的 $\sqrt r$ 指正平方根。（第七次作业起）$\mathbb Z$ 是整环，单位只有 $\pm1$；复共轭满足 $\overline{z+w}=\bar z+\bar w$，$\overline{zw}=\bar z\bar w$。
+- **具名定理**：Lagrange 定理（有限群中 $\lvert G\rvert=\lvert H\rvert[G:H]$）；第一同构定理（满同态 $\varphi:G\to H$ ⇒ $G/\ker\varphi\cong H$）；轨道-稳定化子定理（轨道长 $=[G:\operatorname{Stab}]$）；类方程；Cauchy 定理（素数 $p$ 整除 $\lvert G\rvert$ ⇒ $G$ 有 $p$ 阶元）；Sylow 第一定理（Sylow $p$-子群存在）；Sylow 第二定理（任意两个 Sylow $p$-子群共轭；每个 $p$-子群都含于某个 Sylow $p$-子群）；Sylow 第三定理（$\lvert G\rvert=p^am$，$p\nmid m$ ⇒ $n_p\mid m$ 且 $n_p\equiv1\pmod p$）；置换奇偶性定理（$\mathrm{sgn}$ 是同态，对换的符号为 $-1$）；（第八次作业起）Eisenstein 判别法（$f=a_nx^n+\dots+a_0\in\mathbb Z[x]$，$n\ge1$，若有素数 $p$ 使 $p\nmid a_n$，$p\mid a_i$（$0\le i<n$），$p^2\nmid a_0$，则 $f$ 在 $\mathbb Q$ 上不可约）；有理根定理（$f\in\mathbb Z[x]$ 的首项系数为 $a_n$、常数项为 $a_0$，既约分数 $r/s$ 是 $f$ 的根 ⇒ $r\mid a_0$，$s\mid a_n$）；Lindemann 定理（$\pi$ 在 $\mathbb Q$ 上超越）。
 
 **基础事实 F-xx**：上面没有列出、但证明中要用的小事实，下面逐条给出逐步证明。F-k 的证明只引用上面的内容和编号小于 k 的 F，所以没有循环论证。
 
@@ -238,7 +240,7 @@
 
 **hw03 逐步**：[(3) 第 5 步](batches/hw03-stepwise.md#p-3-5) · [(S4) 第 2 步](batches/hw03-stepwise.md#p-s4-2)
 
-**hw07 Diff**：[G-49 卡 第 4 步](batches/hw07-diff.md#g-49-4)
+**hw07 Diff**：[G-55 卡 第 4 步](batches/hw07-diff.md#g-55-4)
 
 **hw07 逐步**：[(S5) 第 1 步](batches/hw07-stepwise.md#p-s5-1)
 
@@ -574,7 +576,7 @@
 <!-- gen:start -->
 <details><summary>被引用于 6 处</summary>
 
-**基础事实**：[F-34 第 1 步](#f-34-1)
+**基础事实**：[F-41 第 1 步](#f-41-1)
 
 **hw06 Diff**：[G-10 卡 第 5 步](batches/hw06-diff.md#g-10-5) · [G-10 卡 第 6 步](batches/hw06-diff.md#g-10-6)
 
@@ -810,7 +812,7 @@
 <!-- gen:start -->
 <details><summary>被引用于 22 处</summary>
 
-**基础事实**：[F-33 第 1 步](#f-33-1)
+**基础事实**：[F-40 第 1 步](#f-40-1)
 
 **hw02 Diff**：[G-35 卡 第 5 步](batches/hw02-diff.md#g-35-5) · [G-05 补丁 第 5 步](batches/hw02-diff.md#patch-g-05-5) · [专题 A](batches/hw02-diff.md#topic-a)
 
@@ -820,7 +822,7 @@
 
 **hw03 逐步**：[(3) 第 1 步](batches/hw03-stepwise.md#p-3-1) · [(3) 第 2 步](batches/hw03-stepwise.md#p-3-2) · [(S4) 第 3 步](batches/hw03-stepwise.md#p-s4-3) · [(S4) 第 5 步](batches/hw03-stepwise.md#p-s4-5) · [(S6) 第 5 步](batches/hw03-stepwise.md#p-s6-5)
 
-**hw07 Diff**：[G-44 卡 第 2 步](batches/hw07-diff.md#g-44-2) · [G-44 卡 第 5 步](batches/hw07-diff.md#g-44-5) · [G-45 卡 第 2 步](batches/hw07-diff.md#g-45-2)
+**hw07 Diff**：[G-50 卡 第 2 步](batches/hw07-diff.md#g-50-2) · [G-50 卡 第 5 步](batches/hw07-diff.md#g-50-5) · [G-51 卡 第 2 步](batches/hw07-diff.md#g-51-2)
 
 **hw07 逐步**：[(1) 第 2 步](batches/hw07-stepwise.md#p-1-2) · [(S1) 第 2 步](batches/hw07-stepwise.md#p-s1-2) · [(S1) 第 5 步](batches/hw07-stepwise.md#p-s1-5)
 
@@ -854,7 +856,7 @@
 
 **hw03 逐步**：[(S4) 第 4 步](batches/hw03-stepwise.md#p-s4-4)
 
-**hw07 Diff**：[G-49 卡 第 5 步](batches/hw07-diff.md#g-49-5) · [G-51 卡 第 1 步](batches/hw07-diff.md#g-51-1) · [G-51 卡 第 3 步](batches/hw07-diff.md#g-51-3)
+**hw07 Diff**：[G-55 卡 第 5 步](batches/hw07-diff.md#g-55-5) · [G-57 卡 第 1 步](batches/hw07-diff.md#g-57-1) · [G-57 卡 第 3 步](batches/hw07-diff.md#g-57-3)
 
 **hw07 逐步**：[(8) 第 4 步](batches/hw07-stepwise.md#p-8-4) · [(8) 第 5 步](batches/hw07-stepwise.md#p-8-5) · [(S5) 第 9 步](batches/hw07-stepwise.md#p-s5-9)
 
@@ -936,13 +938,209 @@
 4. 由第 1 步，$S_n$ 由全体对换生成；由第 2 步，每个对换都属于 $\langle(1\,i):2\le i\le n\rangle$；由第 3 步，每个对换都属于 $\langle s_k:1\le k<n\rangle$。
     - 【依据】第 1–3 步；生成子群对乘法封闭。
 
-### <a id="f-30"></a>F-30 环的运算律
+### <a id="f-30"></a>F-30 生成的子域
+<!-- gen:start -->
+<details><summary>被引用于 53 处</summary>
+
+**基础事实**：[F-33 第 1 步](#f-33-1) · [F-33 第 5 步](#f-33-5) · [F-34 第 2 步](#f-34-2) · [F-34 第 3 步](#f-34-3)
+
+**hw08 Diff**：[拆解表 (2)](batches/hw08-diff.md#tbl-2) · [G-44 卡 第 2 步](batches/hw08-diff.md#g-44-2) · [G-44 卡 第 4 步](batches/hw08-diff.md#g-44-4) · [G-44 卡 第 6 步](batches/hw08-diff.md#g-44-6) · [G-44 卡 第 12 步](batches/hw08-diff.md#g-44-12) · [G-45 卡](batches/hw08-diff.md#g-45) · [G-45 卡 第 1 步](batches/hw08-diff.md#g-45-1) · [G-45 卡 第 2 步](batches/hw08-diff.md#g-45-2) · [G-45 卡 第 3 步](batches/hw08-diff.md#g-45-3) · [G-45 卡 第 6 步](batches/hw08-diff.md#g-45-6) · [G-46 卡 第 4 步](batches/hw08-diff.md#g-46-4) · [G-46 卡 第 5 步](batches/hw08-diff.md#g-46-5) · [G-47 卡 第 2 步](batches/hw08-diff.md#g-47-2) · [G-47 卡 第 3 步](batches/hw08-diff.md#g-47-3) · [G-48 卡 第 4 步](batches/hw08-diff.md#g-48-4) · [G-48 卡 第 6 步](batches/hw08-diff.md#g-48-6) · [G-48 卡 第 7 步](batches/hw08-diff.md#g-48-7) · [G-48 卡 第 11 步](batches/hw08-diff.md#g-48-11) · [G-49 卡 第 2 步](batches/hw08-diff.md#g-49-2) · [SKIP](batches/hw08-diff.md#skip) · [专题 K](batches/hw08-diff.md#topic-k)
+
+**hw08 逐步**：[(1) 第 1 步](batches/hw08-stepwise.md#p-1-1) · [(2) 第 1 步](batches/hw08-stepwise.md#p-2-1) · [(2) 第 2 步](batches/hw08-stepwise.md#p-2-2) · [(3) 第 2 步](batches/hw08-stepwise.md#p-3-2) · [(3) 第 4 步](batches/hw08-stepwise.md#p-3-4) · [(4) 第 2 步](batches/hw08-stepwise.md#p-4-2) · [(4) 第 3 步](batches/hw08-stepwise.md#p-4-3) · [(4) 第 4 步](batches/hw08-stepwise.md#p-4-4) · [(4) 第 7 步](batches/hw08-stepwise.md#p-4-7) · [(4) 第 12 步](batches/hw08-stepwise.md#p-4-12) · [(5) 第 5 步](batches/hw08-stepwise.md#p-5-5) · [(5) 第 7 步](batches/hw08-stepwise.md#p-5-7) · [(5) 第 8 步](batches/hw08-stepwise.md#p-5-8) · [(5) 第 9 步](batches/hw08-stepwise.md#p-5-9) · [(S1) 第 2 步](batches/hw08-stepwise.md#p-s1-2) · [(S1) 第 4 步](batches/hw08-stepwise.md#p-s1-4) · [(S2) 第 1 步](batches/hw08-stepwise.md#p-s2-1) · [(S2) 第 5 步](batches/hw08-stepwise.md#p-s2-5) · [(S4) 第 4 步](batches/hw08-stepwise.md#p-s4-4) · [(S4) 第 5 步](batches/hw08-stepwise.md#p-s4-5) · [(S4) 第 6 步](batches/hw08-stepwise.md#p-s4-6) · [(S5) 第 1 步](batches/hw08-stepwise.md#p-s5-1) · [(S5) 第 3 步](batches/hw08-stepwise.md#p-s5-3) · [(S6) 第 2 步](batches/hw08-stepwise.md#p-s6-2) · [(S6) 第 4 步](batches/hw08-stepwise.md#p-s6-4) · [(S9) 第 2 步](batches/hw08-stepwise.md#p-s9-2) · [(S9) 第 9 步](batches/hw08-stepwise.md#p-s9-9) · [(S10) 第 2 步](batches/hw08-stepwise.md#p-s10-2)
+
+</details>
+<!-- gen:end -->
+
+
+**命题：** 设 $F/K$ 是域扩张，$S,T\subseteq F$。(i) $K(S)$ 是 $F$ 的子域，包含 $K\cup S$；若 $F$ 的子域 $E$ 包含 $K\cup S$，则 $K(S)\subseteq E$。(ii) $K(S)(T)=K(S\cup T)$；特别地 $K(u,v)=K(u)(v)=K(v)(u)$。(iii) 若 $T\subseteq K(S)$，则 $K(S\cup T)=K(S)$；特别地，$v\in K(u)$ 时 $K(v)(u)=K(u)$，$S\subseteq K$ 时 $K(S)=K$。
+
+**证明：**
+1. $F$ 本身是包含 $K\cup S$ 的子域，所以参与求交的子域至少有一个；$K(S)$ 是它们的交，因而是子域，并且包含 $K\cup S$。
+    - 【依据】$K(S)$ 的定义；子域之交是子域（§0）。
+2. 若子域 $E\supseteq K\cup S$，则 $E$ 是参与求交的子域之一，所以 $K(S)\subseteq E$。(i) 得证。
+    - 【依据】交集的定义。
+3. $K(S)(T)$ 是包含 $K(S)\cup T$ 的子域，而 $K(S)\cup T\supseteq K\cup S\cup T$，所以 $K(S\cup T)\subseteq K(S)(T)$。
+    - 【依据】第 1 步（以 $K(S)$ 为基域、$T$ 为添加的集合）；第 2 步（以 $S\cup T$ 代替 $S$）。
+4. $K(S\cup T)$ 是包含 $K\cup S$ 的子域，所以包含 $K(S)$；它还包含 $T$。于是它是包含 $K(S)\cup T$ 的子域，所以 $K(S)(T)\subseteq K(S\cup T)$。结合第 3 步得 (ii) 的一般式。
+    - 【依据】第 1、2 步（第 2 步用两次：一次以 $K$ 为基域，一次以 $K(S)$ 为基域）。
+5. 取 $S=\{u\}$、$T=\{v\}$ 得 $K(u)(v)=K(u,v)$；交换 $u,v$ 的角色得 $K(v)(u)=K(\{v\}\cup\{u\})=K(u,v)$。
+    - 【依据】第 3、4 步；$\{u\}\cup\{v\}=\{v\}\cup\{u\}$。
+6. 若 $T\subseteq K(S)$，则 $K(S)$ 是包含 $K\cup S\cup T$ 的子域，所以 $K(S\cup T)\subseteq K(S)$；反过来 $K(S\cup T)$ 包含 $K\cup S$，所以 $K(S)\subseteq K(S\cup T)$。取 $S=\{u\}$、$T=\{v\}$，由第 5 步得 $K(v)(u)=K(u,v)=K(u)$。取 $S\subseteq K$ 时，$K$ 是包含 $K\cup S$ 的子域，所以 $K\subseteq K(S)\subseteq K$。
+    - 【依据】第 1、2、5 步。
+
+### <a id="f-31"></a>F-31 塔定律
+<!-- gen:start -->
+<details><summary>被引用于 24 处</summary>
+
+**hw08 Diff**：[拆解表 (3)](batches/hw08-diff.md#tbl-3) · [G-44 卡 第 1 步](batches/hw08-diff.md#g-44-1) · [G-44 卡 第 3 步](batches/hw08-diff.md#g-44-3) · [G-44 卡 第 6 步](batches/hw08-diff.md#g-44-6) · [G-44 卡 第 13 步](batches/hw08-diff.md#g-44-13) · [G-44 卡](batches/hw08-diff.md#g-44) · [G-45 卡 第 6 步](batches/hw08-diff.md#g-45-6) · [G-46 卡 第 4 步](batches/hw08-diff.md#g-46-4) · [G-46 卡 第 5 步](batches/hw08-diff.md#g-46-5) · [G-47 卡 第 3 步](batches/hw08-diff.md#g-47-3) · [G-48 卡 第 5 步](batches/hw08-diff.md#g-48-5) · [专题 J](batches/hw08-diff.md#topic-j)
+
+**hw08 逐步**：[(1) 第 2 步](batches/hw08-stepwise.md#p-1-2) · [(3) 第 2 步](batches/hw08-stepwise.md#p-3-2) · [(3) 第 3 步](batches/hw08-stepwise.md#p-3-3) · [(4) 第 3 步](batches/hw08-stepwise.md#p-4-3) · [(4) 第 12 步](batches/hw08-stepwise.md#p-4-12) · [(5) 第 6 步](batches/hw08-stepwise.md#p-5-6) · [(S1) 第 3 步](batches/hw08-stepwise.md#p-s1-3) · [(S1) 第 4 步](batches/hw08-stepwise.md#p-s1-4) · [(S2) 第 3 步](batches/hw08-stepwise.md#p-s2-3) · [(S2) 第 4 步](batches/hw08-stepwise.md#p-s2-4) · [(S2) 第 5 步](batches/hw08-stepwise.md#p-s2-5) · [(S4) 第 4 步](batches/hw08-stepwise.md#p-s4-4)
+
+</details>
+<!-- gen:end -->
+
+
+**命题：** 设 $K\subseteq E\subseteq F$ 都是域（$E$ 是 $F/K$ 的中间域）。(i) 若 $a_1,\dots,a_m$ 是 $E$ 的 $K$-基，$b_1,\dots,b_n$ 是 $F$ 的 $E$-基，则 $mn$ 个元素 $a_ib_j$ 两两不同，且构成 $F$ 的 $K$-基。(ii) $[F:K]$ 有限 $\iff$ $[F:E]$ 与 $[E:K]$ 都有限；此时 $[F:K]=[F:E]\,[E:K]$，从而 $[E:K]$ 与 $[F:E]$ 都整除 $[F:K]$。(iii) $[F:E]=1\iff F=E$；当 $[F:K]$ 有限时，$[E:K]=[F:K]\iff E=F$。
+
+**证明：**
+1. 任取 $x\in F$，写 $x=\sum_jc_jb_j$（$c_j\in E$），再写 $c_j=\sum_ik_{ij}a_i$（$k_{ij}\in K$），得 $x=\sum_{i,j}k_{ij}a_ib_j$。所以 $\{a_ib_j\}$ 在 $K$ 上张成 $F$。
+    - 【依据】基的定义；域中的分配律与结合律。
+2. 若 $\sum_{i,j}k_{ij}a_ib_j=0$（$k_{ij}\in K$），则 $\sum_j\big(\sum_ik_{ij}a_i\big)b_j=0$，括号中的系数属于 $E$，所以对每个 $j$ 有 $\sum_ik_{ij}a_i=0$，进而一切 $k_{ij}=0$。
+    - 【依据】$b_1,\dots,b_n$ 在 $E$ 上线性无关；$a_1,\dots,a_m$ 在 $K$ 上线性无关；$K\subseteq E$。
+3. 若有 $(i,j)\neq(i',j')$ 使 $a_ib_j=a_{i'}b_{j'}$，则 $a_ib_j-a_{i'}b_{j'}=0$ 是系数不全为零的关系，与第 2 步矛盾。所以这 $mn$ 个元素两两不同，构成 $F$ 的 $K$-基，$[F:K]=mn$。(i) 得证。
+    - 【依据】第 1、2 步；基的定义。
+4. 若 $[F:K]=N$ 有限：$E$ 是 $F$ 的 $K$-子空间，所以 $[E:K]\le N$；$F$ 的一组 $K$-基也在 $E$ 上张成 $F$，所以 $[F:E]\le N$。二者都有限。
+    - 【依据】§0 线性代数（子空间的维数不超过全空间的维数；有限个向量张成的空间的维数不超过向量的个数）；$K\subseteq E$。
+5. 若 $[F:E]$、$[E:K]$ 都有限，分别取基，由 (i) 得 $[F:K]=[F:E][E:K]$，有限。结合第 4 步得 (ii)，整除关系由乘积式直接读出。
+    - 【依据】§0 线性代数（有限维向量空间有基）；第 3、4 步。
+6. $F=E$ 时 $\{1\}$ 是 $F$ 的 $E$-基，$[F:E]=1$。反之若 $[F:E]=1$，非零元 $1$ 单独构成一组 $E$-基，所以 $F=\{c\cdot1:c\in E\}=E$。
+    - 【依据】基的定义（1 维空间中任一非零向量构成基）。
+7. $[F:K]$ 有限且 $[E:K]=[F:K]$ 时，由 (ii) 得 $[F:E]=1$，再由第 6 步得 $E=F$；反之显然。
+    - 【依据】第 5、6 步。
+
+### <a id="f-32"></a>F-32 极小多项式
+<!-- gen:start -->
+<details><summary>被引用于 43 处</summary>
+
+**基础事实**：[F-33 第 3 步](#f-33-3) · [F-33 第 4 步](#f-33-4) · [F-35 第 4 步](#f-35-4)
+
+**hw08 Diff**：[G-44 卡 第 5 步](batches/hw08-diff.md#g-44-5) · [G-44 卡 第 9 步](batches/hw08-diff.md#g-44-9) · [G-44 卡 第 10 步](batches/hw08-diff.md#g-44-10) · [G-44 卡 第 12 步](batches/hw08-diff.md#g-44-12) · [G-45 卡 第 5 步](batches/hw08-diff.md#g-45-5) · [G-46 卡 第 1 步](batches/hw08-diff.md#g-46-1) · [G-46 卡 第 2 步](batches/hw08-diff.md#g-46-2) · [G-46 卡 第 4 步](batches/hw08-diff.md#g-46-4) · [G-47 卡 第 3 步](batches/hw08-diff.md#g-47-3) · [G-47 卡 第 4 步](batches/hw08-diff.md#g-47-4) · [G-47 卡 第 7 步](batches/hw08-diff.md#g-47-7) · [G-47 卡 第 8 步](batches/hw08-diff.md#g-47-8) · [G-47 卡 第 14 步](batches/hw08-diff.md#g-47-14) · [G-48 卡 第 4 步](batches/hw08-diff.md#g-48-4) · [G-48 卡 第 7 步](batches/hw08-diff.md#g-48-7) · [G-48 卡 第 10 步](batches/hw08-diff.md#g-48-10) · [专题 L](batches/hw08-diff.md#topic-l)
+
+**hw08 逐步**：[(4) 第 1 步](batches/hw08-stepwise.md#p-4-1) · [(4) 第 9 步](batches/hw08-stepwise.md#p-4-9) · [(4) 第 12 步](batches/hw08-stepwise.md#p-4-12) · [(4) 第 13 步](batches/hw08-stepwise.md#p-4-13) · [(4) 第 15 步](batches/hw08-stepwise.md#p-4-15) · [(4) 第 17 步](batches/hw08-stepwise.md#p-4-17) · [(S1) 第 1 步](batches/hw08-stepwise.md#p-s1-1) · [(S1) 第 6 步](batches/hw08-stepwise.md#p-s1-6) · [(S2) 第 2 步](batches/hw08-stepwise.md#p-s2-2) · [(S2) 第 5 步](batches/hw08-stepwise.md#p-s2-5) · [(S3) 第 1 步](batches/hw08-stepwise.md#p-s3-1) · [(S4) 第 1 步](batches/hw08-stepwise.md#p-s4-1) · [(S4) 第 8 步](batches/hw08-stepwise.md#p-s4-8) · [(S4) 第 9 步](batches/hw08-stepwise.md#p-s4-9) · [(S5) 第 2 步](batches/hw08-stepwise.md#p-s5-2) · [(S5) 第 4 步](batches/hw08-stepwise.md#p-s5-4) · [(S6) 第 1 步](batches/hw08-stepwise.md#p-s6-1) · [(S6) 第 6 步](batches/hw08-stepwise.md#p-s6-6) · [(S7) 第 6 步](batches/hw08-stepwise.md#p-s7-6) · [(S8) 第 2 步](batches/hw08-stepwise.md#p-s8-2) · [(S8) 第 8 步](batches/hw08-stepwise.md#p-s8-8) · [(S9) 第 2 步](batches/hw08-stepwise.md#p-s9-2) · [(S9) 第 8 步](batches/hw08-stepwise.md#p-s9-8)
+
+</details>
+<!-- gen:end -->
+
+
+**命题：** 设 $u\in F$ 在 $K$ 上代数。(i) 以 $u$ 为根的首一多项式中，次数最小者存在且唯一，记为 $p$（$u$ 在 $K$ 上的极小多项式），且 $\deg p\ge1$。(ii) 对 $f\in K[x]$：$f(u)=0\iff p\mid f$。(iii) $p$ 在 $K$ 上不可约。(iv) 若 $f\in K[x]$ 首一、不可约且 $f(u)=0$，则 $f=p$。(v) 若 $f\in K[x]$ 首一、$f(u)=0$ 且 $\deg f=\deg p$，则 $f=p$。
+
+**证明：**
+1. 有非零 $f\in K[x]$ 使 $f(u)=0$，除以首项系数得到以 $u$ 为根的首一多项式。在这些首一多项式中取次数最小的一个 $p$。次数为 0 的首一多项式是常数 $1$，而 $1\neq0$，所以 $\deg p\ge1$。
+    - 【依据】代数元的定义；代入保持运算（$(cf)(u)=cf(u)$）；自然数的最小数原理。
+2. 若 $p,p'$ 都是次数最小的首一多项式，则 $p-p'$ 以 $u$ 为根，且为零或次数小于 $\deg p$；若它非零，除以首项系数就得到次数更小的、以 $u$ 为根的首一多项式，矛盾。所以 $p=p'$。(i) 得证。
+    - 【依据】两个同次首一多项式之差的首项抵消；代入保持运算；第 1 步的最小性。
+3. 若 $p\mid f$，写 $f=qp$，则 $f(u)=q(u)p(u)=0$。反之若 $f(u)=0$，写 $f=qp+r$（$r=0$ 或 $\deg r<\deg p$），则 $r(u)=f(u)-q(u)p(u)=0$；若 $r\neq0$，除以首项系数与最小性矛盾。所以 $r=0$，$p\mid f$。(ii) 得证。
+    - 【依据】代入保持运算；带余除法（§0）；第 1 步。
+4. 若 $p=gh$，$\deg g,\deg h<\deg p$，则 $g(u)h(u)=p(u)=0$，所以 $g(u)=0$ 或 $h(u)=0$。而 $g,h$ 都非零、次数都小于 $\deg p$，除以首项系数与最小性矛盾。所以 $p$ 不可约。(iii) 得证。
+    - 【依据】代入保持运算；域无零因子；第 1 步；不可约的定义（$\deg p\ge1$ 已由第 1 步给出）。
+5. 设 $f$ 首一、不可约且 $f(u)=0$。由第 3 步 $p\mid f$，写 $f=pq$。若 $\deg q\ge1$，则 $\deg p,\deg q<\deg f$，$f$ 可约，矛盾；所以 $q$ 是非零常数，比较首项系数（$f$、$p$ 都首一）得 $q=1$，$f=p$。(iv) 得证。
+    - 【依据】第 1、3 步；次数公式；不可约的定义。
+6. 设 $f$ 首一、$f(u)=0$、$\deg f=\deg p$。由第 3 步 $f=pq$，$\deg q=0$，比较首项系数得 $q=1$。(v) 得证。
+    - 【依据】第 3 步；次数公式。
+
+### <a id="f-33"></a>F-33 单代数扩张：$K(u)=K[u]$，次数等于极小多项式的次数
+<!-- gen:start -->
+<details><summary>被引用于 56 处</summary>
+
+**基础事实**：[F-35 第 4 步](#f-35-4)
+
+**hw08 Diff**：[G-44 卡 第 2 步](batches/hw08-diff.md#g-44-2) · [G-44 卡 第 5 步](batches/hw08-diff.md#g-44-5) · [G-44 卡 第 9 步](batches/hw08-diff.md#g-44-9) · [G-44 卡 第 10 步](batches/hw08-diff.md#g-44-10) · [G-44 卡 第 12 步](batches/hw08-diff.md#g-44-12) · [G-44 卡 第 13 步](batches/hw08-diff.md#g-44-13) · [G-44 卡](batches/hw08-diff.md#g-44) · [G-45 卡 第 4 步](batches/hw08-diff.md#g-45-4) · [G-45 卡 第 5 步](batches/hw08-diff.md#g-45-5) · [G-46 卡 第 2 步](batches/hw08-diff.md#g-46-2) · [G-46 卡 第 4 步](batches/hw08-diff.md#g-46-4) · [G-46 卡 第 7 步](batches/hw08-diff.md#g-46-7) · [G-46 卡 第 8 步](batches/hw08-diff.md#g-46-8) · [G-47 卡 第 2 步](batches/hw08-diff.md#g-47-2) · [G-47 卡 第 3 步](batches/hw08-diff.md#g-47-3) · [G-47 卡 第 4 步](batches/hw08-diff.md#g-47-4) · [G-47 卡 第 13 步](batches/hw08-diff.md#g-47-13) · [G-48 卡 第 4 步](batches/hw08-diff.md#g-48-4) · [G-48 卡 第 5 步](batches/hw08-diff.md#g-48-5) · [G-48 卡 第 7 步](batches/hw08-diff.md#g-48-7) · [G-48 卡 第 10 步](batches/hw08-diff.md#g-48-10) · [G-48 卡](batches/hw08-diff.md#g-48) · [G-49 卡](batches/hw08-diff.md#g-49) · [G-49 卡 第 1 步](batches/hw08-diff.md#g-49-1) · [G-49 卡 第 2 步](batches/hw08-diff.md#g-49-2) · [专题 J](batches/hw08-diff.md#topic-j) · [专题 K](batches/hw08-diff.md#topic-k) · [专题 M](batches/hw08-diff.md#topic-m)
+
+**hw08 逐步**：[(1) 第 4 步](batches/hw08-stepwise.md#p-1-4) · [(4) 第 1 步](batches/hw08-stepwise.md#p-4-1) · [(4) 第 9 步](batches/hw08-stepwise.md#p-4-9) · [(4) 第 12 步](batches/hw08-stepwise.md#p-4-12) · [(4) 第 13 步](batches/hw08-stepwise.md#p-4-13) · [(4) 第 17 步](batches/hw08-stepwise.md#p-4-17) · [(5) 第 5 步](batches/hw08-stepwise.md#p-5-5) · [(5) 第 6 步](batches/hw08-stepwise.md#p-5-6) · [(S1) 第 1 步](batches/hw08-stepwise.md#p-s1-1) · [(S1) 第 2 步](batches/hw08-stepwise.md#p-s1-2) · [(S1) 第 6 步](batches/hw08-stepwise.md#p-s1-6) · [(S2) 第 2 步](batches/hw08-stepwise.md#p-s2-2) · [(S2) 第 3 步](batches/hw08-stepwise.md#p-s2-3) · [(S2) 第 5 步](batches/hw08-stepwise.md#p-s2-5) · [(S3) 第 1 步](batches/hw08-stepwise.md#p-s3-1) · [(S4) 第 1 步](batches/hw08-stepwise.md#p-s4-1) · [(S4) 第 8 步](batches/hw08-stepwise.md#p-s4-8) · [(S4) 第 9 步](batches/hw08-stepwise.md#p-s4-9) · [(S5) 第 4 步](batches/hw08-stepwise.md#p-s5-4) · [(S6) 第 1 步](batches/hw08-stepwise.md#p-s6-1) · [(S6) 第 6 步](batches/hw08-stepwise.md#p-s6-6) · [(S7) 第 6 步](batches/hw08-stepwise.md#p-s7-6) · [(S8) 第 2 步](batches/hw08-stepwise.md#p-s8-2) · [(S9) 第 2 步](batches/hw08-stepwise.md#p-s9-2) · [(S9) 第 8 步](batches/hw08-stepwise.md#p-s9-8) · [(S10) 第 1 步](batches/hw08-stepwise.md#p-s10-1) · [(S10) 第 2 步](batches/hw08-stepwise.md#p-s10-2)
+
+</details>
+<!-- gen:end -->
+
+
+**命题：** 设 $u\in F$ 在 $K$ 上代数，极小多项式 $p$ 的次数为 $n$。(i) $1,u,\dots,u^{n-1}$ 是 $K[u]$ 的 $K$-基。(ii) $K[u]$ 是域，$K(u)=K[u]$；对非零元 $f(u)$，取 $a,b\in K[x]$ 使 $af+bp=1$，则 $f(u)^{-1}=a(u)$。(iii) $[K(u):K]=n=\deg p$。(iv) 对 $F$ 中任一元素 $u$：$u$ 在 $K$ 上代数 $\iff$ $[K(u):K]$ 有限；若 $[F:K]$ 有限，则 $F$ 中每个元素都在 $K$ 上代数，且次数不超过 $[F:K]$。
+
+**证明：**
+1. <a id="f-33-1"></a>$K[u]$ 对加法、乘法封闭，含 $K$ 与 $u$，是 $F$ 的子环；它含于 $K(u)$。
+    - 【依据】代入保持运算（$f(u)+g(u)=(f+g)(u)$，$f(u)g(u)=(fg)(u)$）；[F-30(i)](#f-30)（$K(u)$ 是含 $K$ 与 $u$ 的子域，对加法与乘法封闭）。
+2. 任取 $f(u)\in K[u]$，写 $f=qp+r$（$r=0$ 或 $\deg r<n$），则 $f(u)=r(u)$ 是 $1,u,\dots,u^{n-1}$ 的 $K$-线性组合。
+    - 【依据】带余除法；$p(u)=0$；代入保持运算。
+3. <a id="f-33-3"></a>若 $\sum_{i<n}c_iu^i=0$ 且 $c_i$ 不全为零，则 $\sum_{i<n}c_ix^i$ 是次数小于 $n$ 的非零多项式，以 $u$ 为根，于是被 $p$ 整除，与次数公式矛盾。所以 $1,u,\dots,u^{n-1}$ 线性无关；结合第 2 步得 (i)。
+    - 【依据】[F-32(ii)](#f-32)（$f(u)=0\iff p\mid f$）；次数公式（$p$ 的非零倍式的次数至少为 $n$）。
+4. <a id="f-33-4"></a>设 $\beta=f(u)\neq0$。则 $p\nmid f$。$\gcd(p,f)$ 是 $p$ 的首一因子，而 $p$ 不可约，所以 $\gcd(p,f)$ 只能是 $1$ 或 $p$；后者整除 $f$，不可能。所以 $\gcd(p,f)=1$，有 $a,b\in K[x]$ 使 $af+bp=1$，代入 $u$ 得 $a(u)f(u)=1$，$\beta^{-1}=a(u)\in K[u]$。
+    - 【依据】[F-32(ii)(iii)](#f-32)；不可约的定义（$p$ 的首一因子只有 $1$ 与 $p$）；$K[x]$ 中的 Bézout（§0）；代入保持运算。
+5. <a id="f-33-5"></a>所以 $K[u]$ 是含 $K$ 与 $u$ 的子域，$K(u)\subseteq K[u]$；结合第 1 步得 $K(u)=K[u]$。由 (i) 得 $[K(u):K]=n$。(ii)(iii) 得证。
+    - 【依据】第 1、3、4 步；[F-30(i)](#f-30)（$K(u)$ 含于每个包含 $K$ 与 $u$ 的子域）。
+6. (iv)（⇒）由 (iii)。（⇐）若 $[K(u):K]=m$ 有限，则 $1,u,\dots,u^m$ 这 $m+1$ 个向量线性相关：有不全为零的 $c_i\in K$ 使 $\sum c_iu^i=0$，即 $u$ 是非零多项式 $\sum c_ix^i$ 的根，所以 $u$ 代数。
+    - 【依据】第 5 步；§0 线性代数（$m$ 维空间中任意 $m+1$ 个向量线性相关）；代数元的定义。
+7. 若 $[F:K]=N$ 有限，则对每个 $u\in F$，$K(u)$ 是 $F$ 的 $K$-子空间，$[K(u):K]\le N$；由第 6 步，$u$ 代数，次数不超过 $N$。
+    - 【依据】§0 线性代数（子空间的维数不超过全空间的维数）；第 6 步。
+
+### <a id="f-34"></a>F-34 超越元生成的域
+<!-- gen:start -->
+<details><summary>被引用于 12 处</summary>
+
+**hw08 Diff**：[拆解表 (S9)](batches/hw08-diff.md#tbl-s9) · [G-48 卡 第 1 步](batches/hw08-diff.md#g-48-1) · [G-48 卡 第 7 步](batches/hw08-diff.md#g-48-7) · [G-48 卡 第 8 步](batches/hw08-diff.md#g-48-8) · [G-48 卡 第 9 步](batches/hw08-diff.md#g-48-9) · [G-49 卡 第 6 步](batches/hw08-diff.md#g-49-6) · [专题 K](batches/hw08-diff.md#topic-k) · [专题 M](batches/hw08-diff.md#topic-m)
+
+**hw08 逐步**：[(5) 第 1 步](batches/hw08-stepwise.md#p-5-1) · [(S9) 第 1 步](batches/hw08-stepwise.md#p-s9-1) · [(S9) 第 3 步](batches/hw08-stepwise.md#p-s9-3) · [(S9) 第 5 步](batches/hw08-stepwise.md#p-s9-5)
+
+</details>
+<!-- gen:end -->
+
+
+**命题：** 设 $u\in F$ 在 $K$ 上超越。(i) 若 $f\in K[x]$ 且 $f(u)=0$，则 $f=0$；所以 $g\neq0$ 时 $g(u)\neq0$。(ii) $K(u)=\{f(u)/g(u):f,g\in K[x],\ g\neq0\}$。(iii) 对每个 $N$，$1,u,\dots,u^N$ 在 $K$ 上线性无关，所以 $[K(u):K]=\infty$。(iv) 若 $h\in K[x]$，$\deg h\ge1$，则 $h(u)$ 也在 $K$ 上超越；特别地，$u^n$（$n\ge1$）、$u+c$（$c\in K$）在 $K$ 上超越。
+
+**证明：**
+1. 若 $f\neq0$ 且 $f(u)=0$，则 $u$ 代数，矛盾。所以 $f(u)=0$ ⇒ $f=0$。(i) 得证。
+    - 【依据】代数元、超越元的定义。
+2. <a id="f-34-2"></a>记 $R=\{f(u)/g(u):g\neq0\}$（由第 1 步分母非零）。$R$ 含 $K$（取 $g=1$，$f$ 为常数）与 $u$；由 $\frac{f(u)}{g(u)}\pm\frac{f'(u)}{g'(u)}=\frac{(fg'\pm f'g)(u)}{(gg')(u)}$、$\frac{f(u)}{g(u)}\cdot\frac{f'(u)}{g'(u)}=\frac{(ff')(u)}{(gg')(u)}$，且 $gg'\neq0$，$R$ 对加、减、乘封闭；若 $f'(u)/g'(u)\neq0$，则 $f'\neq0$，它的逆 $g'(u)/f'(u)\in R$。所以 $R$ 是含 $K$ 与 $u$ 的子域，$K(u)\subseteq R$。
+    - 【依据】第 1 步；代入保持运算；$K[x]$ 无零因子（§0）；子域的定义；[F-30(i)](#f-30)。
+3. <a id="f-34-3"></a>反之，$K(u)$ 含 $K$ 与 $u$，对加、乘、求逆封闭，所以含每个 $f(u)$ 与每个 $g(u)^{-1}$（$g\neq0$），从而 $R\subseteq K(u)$。(ii) 得证。
+    - 【依据】[F-30(i)](#f-30)；子域的定义；第 1 步。
+4. 若 $\sum_{i\le N}c_iu^i=0$（$c_i\in K$），则 $\sum c_ix^i$ 以 $u$ 为根，由第 1 步它是零多项式，所有 $c_i=0$。所以 $1,u,\dots,u^N$ 线性无关。若 $[K(u):K]=m$ 有限，取 $N=m$ 得到 $m+1$ 个线性无关的向量，矛盾。(iii) 得证。
+    - 【依据】第 1 步；系数比较（§0）；§0 线性代数（线性无关的向量个数不超过维数）。
+5. 设 $q\in K[y]$ 非零且 $q(h(u))=0$。记 $d=\deg q$，$e=\deg h\ge1$，则 $q(h(x))\in K[x]$ 的次数为 $de$，首项系数为 $q$ 的首项系数乘以 $h$ 的首项系数的 $d$ 次方，非零（$d=0$ 时 $q(h(x))$ 是非零常数）。所以 $q(h(x))$ 是以 $u$ 为根的非零多项式，与第 1 步矛盾。(iv) 得证。
+    - 【依据】次数公式（$h^k$ 的次数为 $ke$，首项系数为 $h$ 的首项系数的 $k$ 次方）；代入保持运算（$q(h(x))$ 在 $u$ 处的值为 $q(h(u))$）；第 1 步。
+
+### <a id="f-35"></a>F-35 次数为 2、3 的多项式；二次扩张
+<!-- gen:start -->
+<details><summary>被引用于 8 处</summary>
+
+**hw08 Diff**：[G-46 卡](batches/hw08-diff.md#g-46) · [G-46 卡 第 4 步](batches/hw08-diff.md#g-46-4) · [G-46 卡 第 5 步](batches/hw08-diff.md#g-46-5) · [专题 J](batches/hw08-diff.md#topic-j) · [专题 L](batches/hw08-diff.md#topic-l)
+
+**hw08 逐步**：[(4) 第 2 步](batches/hw08-stepwise.md#p-4-2) · [(S4) 第 4 步](batches/hw08-stepwise.md#p-s4-4) · [(S8) 第 8 步](batches/hw08-stepwise.md#p-s8-8)
+
+</details>
+<!-- gen:end -->
+
+
+**命题：** (i) 设 $f\in K[x]$，$\deg f\in\{2,3\}$。则 $f$ 在 $K$ 上不可约 $\iff$ $f$ 在 $K$ 中没有根。(ii) 设 $E\subseteq F$ 是域，$\alpha\in F$，$\alpha\notin E$，$\alpha^2\in E$。则 $x^2-\alpha^2$ 是 $\alpha$ 在 $E$ 上的极小多项式，$[E(\alpha):E]=2$。
+
+**证明：**
+1. 若 $f$ 有根 $a\in K$，则 $f=(x-a)q$，$\deg q=\deg f-1\ge1$，两个因子的次数都小于 $\deg f$，所以 $f$ 可约。
+    - 【依据】因式定理；次数公式。
+2. 若 $f=gh$，$\deg g,\deg h<\deg f$，则 $\deg g,\deg h\ge1$ 且 $\deg g+\deg h=\deg f\le3$，所以其中一个（不妨设为 $g$）的次数为 1。写 $g=cx+d$（$c\neq0$），则 $-d/c\in K$ 是 $g$ 的根，从而是 $f$ 的根。结合第 1 步得 (i)。
+    - 【依据】次数公式；代入保持运算（$f(a)=g(a)h(a)$）。
+3. $\alpha$ 是 $x^2-\alpha^2\in E[x]$ 的根。在 $F$ 中 $x^2-\alpha^2=(x-\alpha)(x+\alpha)$，所以它在 $F$ 中的根只有 $\pm\alpha$；二者都不在 $E$ 中（若 $-\alpha\in E$，则 $\alpha\in E$）。所以 $x^2-\alpha^2$ 在 $E$ 中没有根。
+    - 【依据】直接计算；域无零因子（$(c-\alpha)(c+\alpha)=0\Rightarrow c=\pm\alpha$）；子域对取负封闭。
+4. <a id="f-35-4"></a>由 (i)，$x^2-\alpha^2$ 在 $E$ 上不可约；它首一且以 $\alpha$ 为根，所以是 $\alpha$ 在 $E$ 上的极小多项式，$[E(\alpha):E]=2$。(ii) 得证。
+    - 【依据】第 2、3 步；[F-32(iv)](#f-32)（首一、不可约、以 $\alpha$ 为根 ⇒ 极小多项式）；[F-33(iii)](#f-33)（扩张次数等于极小多项式的次数）。
+
+### <a id="f-36"></a>F-36 线性代换保持不可约性
+<!-- gen:start -->
+<details><summary>被引用于 10 处</summary>
+
+**hw08 Diff**：[拆解表 (S7)](batches/hw08-diff.md#tbl-s7) · [G-46 卡](batches/hw08-diff.md#g-46) · [G-46 卡 第 7 步](batches/hw08-diff.md#g-46-7) · [G-46 卡 第 8 步](batches/hw08-diff.md#g-46-8) · [G-47 卡 第 5 步](batches/hw08-diff.md#g-47-5) · [专题 L](batches/hw08-diff.md#topic-l)
+
+**hw08 逐步**：[(4) 第 14 步](batches/hw08-stepwise.md#p-4-14) · [(S7) 第 3 步](batches/hw08-stepwise.md#p-s7-3) · [(S7) 第 5 步](batches/hw08-stepwise.md#p-s7-5) · [(S8) 第 1 步](batches/hw08-stepwise.md#p-s8-1)
+
+</details>
+<!-- gen:end -->
+
+
+**命题：** 设 $a,c\in K$，$a\neq0$，令 $\sigma:K[x]\to K[x]$，$\sigma(f)(x)=f(ax+c)$。(i) $\sigma$ 保持加法与乘法，把常数映成自身，保持次数（$\sigma(f)$ 的首项系数为 $f$ 的首项系数乘 $a^{\deg f}$），且是双射，逆映射为 $\tau(f)(x)=f\big(a^{-1}(x-c)\big)$；特别地 $g\mid f\Rightarrow\sigma(g)\mid\sigma(f)$。(ii) $f$ 在 $K$ 上不可约 $\iff$ $\sigma(f)$ 在 $K$ 上不可约。常用特例：$f(x)\mapsto f(x+1)$（配合 Eisenstein 判别法），$f(x)\mapsto f(-x)$。
+
+**证明：**
+1. $\sigma$ 就是把 $x$ 代成 $ax+c\in K[x]$，所以保持加法与乘法，并把常数映成自身；若 $f=gq$，则 $\sigma(f)=\sigma(g)\sigma(q)$。
+    - 【依据】代入保持运算（§0，取 $R=K[x]$，$r=ax+c$）。
+2. 若 $f=\sum_{k\le n}b_kx^k$，$b_n\neq0$，则 $\sigma(f)=\sum_kb_k(ax+c)^k$，其中 $(ax+c)^k$ 的次数为 $k$、首项系数为 $a^k$，所以 $\sigma(f)$ 的次数为 $n$，首项系数为 $b_na^n\neq0$。
+    - 【依据】次数公式；$a\neq0$，域无零因子。
+3. $\tau$ 同样保持运算、把常数映成自身。$\tau\sigma$ 把 $x$ 映成 $\tau(ax+c)=a\cdot a^{-1}(x-c)+c=x$，$\sigma\tau$ 把 $x$ 映成 $a^{-1}\big((ax+c)-c\big)=x$；保持运算且固定常数与 $x$ 的映射把 $\sum b_kx^k$ 映成自身，所以 $\tau\sigma$ 与 $\sigma\tau$ 都是恒等映射，$\sigma$ 是双射。(i) 得证。
+    - 【依据】第 1 步（对 $\tau$ 同理）；直接计算。
+4. 若 $f$ 可约：$f=gh$，$\deg g,\deg h<\deg f$，则 $\sigma(f)=\sigma(g)\sigma(h)$，两个因子的次数与 $g,h$ 相同，所以 $\sigma(f)$ 可约。若 $\sigma(f)$ 可约，对 $\tau$ 同样论证得 $f=\tau(\sigma(f))$ 可约。又 $\deg\sigma(f)=\deg f$，"次数 $\ge1$"也保持。(ii) 得证。
+    - 【依据】第 1–3 步；不可约的定义。
+
+### <a id="f-37"></a>F-37 环的运算律
 <!-- gen:start -->
 <details><summary>被引用于 19 处</summary>
 
-**基础事实**：[F-31 第 3 步](#f-31-3) · [F-31 第 6 步](#f-31-6) · [F-32 第 1 步](#f-32-1) · [F-32 第 3 步](#f-32-3)
+**基础事实**：[F-38 第 3 步](#f-38-3) · [F-38 第 6 步](#f-38-6) · [F-39 第 1 步](#f-39-1) · [F-39 第 3 步](#f-39-3)
 
-**hw07 Diff**：[G-46 卡 第 6 步](batches/hw07-diff.md#g-46-6) · [G-47 卡 第 6 步](batches/hw07-diff.md#g-47-6) · [G-49 卡 第 2 步](batches/hw07-diff.md#g-49-2) · [G-49 卡 第 3 步](batches/hw07-diff.md#g-49-3) · [G-50 卡 第 5 步](batches/hw07-diff.md#g-50-5) · [G-52 卡 第 1 步](batches/hw07-diff.md#g-52-1)
+**hw07 Diff**：[G-52 卡 第 6 步](batches/hw07-diff.md#g-52-6) · [G-53 卡 第 6 步](batches/hw07-diff.md#g-53-6) · [G-55 卡 第 2 步](batches/hw07-diff.md#g-55-2) · [G-55 卡 第 3 步](batches/hw07-diff.md#g-55-3) · [G-56 卡 第 5 步](batches/hw07-diff.md#g-56-5) · [G-58 卡 第 1 步](batches/hw07-diff.md#g-58-1)
 
 **hw07 逐步**：[(9) 第 1 步](batches/hw07-stepwise.md#p-9-1) · [(9) 第 4 步](batches/hw07-stepwise.md#p-9-4) · [(S2) 第 3 步](batches/hw07-stepwise.md#p-s2-3) · [(S3) 第 3 步](batches/hw07-stepwise.md#p-s3-3) · [(S5) 第 7 步](batches/hw07-stepwise.md#p-s5-7) · [(S5) 第 11 步](batches/hw07-stepwise.md#p-s5-11) · [(S6) 第 3 步](batches/hw07-stepwise.md#p-s6-3) · [(S6) 第 4 步](batches/hw07-stepwise.md#p-s6-4) · [(S7) 第 4 步](batches/hw07-stepwise.md#p-s7-4)
 
@@ -966,11 +1164,11 @@
 6. 设 $R$ 含幺。若 $1=0$，则对一切 $a$ 有 $a=a1=a0=0$；反之 $R=\{0\}$ 时 $1=0$。又 $(m1)a=m(1a)=ma$。
     - 【依据】单位元的定义；第 1、5 步。
 
-### <a id="f-31"></a>F-31 单位、零因子与含单位的理想
+### <a id="f-38"></a>F-38 单位、零因子与含单位的理想
 <!-- gen:start -->
 <details><summary>被引用于 20 处</summary>
 
-**hw07 Diff**：[G-48 卡 第 1 步](batches/hw07-diff.md#g-48-1) · [G-48 卡 第 7 步](batches/hw07-diff.md#g-48-7) · [G-48 卡 第 8 步](batches/hw07-diff.md#g-48-8) · [G-50 卡 第 5 步](batches/hw07-diff.md#g-50-5) · [G-51 卡 第 1 步](batches/hw07-diff.md#g-51-1) · [G-52 卡 第 1 步](batches/hw07-diff.md#g-52-1) · [G-52 卡](batches/hw07-diff.md#g-52) · [SKIP](batches/hw07-diff.md#skip) · [专题 L](batches/hw07-diff.md#topic-l) · [专题 O](batches/hw07-diff.md#topic-o)
+**hw07 Diff**：[G-54 卡 第 1 步](batches/hw07-diff.md#g-54-1) · [G-54 卡 第 7 步](batches/hw07-diff.md#g-54-7) · [G-54 卡 第 8 步](batches/hw07-diff.md#g-54-8) · [G-56 卡 第 5 步](batches/hw07-diff.md#g-56-5) · [G-57 卡 第 1 步](batches/hw07-diff.md#g-57-1) · [G-58 卡 第 1 步](batches/hw07-diff.md#g-58-1) · [G-58 卡](batches/hw07-diff.md#g-58) · [SKIP](batches/hw07-diff.md#skip) · [专题 P](batches/hw07-diff.md#topic-p) · [专题 S](batches/hw07-diff.md#topic-s)
 
 **hw07 逐步**：[(5) 第 2 步](batches/hw07-stepwise.md#p-5-2) · [(5) 第 7 步](batches/hw07-stepwise.md#p-5-7) · [(8) 第 3 步](batches/hw07-stepwise.md#p-8-3) · [(9) 第 5 步](batches/hw07-stepwise.md#p-9-5) · [(S4) 第 1 步](batches/hw07-stepwise.md#p-s4-1) · [(S4) 第 13 步](batches/hw07-stepwise.md#p-s4-13) · [(S5) 第 10 步](batches/hw07-stepwise.md#p-s5-10) · [(S6) 第 5 步](batches/hw07-stepwise.md#p-s6-5) · [(S7) 第 4 步](batches/hw07-stepwise.md#p-s7-4) · [(S7) 第 5 步](batches/hw07-stepwise.md#p-s7-5)
 
@@ -985,22 +1183,22 @@
     - 【依据】结合律；单位元的定义。
 2. 设 $u,v$ 是单位，则 $(uv)(v^{-1}u^{-1})=1=(v^{-1}u^{-1})(uv)$，$u^{-1}$ 以 $u$ 为逆，$1\in U(R)$。所以 $U(R)$ 对乘法与取逆封闭、含单位元，结合律继承自 $R$，是群。
     - 【依据】结合律；单位的定义；第 1 步。
-3. <a id="f-31-3"></a>设 $u$ 是单位。$u\neq0$（否则 $1=uu^{-1}=0$）。若 $ub=0$，则 $b=u^{-1}(ub)=u^{-1}0=0$；若 $bu=0$，则 $b=(bu)u^{-1}=0$。所以 $u$ 不是零因子。
-    - 【依据】[F-30(i)](#f-30)（$x0=0x=0$）；结合律；零因子的定义。
+3. <a id="f-38-3"></a>设 $u$ 是单位。$u\neq0$（否则 $1=uu^{-1}=0$）。若 $ub=0$，则 $b=u^{-1}(ub)=u^{-1}0=0$；若 $bu=0$，则 $b=(bu)u^{-1}=0$。所以 $u$ 不是零因子。
+    - 【依据】[F-37(i)](#f-37)（$x0=0x=0$）；结合律；零因子的定义。
 4. 设左理想 $I$ 含单位 $u$。对任意 $r\in R$，$r=(ru^{-1})u\in I$，所以 $I=R$。右理想同理：$r=u(u^{-1}r)\in I$。理想既是左理想又是右理想。
     - 【依据】左、右理想的定义；结合律。
 5. 除环的非零元都是单位，由第 3 步都不是零因子，所以除环没有零因子；域交换、含幺、$1\neq0$、没有零因子，所以是整环。
     - 【依据】除环、域、整环的定义；第 3 步。
-6. <a id="f-31-6"></a>整环中若 $ab=ac$，则 $a(b-c)=0$；若 $b-c\neq0$，则 $a$ 是零因子，矛盾。所以 $b=c$。
-    - 【依据】[F-30(iii)](#f-30)；零因子与整环的定义。
+6. <a id="f-38-6"></a>整环中若 $ab=ac$，则 $a(b-c)=0$；若 $b-c\neq0$，则 $a$ 是零因子，矛盾。所以 $b=c$。
+    - 【依据】[F-37(iii)](#f-37)；零因子与整环的定义。
 
-### <a id="f-32"></a>F-32 交换含幺环中的主理想
+### <a id="f-39"></a>F-39 交换含幺环中的主理想
 <!-- gen:start -->
 <details><summary>被引用于 16 处</summary>
 
-**基础事实**：[F-34 第 1 步](#f-34-1) · [F-34 第 2 步](#f-34-2) · [F-36 第 5 步](#f-36-5)
+**基础事实**：[F-41 第 1 步](#f-41-1) · [F-41 第 2 步](#f-41-2) · [F-43 第 5 步](#f-43-5)
 
-**hw07 Diff**：[G-47 卡 第 8 步](batches/hw07-diff.md#g-47-8) · [G-48 卡 第 2 步](batches/hw07-diff.md#g-48-2) · [G-50 卡 第 2 步](batches/hw07-diff.md#g-50-2) · [专题 K](batches/hw07-diff.md#topic-k) · [专题 L](batches/hw07-diff.md#topic-l)
+**hw07 Diff**：[G-53 卡 第 8 步](batches/hw07-diff.md#g-53-8) · [G-54 卡 第 2 步](batches/hw07-diff.md#g-54-2) · [G-56 卡 第 2 步](batches/hw07-diff.md#g-56-2) · [专题 O](batches/hw07-diff.md#topic-o) · [专题 P](batches/hw07-diff.md#topic-p)
 
 **hw07 逐步**：[(7) 第 5 步](batches/hw07-stepwise.md#p-7-5) · [(7) 第 11 步](batches/hw07-stepwise.md#p-7-11) · [(7) 第 12 步](batches/hw07-stepwise.md#p-7-12) · [(S3) 第 7 步](batches/hw07-stepwise.md#p-s3-7) · [(S3) 第 9 步](batches/hw07-stepwise.md#p-s3-9) · [(S4) 第 2 步](batches/hw07-stepwise.md#p-s4-2) · [(S6) 第 1 步](batches/hw07-stepwise.md#p-s6-1) · [(S6) 第 11 步](batches/hw07-stepwise.md#p-s6-11)
 
@@ -1011,24 +1209,24 @@
 **命题：** 设 $R$ 是交换含幺环，$a,b,a_1,\dots,a_n\in R$。(i) $(a)=aR$ 是含 $a$ 的理想，且含于每个含 $a$ 的理想；$(a_1,\dots,a_n)=a_1R+\cdots+a_nR$ 是含 $a_1,\dots,a_n$ 的最小理想。(ii) $b\in(a)\iff$ 存在 $r$ 使 $b=ar$（记作 $a\mid b$）；$(b)\subseteq(a)\iff a\mid b$。(iii) 对 $R$ 的理想 $I$：$I=R\iff1\in I$；特别地 $(a)=R\iff a$ 是单位。
 
 **证明：**
-1. <a id="f-32-1"></a>$a=a1\in aR$；$ar-as=a(r-s)\in aR$；对 $s\in R$，$s(ar)=a(sr)\in aR$，$(ar)s=a(rs)\in aR$。所以 $aR$ 是含 $a$ 的理想。
-    - 【依据】[F-30(iii)](#f-30)；结合律、交换律；理想判别法。
+1. <a id="f-39-1"></a>$a=a1\in aR$；$ar-as=a(r-s)\in aR$；对 $s\in R$，$s(ar)=a(sr)\in aR$，$(ar)s=a(rs)\in aR$。所以 $aR$ 是含 $a$ 的理想。
+    - 【依据】[F-37(iii)](#f-37)；结合律、交换律；理想判别法。
 2. 若理想 $I$ 含 $a$，则对一切 $r$ 有 $ar\in I$，所以 $aR\subseteq I$。
     - 【依据】理想的定义。
-3. <a id="f-32-3"></a>$a_1R+\cdots+a_nR$ 的元素为 $\sum_ia_ir_i$。两个这样的元素之差、它与 $R$ 中元素之积仍是这种形状，所以它是理想；取 $r_i=1$、其余 $r_j=0$ 得 $a_i$ 属于它；含 $a_1,\dots,a_n$ 的理想含一切 $a_ir_i$ 及其和，所以含 $a_1R+\cdots+a_nR$。
-    - 【依据】第 1、2 步的同样论证；[F-30(i)](#f-30)。
+3. <a id="f-39-3"></a>$a_1R+\cdots+a_nR$ 的元素为 $\sum_ia_ir_i$。两个这样的元素之差、它与 $R$ 中元素之积仍是这种形状，所以它是理想；取 $r_i=1$、其余 $r_j=0$ 得 $a_i$ 属于它；含 $a_1,\dots,a_n$ 的理想含一切 $a_ir_i$ 及其和，所以含 $a_1R+\cdots+a_nR$。
+    - 【依据】第 1、2 步的同样论证；[F-37(i)](#f-37)。
 4. (ii) 前半是 $(a)=aR$ 的定义；$(b)\subseteq(a)\iff b\in(a)$：⇒ 因为 $b\in(b)$，⇐ 由第 2 步（$(a)$ 是含 $b$ 的理想）。
     - 【依据】第 1、2 步。
 5. (iii) $1\in I$ 时，对一切 $r$ 有 $r=r1\in I$，所以 $I=R$；反之显然。$(a)=R\iff1\in aR\iff$ 存在 $r$ 使 $ar=1$（$R$ 交换，所以也有 $ra=1$）$\iff a$ 是单位。
     - 【依据】理想的定义；单位的定义；交换律。
 
-### <a id="f-33"></a>F-33 环同态的基本性质
+### <a id="f-40"></a>F-40 环同态的基本性质
 <!-- gen:start -->
 <details><summary>被引用于 23 处</summary>
 
-**基础事实**：[F-34 第 5 步](#f-34-5) · [F-34 第 6 步](#f-34-6) · [F-34 第 7 步](#f-34-7)
+**基础事实**：[F-41 第 5 步](#f-41-5) · [F-41 第 6 步](#f-41-6) · [F-41 第 7 步](#f-41-7)
 
-**hw07 Diff**：[G-44 卡 第 4 步](batches/hw07-diff.md#g-44-4) · [G-49 卡 第 1 步](batches/hw07-diff.md#g-49-1) · [G-49 卡 第 3 步](batches/hw07-diff.md#g-49-3) · [G-49 卡](batches/hw07-diff.md#g-49) · [G-50 卡 第 1 步](batches/hw07-diff.md#g-50-1) · [G-50 卡](batches/hw07-diff.md#g-50) · [专题 M](batches/hw07-diff.md#topic-m) · [专题 N](batches/hw07-diff.md#topic-n)
+**hw07 Diff**：[G-50 卡 第 4 步](batches/hw07-diff.md#g-50-4) · [G-55 卡 第 1 步](batches/hw07-diff.md#g-55-1) · [G-55 卡 第 3 步](batches/hw07-diff.md#g-55-3) · [G-55 卡](batches/hw07-diff.md#g-55) · [G-56 卡 第 1 步](batches/hw07-diff.md#g-56-1) · [G-56 卡](batches/hw07-diff.md#g-56) · [专题 Q](batches/hw07-diff.md#topic-q) · [专题 R](batches/hw07-diff.md#topic-r)
 
 **hw07 逐步**：[(1) 第 6 步](batches/hw07-stepwise.md#p-1-6) · [(6) 第 2 步](batches/hw07-stepwise.md#p-6-2) · [(6) 第 6 步](batches/hw07-stepwise.md#p-6-6) · [(7) 第 1 步](batches/hw07-stepwise.md#p-7-1) · [(7) 第 2 步](batches/hw07-stepwise.md#p-7-2) · [(7) 第 4 步](batches/hw07-stepwise.md#p-7-4) · [(S1) 第 4 步](batches/hw07-stepwise.md#p-s1-4) · [(S5) 第 2 步](batches/hw07-stepwise.md#p-s5-2) · [(S5) 第 7 步](batches/hw07-stepwise.md#p-s5-7) · [(S5) 第 10 步](batches/hw07-stepwise.md#p-s5-10) · [(S5) 第 11 步](batches/hw07-stepwise.md#p-s5-11) · [(S5) 第 12 步](batches/hw07-stepwise.md#p-s5-12)
 
@@ -1046,7 +1244,7 @@
 (vii) 若 $R$、$S$ 含幺且 $f$ 保幺，则 $f$ 把单位映成单位。
 
 **证明：**
-1. <a id="f-33-1"></a>(i) $f$ 是加法群 $(R,+)\to(S,+)$ 的同态。
+1. <a id="f-40-1"></a>(i) $f$ 是加法群 $(R,+)\to(S,+)$ 的同态。
     - 【依据】[F-26(i)](#f-26)（写成加法记号：$f(0)=0$，$f(-a)=-f(a)$，$f(ma)=mf(a)$）。
 2. (ii) $e^2=f(1)f(1)=f(1\cdot1)=e$；$f(a)=f(1a)=ef(a)$，$f(a)=f(a1)=f(a)e$。
     - 【依据】$f$ 保持乘法。
@@ -1063,11 +1261,11 @@
 8. (vii) $uv=vu=1$ ⇒ $f(u)f(v)=f(v)f(u)=f(1)=1$。
     - 【依据】$f$ 保持乘法；$f$ 保幺。
 
-### <a id="f-34"></a>F-34 $\mathbb Z$ 与 $\mathbb Z_n$ 的理想
+### <a id="f-41"></a>F-41 $\mathbb Z$ 与 $\mathbb Z_n$ 的理想
 <!-- gen:start -->
 <details><summary>被引用于 15 处</summary>
 
-**hw07 Diff**：[G-44 卡 第 3 步](batches/hw07-diff.md#g-44-3) · [G-48 卡 第 6 步](batches/hw07-diff.md#g-48-6) · [G-49 卡 第 4 步](batches/hw07-diff.md#g-49-4) · [G-50 卡 第 6 步](batches/hw07-diff.md#g-50-6) · [G-51 卡 第 3 步](batches/hw07-diff.md#g-51-3) · [G-36 补丁 第 1 步](batches/hw07-diff.md#patch-g-36-1) · [专题 N](batches/hw07-diff.md#topic-n)
+**hw07 Diff**：[G-50 卡 第 3 步](batches/hw07-diff.md#g-50-3) · [G-54 卡 第 6 步](batches/hw07-diff.md#g-54-6) · [G-55 卡 第 4 步](batches/hw07-diff.md#g-55-4) · [G-56 卡 第 6 步](batches/hw07-diff.md#g-56-6) · [G-57 卡 第 3 步](batches/hw07-diff.md#g-57-3) · [G-36 补丁 第 1 步](batches/hw07-diff.md#patch-g-36-1) · [专题 R](batches/hw07-diff.md#topic-r)
 
 **hw07 逐步**：[(8) 第 5 步](batches/hw07-stepwise.md#p-8-5) · [(S1) 第 3 步](batches/hw07-stepwise.md#p-s1-3) · [(S4) 第 9 步](batches/hw07-stepwise.md#p-s4-9) · [(S5) 第 1 步](batches/hw07-stepwise.md#p-s5-1) · [(S5) 第 13 步](batches/hw07-stepwise.md#p-s5-13) · [(S6) 第 6 步](batches/hw07-stepwise.md#p-s6-6) · [(S6) 第 7 步](batches/hw07-stepwise.md#p-s6-7) · [(S6) 第 10 步](batches/hw07-stepwise.md#p-s6-10)
 
@@ -1078,26 +1276,26 @@
 **命题：** (i) $\mathbb Z$ 的理想恰为 $m\mathbb Z=(m)$（$m\ge0$），它们也恰为 $\mathbb Z$ 的加法子群；$m\mathbb Z\subseteq m'\mathbb Z\iff m'\mid m$。(ii) $\pi:\mathbb Z\to\mathbb Z_n$，$k\mapsto k\bmod n$ 是保幺的满同态，$\ker\pi=n\mathbb Z$，所以 $\mathbb Z/n\mathbb Z\cong\mathbb Z_n$（环同构）。(iii) $\mathbb Z_n$（$n\ge1$）的加法子群都是理想；$\mathbb Z_n$ 的理想恰为 $\langle d\rangle=\{0,d,2d,\dots,n-d\}$，$d$ 取遍 $n$ 的正因子，它们互不相同，共 $\tau(n)$ 个，$\lvert\langle d\rangle\rvert=n/d$；对 $0\le a<n$ 有 $a\in\langle d\rangle\iff d\mid a$；对 $d,d'\mid n$ 有 $\langle d\rangle\subseteq\langle d'\rangle\iff d'\mid d$。
 
 **证明：**
-1. <a id="f-34-1"></a>$\mathbb Z$ 的加法子群都形如 $m\mathbb Z$（$m\ge0$）。$m\mathbb Z$ 对乘以任意整数封闭，所以是理想；反之理想都是加法子群。又 $m\mathbb Z=(m)$。
-    - 【依据】[F-18(i)](#f-18)（$\mathbb Z$ 的子群都形如 $m\mathbb Z$）；理想判别法；[F-32(i)](#f-32)（$(m)=m\mathbb Z$）。
-2. <a id="f-34-2"></a>$m\mathbb Z\subseteq m'\mathbb Z\iff m'\mid m$。
-    - 【依据】[F-32(ii)](#f-32)（$(b)\subseteq(a)\iff a\mid b$）。
+1. <a id="f-41-1"></a>$\mathbb Z$ 的加法子群都形如 $m\mathbb Z$（$m\ge0$）。$m\mathbb Z$ 对乘以任意整数封闭，所以是理想；反之理想都是加法子群。又 $m\mathbb Z=(m)$。
+    - 【依据】[F-18(i)](#f-18)（$\mathbb Z$ 的子群都形如 $m\mathbb Z$）；理想判别法；[F-39(i)](#f-39)（$(m)=m\mathbb Z$）。
+2. <a id="f-41-2"></a>$m\mathbb Z\subseteq m'\mathbb Z\iff m'\mid m$。
+    - 【依据】[F-39(ii)](#f-39)（$(b)\subseteq(a)\iff a\mid b$）。
 3. (ii) $\pi(k+l)=\pi(k)+\pi(l)$，$\pi(kl)=\pi(k)\pi(l)$，$\pi(1)=1$；对 $0\le a<n$ 有 $\pi(a)=a$，所以 $\pi$ 满；$\ker\pi=\{k:n\mid k\}=n\mathbb Z$。由环的第一同构定理，$\mathbb Z/n\mathbb Z\cong\mathbb Z_n$。
     - 【依据】带余除法与同余的运算（$k\equiv k'$、$l\equiv l'\pmod n$ ⇒ $k+l\equiv k'+l'$，$kl\equiv k'l'$）；$\mathbb Z_n$ 的定义；环的第一同构定理。
 4. (iii) 设 $H$ 是 $\mathbb Z_n$ 的加法子群，$x\in H$，$0\le r<n$。则 $rx=\pi(r)\pi(x)=\pi(rx)$ 等于加法群中 $x$ 的 $r$ 倍 $x+\cdots+x$，所以 $rx\in H$；$\mathbb Z_n$ 交换，所以 $xr=rx\in H$。故 $H$ 是理想。
     - 【依据】第 3 步；子群对加法封闭；理想判别法。
-5. <a id="f-34-5"></a>设 $I$ 是 $\mathbb Z_n$ 的理想。$\pi^{-1}(I)$ 是 $\mathbb Z$ 中含 $n\mathbb Z$ 的理想，由第 1、2 步，$\pi^{-1}(I)=d\mathbb Z$，其中 $d\mid n$，$d\ge1$（$d=0$ 时 $n\mathbb Z\subseteq\{0\}$，不可能）。又 $I=\pi\big(\pi^{-1}(I)\big)=\pi(d\mathbb Z)$。
-    - 【依据】[F-33(iii)](#f-33)（理想的原像是含核的理想）；第 1、2 步；[F-33(vi)](#f-33)（$\pi$ 满）。
-6. <a id="f-34-6"></a>对 $d\mid n$：$\pi(d\mathbb Z)$ 是理想；它恰为 $\langle d\rangle=\{0,d,\dots,(n/d-1)d\}$：写 $dk=qn+r$（$0\le r<n$），由 $d\mid n$ 得 $d\mid r$；反之 $[0,n)$ 中 $d$ 的倍数 $r$ 满足 $r=\pi(r)$。所以 $\lvert\langle d\rangle\rvert=n/d$，且对 $0\le a<n$ 有 $a\in\langle d\rangle\iff d\mid a$。
-    - 【依据】[F-33(iv)](#f-33)（满同态下理想的像是理想）；带余除法。
-7. <a id="f-34-7"></a>$\pi^{-1}(\langle d\rangle)=d\mathbb Z+n\mathbb Z=d\mathbb Z$，所以 $\langle d\rangle$ 决定 $d$，不同的 $d$ 给出不同的理想，共 $\tau(n)$ 个。$\langle d\rangle\subseteq\langle d'\rangle$ ⇒ 取原像得 $d\mathbb Z\subseteq d'\mathbb Z$；反之 $d\mathbb Z\subseteq d'\mathbb Z$ ⇒ 取像得 $\langle d\rangle\subseteq\langle d'\rangle$。再由第 2 步得 $\langle d\rangle\subseteq\langle d'\rangle\iff d'\mid d$。
-    - 【依据】[F-33(v)](#f-33)（$\pi^{-1}(\pi(J))=J+\ker\pi$）；$n\mathbb Z\subseteq d\mathbb Z$（$d\mid n$）；第 5、6 步；$\tau(n)$ 的定义。
+5. <a id="f-41-5"></a>设 $I$ 是 $\mathbb Z_n$ 的理想。$\pi^{-1}(I)$ 是 $\mathbb Z$ 中含 $n\mathbb Z$ 的理想，由第 1、2 步，$\pi^{-1}(I)=d\mathbb Z$，其中 $d\mid n$，$d\ge1$（$d=0$ 时 $n\mathbb Z\subseteq\{0\}$，不可能）。又 $I=\pi\big(\pi^{-1}(I)\big)=\pi(d\mathbb Z)$。
+    - 【依据】[F-40(iii)](#f-40)（理想的原像是含核的理想）；第 1、2 步；[F-40(vi)](#f-40)（$\pi$ 满）。
+6. <a id="f-41-6"></a>对 $d\mid n$：$\pi(d\mathbb Z)$ 是理想；它恰为 $\langle d\rangle=\{0,d,\dots,(n/d-1)d\}$：写 $dk=qn+r$（$0\le r<n$），由 $d\mid n$ 得 $d\mid r$；反之 $[0,n)$ 中 $d$ 的倍数 $r$ 满足 $r=\pi(r)$。所以 $\lvert\langle d\rangle\rvert=n/d$，且对 $0\le a<n$ 有 $a\in\langle d\rangle\iff d\mid a$。
+    - 【依据】[F-40(iv)](#f-40)（满同态下理想的像是理想）；带余除法。
+7. <a id="f-41-7"></a>$\pi^{-1}(\langle d\rangle)=d\mathbb Z+n\mathbb Z=d\mathbb Z$，所以 $\langle d\rangle$ 决定 $d$，不同的 $d$ 给出不同的理想，共 $\tau(n)$ 个。$\langle d\rangle\subseteq\langle d'\rangle$ ⇒ 取原像得 $d\mathbb Z\subseteq d'\mathbb Z$；反之 $d\mathbb Z\subseteq d'\mathbb Z$ ⇒ 取像得 $\langle d\rangle\subseteq\langle d'\rangle$。再由第 2 步得 $\langle d\rangle\subseteq\langle d'\rangle\iff d'\mid d$。
+    - 【依据】[F-40(v)](#f-40)（$\pi^{-1}(\pi(J))=J+\ker\pi$）；$n\mathbb Z\subseteq d\mathbb Z$（$d\mid n$）；第 5、6 步；$\tau(n)$ 的定义。
 
-### <a id="f-35"></a>F-35 交换群的自同态环
+### <a id="f-42"></a>F-42 交换群的自同态环
 <!-- gen:start -->
 <details><summary>被引用于 7 处</summary>
 
-**hw07 Diff**：[G-44 卡 第 1 步](batches/hw07-diff.md#g-44-1) · [G-44 卡](batches/hw07-diff.md#g-44) · [专题 J](batches/hw07-diff.md#topic-j)
+**hw07 Diff**：[G-50 卡 第 1 步](batches/hw07-diff.md#g-50-1) · [G-50 卡](batches/hw07-diff.md#g-50) · [专题 N](batches/hw07-diff.md#topic-n)
 
 **hw07 逐步**：[(1) 第 1 步](batches/hw07-stepwise.md#p-1-1) · [(1) 第 6 步](batches/hw07-stepwise.md#p-1-6) · [(S1) 第 1 步](batches/hw07-stepwise.md#p-s1-1) · [(S1) 第 4 步](batches/hw07-stepwise.md#p-s1-4)
 
@@ -1119,11 +1317,11 @@
 5. (ii) $f$ 是单位 $\iff$ 存在 $g\in\operatorname{End}(A)$ 使 $f\circ g=g\circ f=\mathrm{id}_A$ $\iff$ $f$ 是双射（此时逆映射自动是同态）$\iff f\in\operatorname{Aut}(A)$。
     - 【依据】映射有双边逆 $\iff$ 双射；同构的逆映射也保持运算（§0）。
 
-### <a id="f-36"></a>F-36 多项式环：次数与常数项映射
+### <a id="f-43"></a>F-43 多项式环：次数与常数项映射
 <!-- gen:start -->
 <details><summary>被引用于 7 处</summary>
 
-**hw07 Diff**：[G-50 卡 第 3 步](batches/hw07-diff.md#g-50-3) · [专题 N](batches/hw07-diff.md#topic-n)
+**hw07 Diff**：[G-56 卡 第 3 步](batches/hw07-diff.md#g-56-3) · [专题 R](batches/hw07-diff.md#topic-r)
 
 **hw07 逐步**：[(7) 第 10 步](batches/hw07-stepwise.md#p-7-10) · [(7) 第 12 步](batches/hw07-stepwise.md#p-7-12) · [(S6) 第 9 步](batches/hw07-stepwise.md#p-s6-9) · [(S6) 第 10 步](batches/hw07-stepwise.md#p-s6-10) · [(S6) 第 11 步](batches/hw07-stepwise.md#p-s6-11)
 
@@ -1142,8 +1340,8 @@
     - 【依据】第 2 步；次数非负。
 4. (ii) 和、积的常数项分别是常数项之和、之积；$\varepsilon(1)=1$；对 $c\in R$，$\varepsilon(c)=c$，所以 $\varepsilon$ 满。
     - 【依据】多项式加法与乘法的定义（积的常数项为 $f_0g_0$）。
-5. <a id="f-36-5"></a>$p\in\ker\varepsilon\iff p_0=0\iff p=x(p_1+p_2x+\cdots)\in xR[x]$；而 $xR[x]=(x)$。
-    - 【依据】直接计算；[F-32(i)](#f-32)。
+5. <a id="f-43-5"></a>$p\in\ker\varepsilon\iff p_0=0\iff p=x(p_1+p_2x+\cdots)\in xR[x]$；而 $xR[x]=(x)$。
+    - 【依据】直接计算；[F-39(i)](#f-39)。
 
 ---
 
