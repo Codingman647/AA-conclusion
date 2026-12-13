@@ -10,9 +10,11 @@
 - **定义**：群、子群、陪集、正规子群（对一切 $g$ 有 $gHg^{-1}=H$；只验证 $gHg^{-1}\subseteq H$ 对一切 $g$ 成立也够，因为对 $g^{-1}$ 使用它就得到反包含）、商群（运算 $(xN)(yN)=xyN$）、同态与同构（同构 = 保持乘法的双射）、群作用、轨道与稳定化子、正规化子 $N_G(H)=\{g:gHg^{-1}=H\}$、中心与中心化子、元素的阶（使 $x^n=e$ 的最小正整数 $n$）、Sylow $p$-子群（阶等于 $\lvert G\rvert$ 的 $p$-部分的子群）、外直积（逐分量运算）、内直积（$H,K\trianglelefteq G$，$H\cap K=\{e\}$，$HK=G$）、单群（没有非平凡真正规子群）、特征子群（在 $G$ 的一切自同构下不变的子群，记作 $K\operatorname{char}G$）、交错群 $A_n=\ker\mathrm{sgn}$、二面体群 $D_n$（$n\ge3$，正 $n$ 边形的对称群：由旋转 $r$ 与反射 $s$ 生成，$\operatorname{ord}r=n$，$\operatorname{ord}s=2$，$srs^{-1}=r^{-1}$，$2n$ 个元素 $r^is^j$（$0\le i<n$，$j\in\{0,1\}$）互不相同；$n=p$ 为素数时即 $D_p$）、共轭类 $\operatorname{cl}(a)=\{gag^{-1}:g\in G\}$（也记作 $a^G$；$H\le G$ 时 $a^H=\{hah^{-1}:h\in H\}$）、传递作用（只有一条轨道）、忠实作用（作用的核平凡）、不动点集 $X^g=\{x:g.x=x\}$、$\operatorname{core}_G(H)=\bigcap_{g\in G}gHg^{-1}$、轮换型（置换的不交轮换分解中各轮换长度组成的多重集，计入 1-轮换）、正则作用（传递且稳定化子平凡）、四元数群 $Q_8=\{\pm1,\pm i,\pm j,\pm k\}$（$-1$ 与一切元素交换，$(-1)^2=1$，$i^2=j^2=k^2=-1$，$ij=k=-ji$，$jk=i=-kj$，$ki=j=-ik$）。
 - **定义级常用事实**：子群判别法（非空且对 $xy^{-1}$ 封闭）；子群之交是子群；陪集划分（左陪集两两相等或不交、并起来是 $G$，每个陪集含 $\lvert H\rvert$ 个元素；右陪集同样成立）；陪集相等的判别（$aH=bH\iff a^{-1}b\in H$）；同态的核是正规子群、同态像是子群；同态单射 $\iff$ 核平凡；轨道划分（作用的轨道两两不交、并起来是整个集合）；交换群的子群都正规；消去律；指数律（$x^{m+n}=x^mx^n$，$(x^m)^n=x^{mn}$）；置换的不交轮换分解（每个置换都是不交轮换之积，含 1-轮换时在不计顺序的意义下唯一；不交轮换可交换）。
 - **初等数论**：带余除法；Euclid 引理（$a\mid bc$ 且 $\gcd(a,b)=1$ ⇒ $a\mid c$）；算术基本定理（特别地，$p^n$ 的正因子只有 $p^j$，$0\le j\le n$）；$\gcd$、$\operatorname{lcm}$ 的基本性质（公倍数恰为 $\operatorname{lcm}$ 的倍数，$\gcd(m,n)=1\Rightarrow\operatorname{lcm}(m,n)=mn$，$\gcd(cx,cy)=c\gcd(x,y)$（$c\ge1$），$\gcd(k,m)=\gcd(k+qm,m)$）；Bézout（存在整数 $u,v$ 使 $um+vn=\gcd(m,n)$）。
-- **线性代数**：有限维向量空间有基；域 $F$ 上的 $n$ 维向量空间同构于 $F^n$；行列式乘法性 $\det(AB)=\det A\det B$，方阵 $A$ 可逆 $\iff\det A\neq0$。
-- **数系与复数**：$\mathbb Z\subset\mathbb Q\subset\mathbb R\subset\mathbb C$ 在加法下都是群；$\mathbb Q^*,\mathbb R^*,\mathbb C^*$（非零元）在乘法下都是群（域的公理）。复数的模满足 $\lvert zw\rvert=\lvert z\rvert\lvert w\rvert$，$\lvert z\rvert=0\iff z=0$，$z\bar z=\lvert z\rvert^2$。Euler 公式：$e^{i\theta}=\cos\theta+i\sin\theta$（$\theta\in\mathbb R$），$e^{i(\alpha+\beta)}=e^{i\alpha}e^{i\beta}$，$\lvert e^{i\theta}\rvert=1$。极坐标：每个非零复数可写成 $z=\lvert z\rvert e^{i\theta}$（$\theta\in\mathbb R$）。$e^{i\theta}=1\iff\theta\in2\pi\mathbb Z$。每个正实数 $r$ 有正的 $n$ 次方根 $r^{1/n}$。
-- **具名定理**：Lagrange 定理（有限群中 $\lvert G\rvert=\lvert H\rvert[G:H]$）；第一同构定理（满同态 $\varphi:G\to H$ ⇒ $G/\ker\varphi\cong H$）；轨道-稳定化子定理（轨道长 $=[G:\operatorname{Stab}]$）；类方程；Cauchy 定理（素数 $p$ 整除 $\lvert G\rvert$ ⇒ $G$ 有 $p$ 阶元）；Sylow 第一定理（Sylow $p$-子群存在）；Sylow 第二定理（任意两个 Sylow $p$-子群共轭；每个 $p$-子群都含于某个 Sylow $p$-子群）；Sylow 第三定理（$\lvert G\rvert=p^am$，$p\nmid m$ ⇒ $n_p\mid m$ 且 $n_p\equiv1\pmod p$）；置换奇偶性定理（$\mathrm{sgn}$ 是同态，对换的符号为 $-1$）。
+- **域与多项式的定义**（第八次作业起）：交换环、域、子域（含 $1$、对加减乘及非零元求逆封闭的子集）；域扩张 $F/K$（$K$ 是 $F$ 的子域），$F$ 自然是 $K$ 上的向量空间，扩张次数 $[F:K]=\dim_KF$（可以是 $\infty$），有限扩张（$[F:K]<\infty$）；中间域（满足 $K\subseteq E\subseteq F$ 的子域 $E$）；$K(S)$（$F$ 中包含 $K\cup S$ 的全部子域之交），$K(u_1,\dots,u_n)=K(\{u_1,\dots,u_n\})$，单扩张（$F=K(u)$），本原元（满足 $F=K(u)$ 的 $u$）；$K[u]=\{f(u):f\in K[x]\}$；代数元（存在非零 $f\in K[x]$ 使 $f(u)=0$）与超越元（不是代数元的元素），代数扩张（每个元素都代数），$K=\mathbb Q$ 时称代数数、超越数；多项式环 $K[x]$、次数、首一多项式；不可约多项式（次数 $\ge1$，且不能写成两个次数更低的多项式之积）；有理函数域 $K(x)$（元素为 $f/g$，$f,g\in K[x]$，$g\neq0$）；极小多项式（以 $u$ 为根的首一多项式中次数最小者，存在与唯一见 [F-32](#f-32)），$u$ 在 $K$ 上的次数指 $[K(u):K]$。
+- **域与多项式的常用事实**：子域之交是子域；域中两个非零元之积非零（无零因子），所以 $K[x]$ 中 $\deg(fg)=\deg f+\deg g$（$f,g\neq0$），且 $fg=fh$、$f\neq0$ ⇒ $g=h$；多项式带余除法（$g\neq0$ 时有唯一的 $q,r$ 使 $f=qg+r$，$r=0$ 或 $\deg r<\deg g$）；因式定理（$f(a)=0\iff(x-a)\mid f$）；$n$ 次非零多项式在域中至多有 $n$ 个根；$K[x]$ 中的 $\gcd$ 与 Bézout（存在 $a,b\in K[x]$ 使 $af+bg=\gcd(f,g)$）；不可约多项式的 Euclid 引理（$p$ 不可约，$p\mid fg$ ⇒ $p\mid f$ 或 $p\mid g$）；唯一分解（次数 $\ge1$ 的多项式等于一个非零常数乘若干首一不可约多项式，不计顺序唯一），特别地，两个不同的首一不可约多项式互素，同时整除 $f$ 时它们的乘积也整除 $f$；代入保持运算（对含 $K$ 的交换环 $R$ 中的元素 $r$，$f\mapsto f(r)$ 保持加法与乘法，把 $K$ 中的元素映成自身）；系数比较（两个多项式相等当且仅当各次系数相等）。
+- **线性代数**：有限维向量空间有基；域 $F$ 上的 $n$ 维向量空间同构于 $F^n$；行列式乘法性 $\det(AB)=\det A\det B$，方阵 $A$ 可逆 $\iff\det A\neq0$。（第八次作业起）$n$ 维空间中任意 $n+1$ 个向量线性相关；有限个向量张成的空间是有限维的，维数不超过向量的个数；有限维空间的子空间也有限维，维数不超过全空间的维数，维数相等时子空间等于全空间；线性无关的向量个数不超过维数；线性映射的复合对应矩阵的乘积；Cayley–Hamilton 定理（$\chi_A(t)=\det(tI-A)$ 满足 $\chi_A(A)=0$）。
+- **数系与复数**：$\mathbb Z\subset\mathbb Q\subset\mathbb R\subset\mathbb C$ 在加法下都是群；$\mathbb Q^*,\mathbb R^*,\mathbb C^*$（非零元）在乘法下都是群（域的公理）。复数的模满足 $\lvert zw\rvert=\lvert z\rvert\lvert w\rvert$，$\lvert z\rvert=0\iff z=0$，$z\bar z=\lvert z\rvert^2$。Euler 公式：$e^{i\theta}=\cos\theta+i\sin\theta$（$\theta\in\mathbb R$），$e^{i(\alpha+\beta)}=e^{i\alpha}e^{i\beta}$，$\lvert e^{i\theta}\rvert=1$。极坐标：每个非零复数可写成 $z=\lvert z\rvert e^{i\theta}$（$\theta\in\mathbb R$）。$e^{i\theta}=1\iff\theta\in2\pi\mathbb Z$。每个正实数 $r$ 有正的 $n$ 次方根 $r^{1/n}$。（第八次作业起）$\mathbb Q\subseteq\mathbb R\subseteq\mathbb C$ 都是域，前者是后者的子域；$\mathbb C$ 中每个元素唯一地写成 $a+bi$（$a,b\in\mathbb R$），$i\notin\mathbb R$；实数的平方非负；$\sqrt[3]2$ 指 $2$ 的实立方根，正实数 $r$ 的 $\sqrt r$ 指正平方根。
+- **具名定理**：Lagrange 定理（有限群中 $\lvert G\rvert=\lvert H\rvert[G:H]$）；第一同构定理（满同态 $\varphi:G\to H$ ⇒ $G/\ker\varphi\cong H$）；轨道-稳定化子定理（轨道长 $=[G:\operatorname{Stab}]$）；类方程；Cauchy 定理（素数 $p$ 整除 $\lvert G\rvert$ ⇒ $G$ 有 $p$ 阶元）；Sylow 第一定理（Sylow $p$-子群存在）；Sylow 第二定理（任意两个 Sylow $p$-子群共轭；每个 $p$-子群都含于某个 Sylow $p$-子群）；Sylow 第三定理（$\lvert G\rvert=p^am$，$p\nmid m$ ⇒ $n_p\mid m$ 且 $n_p\equiv1\pmod p$）；置换奇偶性定理（$\mathrm{sgn}$ 是同态，对换的符号为 $-1$）；（第八次作业起）Eisenstein 判别法（$f=a_nx^n+\dots+a_0\in\mathbb Z[x]$，$n\ge1$，若有素数 $p$ 使 $p\nmid a_n$，$p\mid a_i$（$0\le i<n$），$p^2\nmid a_0$，则 $f$ 在 $\mathbb Q$ 上不可约）；有理根定理（$f\in\mathbb Z[x]$ 的首项系数为 $a_n$、常数项为 $a_0$，既约分数 $r/s$ 是 $f$ 的根 ⇒ $r\mid a_0$，$s\mid a_n$）；Lindemann 定理（$\pi$ 在 $\mathbb Q$ 上超越）。
 
 **基础事实 F-xx**：上面没有列出、但证明中要用的小事实，下面逐条给出逐步证明。F-k 的证明只引用上面的内容和编号小于 k 的 F，所以没有循环论证。
 
@@ -900,6 +902,202 @@
     - 【依据】逐点计算（从右往左）；归纳假设。
 4. 由第 1 步，$S_n$ 由全体对换生成；由第 2 步，每个对换都属于 $\langle(1\,i):2\le i\le n\rangle$；由第 3 步，每个对换都属于 $\langle s_k:1\le k<n\rangle$。
     - 【依据】第 1–3 步；生成子群对乘法封闭。
+
+### <a id="f-30"></a>F-30 生成的子域
+<!-- gen:start -->
+<details><summary>被引用于 53 处</summary>
+
+**基础事实**：[F-33 第 1 步](#f-33-1) · [F-33 第 5 步](#f-33-5) · [F-34 第 2 步](#f-34-2) · [F-34 第 3 步](#f-34-3)
+
+**hw08 Diff**：[拆解表 (2)](batches/hw08-diff.md#tbl-2) · [G-44 卡 第 2 步](batches/hw08-diff.md#g-44-2) · [G-44 卡 第 4 步](batches/hw08-diff.md#g-44-4) · [G-44 卡 第 6 步](batches/hw08-diff.md#g-44-6) · [G-44 卡 第 12 步](batches/hw08-diff.md#g-44-12) · [G-45 卡](batches/hw08-diff.md#g-45) · [G-45 卡 第 1 步](batches/hw08-diff.md#g-45-1) · [G-45 卡 第 2 步](batches/hw08-diff.md#g-45-2) · [G-45 卡 第 3 步](batches/hw08-diff.md#g-45-3) · [G-45 卡 第 6 步](batches/hw08-diff.md#g-45-6) · [G-46 卡 第 4 步](batches/hw08-diff.md#g-46-4) · [G-46 卡 第 5 步](batches/hw08-diff.md#g-46-5) · [G-47 卡 第 2 步](batches/hw08-diff.md#g-47-2) · [G-47 卡 第 3 步](batches/hw08-diff.md#g-47-3) · [G-48 卡 第 4 步](batches/hw08-diff.md#g-48-4) · [G-48 卡 第 6 步](batches/hw08-diff.md#g-48-6) · [G-48 卡 第 7 步](batches/hw08-diff.md#g-48-7) · [G-48 卡 第 11 步](batches/hw08-diff.md#g-48-11) · [G-49 卡 第 2 步](batches/hw08-diff.md#g-49-2) · [SKIP](batches/hw08-diff.md#skip) · [专题 K](batches/hw08-diff.md#topic-k)
+
+**hw08 逐步**：[(1) 第 1 步](batches/hw08-stepwise.md#p-1-1) · [(2) 第 1 步](batches/hw08-stepwise.md#p-2-1) · [(2) 第 2 步](batches/hw08-stepwise.md#p-2-2) · [(3) 第 2 步](batches/hw08-stepwise.md#p-3-2) · [(3) 第 4 步](batches/hw08-stepwise.md#p-3-4) · [(4) 第 2 步](batches/hw08-stepwise.md#p-4-2) · [(4) 第 3 步](batches/hw08-stepwise.md#p-4-3) · [(4) 第 4 步](batches/hw08-stepwise.md#p-4-4) · [(4) 第 7 步](batches/hw08-stepwise.md#p-4-7) · [(4) 第 12 步](batches/hw08-stepwise.md#p-4-12) · [(5) 第 5 步](batches/hw08-stepwise.md#p-5-5) · [(5) 第 7 步](batches/hw08-stepwise.md#p-5-7) · [(5) 第 8 步](batches/hw08-stepwise.md#p-5-8) · [(5) 第 9 步](batches/hw08-stepwise.md#p-5-9) · [(S1) 第 2 步](batches/hw08-stepwise.md#p-s1-2) · [(S1) 第 4 步](batches/hw08-stepwise.md#p-s1-4) · [(S2) 第 1 步](batches/hw08-stepwise.md#p-s2-1) · [(S2) 第 5 步](batches/hw08-stepwise.md#p-s2-5) · [(S4) 第 4 步](batches/hw08-stepwise.md#p-s4-4) · [(S4) 第 5 步](batches/hw08-stepwise.md#p-s4-5) · [(S4) 第 6 步](batches/hw08-stepwise.md#p-s4-6) · [(S5) 第 1 步](batches/hw08-stepwise.md#p-s5-1) · [(S5) 第 3 步](batches/hw08-stepwise.md#p-s5-3) · [(S6) 第 2 步](batches/hw08-stepwise.md#p-s6-2) · [(S6) 第 4 步](batches/hw08-stepwise.md#p-s6-4) · [(S9) 第 2 步](batches/hw08-stepwise.md#p-s9-2) · [(S9) 第 9 步](batches/hw08-stepwise.md#p-s9-9) · [(S10) 第 2 步](batches/hw08-stepwise.md#p-s10-2)
+
+</details>
+<!-- gen:end -->
+
+
+**命题：** 设 $F/K$ 是域扩张，$S,T\subseteq F$。(i) $K(S)$ 是 $F$ 的子域，包含 $K\cup S$；若 $F$ 的子域 $E$ 包含 $K\cup S$，则 $K(S)\subseteq E$。(ii) $K(S)(T)=K(S\cup T)$；特别地 $K(u,v)=K(u)(v)=K(v)(u)$。(iii) 若 $T\subseteq K(S)$，则 $K(S\cup T)=K(S)$；特别地，$v\in K(u)$ 时 $K(v)(u)=K(u)$，$S\subseteq K$ 时 $K(S)=K$。
+
+**证明：**
+1. $F$ 本身是包含 $K\cup S$ 的子域，所以参与求交的子域至少有一个；$K(S)$ 是它们的交，因而是子域，并且包含 $K\cup S$。
+    - 【依据】$K(S)$ 的定义；子域之交是子域（§0）。
+2. 若子域 $E\supseteq K\cup S$，则 $E$ 是参与求交的子域之一，所以 $K(S)\subseteq E$。(i) 得证。
+    - 【依据】交集的定义。
+3. $K(S)(T)$ 是包含 $K(S)\cup T$ 的子域，而 $K(S)\cup T\supseteq K\cup S\cup T$，所以 $K(S\cup T)\subseteq K(S)(T)$。
+    - 【依据】第 1 步（以 $K(S)$ 为基域、$T$ 为添加的集合）；第 2 步（以 $S\cup T$ 代替 $S$）。
+4. $K(S\cup T)$ 是包含 $K\cup S$ 的子域，所以包含 $K(S)$；它还包含 $T$。于是它是包含 $K(S)\cup T$ 的子域，所以 $K(S)(T)\subseteq K(S\cup T)$。结合第 3 步得 (ii) 的一般式。
+    - 【依据】第 1、2 步（第 2 步用两次：一次以 $K$ 为基域，一次以 $K(S)$ 为基域）。
+5. 取 $S=\{u\}$、$T=\{v\}$ 得 $K(u)(v)=K(u,v)$；交换 $u,v$ 的角色得 $K(v)(u)=K(\{v\}\cup\{u\})=K(u,v)$。
+    - 【依据】第 3、4 步；$\{u\}\cup\{v\}=\{v\}\cup\{u\}$。
+6. 若 $T\subseteq K(S)$，则 $K(S)$ 是包含 $K\cup S\cup T$ 的子域，所以 $K(S\cup T)\subseteq K(S)$；反过来 $K(S\cup T)$ 包含 $K\cup S$，所以 $K(S)\subseteq K(S\cup T)$。取 $S=\{u\}$、$T=\{v\}$，由第 5 步得 $K(v)(u)=K(u,v)=K(u)$。取 $S\subseteq K$ 时，$K$ 是包含 $K\cup S$ 的子域，所以 $K\subseteq K(S)\subseteq K$。
+    - 【依据】第 1、2、5 步。
+
+### <a id="f-31"></a>F-31 塔定律
+<!-- gen:start -->
+<details><summary>被引用于 24 处</summary>
+
+**hw08 Diff**：[拆解表 (3)](batches/hw08-diff.md#tbl-3) · [G-44 卡 第 1 步](batches/hw08-diff.md#g-44-1) · [G-44 卡 第 3 步](batches/hw08-diff.md#g-44-3) · [G-44 卡 第 6 步](batches/hw08-diff.md#g-44-6) · [G-44 卡 第 13 步](batches/hw08-diff.md#g-44-13) · [G-44 卡](batches/hw08-diff.md#g-44) · [G-45 卡 第 6 步](batches/hw08-diff.md#g-45-6) · [G-46 卡 第 4 步](batches/hw08-diff.md#g-46-4) · [G-46 卡 第 5 步](batches/hw08-diff.md#g-46-5) · [G-47 卡 第 3 步](batches/hw08-diff.md#g-47-3) · [G-48 卡 第 5 步](batches/hw08-diff.md#g-48-5) · [专题 J](batches/hw08-diff.md#topic-j)
+
+**hw08 逐步**：[(1) 第 2 步](batches/hw08-stepwise.md#p-1-2) · [(3) 第 2 步](batches/hw08-stepwise.md#p-3-2) · [(3) 第 3 步](batches/hw08-stepwise.md#p-3-3) · [(4) 第 3 步](batches/hw08-stepwise.md#p-4-3) · [(4) 第 12 步](batches/hw08-stepwise.md#p-4-12) · [(5) 第 6 步](batches/hw08-stepwise.md#p-5-6) · [(S1) 第 3 步](batches/hw08-stepwise.md#p-s1-3) · [(S1) 第 4 步](batches/hw08-stepwise.md#p-s1-4) · [(S2) 第 3 步](batches/hw08-stepwise.md#p-s2-3) · [(S2) 第 4 步](batches/hw08-stepwise.md#p-s2-4) · [(S2) 第 5 步](batches/hw08-stepwise.md#p-s2-5) · [(S4) 第 4 步](batches/hw08-stepwise.md#p-s4-4)
+
+</details>
+<!-- gen:end -->
+
+
+**命题：** 设 $K\subseteq E\subseteq F$ 都是域（$E$ 是 $F/K$ 的中间域）。(i) 若 $a_1,\dots,a_m$ 是 $E$ 的 $K$-基，$b_1,\dots,b_n$ 是 $F$ 的 $E$-基，则 $mn$ 个元素 $a_ib_j$ 两两不同，且构成 $F$ 的 $K$-基。(ii) $[F:K]$ 有限 $\iff$ $[F:E]$ 与 $[E:K]$ 都有限；此时 $[F:K]=[F:E]\,[E:K]$，从而 $[E:K]$ 与 $[F:E]$ 都整除 $[F:K]$。(iii) $[F:E]=1\iff F=E$；当 $[F:K]$ 有限时，$[E:K]=[F:K]\iff E=F$。
+
+**证明：**
+1. 任取 $x\in F$，写 $x=\sum_jc_jb_j$（$c_j\in E$），再写 $c_j=\sum_ik_{ij}a_i$（$k_{ij}\in K$），得 $x=\sum_{i,j}k_{ij}a_ib_j$。所以 $\{a_ib_j\}$ 在 $K$ 上张成 $F$。
+    - 【依据】基的定义；域中的分配律与结合律。
+2. 若 $\sum_{i,j}k_{ij}a_ib_j=0$（$k_{ij}\in K$），则 $\sum_j\big(\sum_ik_{ij}a_i\big)b_j=0$，括号中的系数属于 $E$，所以对每个 $j$ 有 $\sum_ik_{ij}a_i=0$，进而一切 $k_{ij}=0$。
+    - 【依据】$b_1,\dots,b_n$ 在 $E$ 上线性无关；$a_1,\dots,a_m$ 在 $K$ 上线性无关；$K\subseteq E$。
+3. 若有 $(i,j)\neq(i',j')$ 使 $a_ib_j=a_{i'}b_{j'}$，则 $a_ib_j-a_{i'}b_{j'}=0$ 是系数不全为零的关系，与第 2 步矛盾。所以这 $mn$ 个元素两两不同，构成 $F$ 的 $K$-基，$[F:K]=mn$。(i) 得证。
+    - 【依据】第 1、2 步；基的定义。
+4. 若 $[F:K]=N$ 有限：$E$ 是 $F$ 的 $K$-子空间，所以 $[E:K]\le N$；$F$ 的一组 $K$-基也在 $E$ 上张成 $F$，所以 $[F:E]\le N$。二者都有限。
+    - 【依据】§0 线性代数（子空间的维数不超过全空间的维数；有限个向量张成的空间的维数不超过向量的个数）；$K\subseteq E$。
+5. 若 $[F:E]$、$[E:K]$ 都有限，分别取基，由 (i) 得 $[F:K]=[F:E][E:K]$，有限。结合第 4 步得 (ii)，整除关系由乘积式直接读出。
+    - 【依据】§0 线性代数（有限维向量空间有基）；第 3、4 步。
+6. $F=E$ 时 $\{1\}$ 是 $F$ 的 $E$-基，$[F:E]=1$。反之若 $[F:E]=1$，非零元 $1$ 单独构成一组 $E$-基，所以 $F=\{c\cdot1:c\in E\}=E$。
+    - 【依据】基的定义（1 维空间中任一非零向量构成基）。
+7. $[F:K]$ 有限且 $[E:K]=[F:K]$ 时，由 (ii) 得 $[F:E]=1$，再由第 6 步得 $E=F$；反之显然。
+    - 【依据】第 5、6 步。
+
+### <a id="f-32"></a>F-32 极小多项式
+<!-- gen:start -->
+<details><summary>被引用于 43 处</summary>
+
+**基础事实**：[F-33 第 3 步](#f-33-3) · [F-33 第 4 步](#f-33-4) · [F-35 第 4 步](#f-35-4)
+
+**hw08 Diff**：[G-44 卡 第 5 步](batches/hw08-diff.md#g-44-5) · [G-44 卡 第 9 步](batches/hw08-diff.md#g-44-9) · [G-44 卡 第 10 步](batches/hw08-diff.md#g-44-10) · [G-44 卡 第 12 步](batches/hw08-diff.md#g-44-12) · [G-45 卡 第 5 步](batches/hw08-diff.md#g-45-5) · [G-46 卡 第 1 步](batches/hw08-diff.md#g-46-1) · [G-46 卡 第 2 步](batches/hw08-diff.md#g-46-2) · [G-46 卡 第 4 步](batches/hw08-diff.md#g-46-4) · [G-47 卡 第 3 步](batches/hw08-diff.md#g-47-3) · [G-47 卡 第 4 步](batches/hw08-diff.md#g-47-4) · [G-47 卡 第 7 步](batches/hw08-diff.md#g-47-7) · [G-47 卡 第 8 步](batches/hw08-diff.md#g-47-8) · [G-47 卡 第 14 步](batches/hw08-diff.md#g-47-14) · [G-48 卡 第 4 步](batches/hw08-diff.md#g-48-4) · [G-48 卡 第 7 步](batches/hw08-diff.md#g-48-7) · [G-48 卡 第 10 步](batches/hw08-diff.md#g-48-10) · [专题 L](batches/hw08-diff.md#topic-l)
+
+**hw08 逐步**：[(4) 第 1 步](batches/hw08-stepwise.md#p-4-1) · [(4) 第 9 步](batches/hw08-stepwise.md#p-4-9) · [(4) 第 12 步](batches/hw08-stepwise.md#p-4-12) · [(4) 第 13 步](batches/hw08-stepwise.md#p-4-13) · [(4) 第 15 步](batches/hw08-stepwise.md#p-4-15) · [(4) 第 17 步](batches/hw08-stepwise.md#p-4-17) · [(S1) 第 1 步](batches/hw08-stepwise.md#p-s1-1) · [(S1) 第 6 步](batches/hw08-stepwise.md#p-s1-6) · [(S2) 第 2 步](batches/hw08-stepwise.md#p-s2-2) · [(S2) 第 5 步](batches/hw08-stepwise.md#p-s2-5) · [(S3) 第 1 步](batches/hw08-stepwise.md#p-s3-1) · [(S4) 第 1 步](batches/hw08-stepwise.md#p-s4-1) · [(S4) 第 8 步](batches/hw08-stepwise.md#p-s4-8) · [(S4) 第 9 步](batches/hw08-stepwise.md#p-s4-9) · [(S5) 第 2 步](batches/hw08-stepwise.md#p-s5-2) · [(S5) 第 4 步](batches/hw08-stepwise.md#p-s5-4) · [(S6) 第 1 步](batches/hw08-stepwise.md#p-s6-1) · [(S6) 第 6 步](batches/hw08-stepwise.md#p-s6-6) · [(S7) 第 6 步](batches/hw08-stepwise.md#p-s7-6) · [(S8) 第 2 步](batches/hw08-stepwise.md#p-s8-2) · [(S8) 第 8 步](batches/hw08-stepwise.md#p-s8-8) · [(S9) 第 2 步](batches/hw08-stepwise.md#p-s9-2) · [(S9) 第 8 步](batches/hw08-stepwise.md#p-s9-8)
+
+</details>
+<!-- gen:end -->
+
+
+**命题：** 设 $u\in F$ 在 $K$ 上代数。(i) 以 $u$ 为根的首一多项式中，次数最小者存在且唯一，记为 $p$（$u$ 在 $K$ 上的极小多项式），且 $\deg p\ge1$。(ii) 对 $f\in K[x]$：$f(u)=0\iff p\mid f$。(iii) $p$ 在 $K$ 上不可约。(iv) 若 $f\in K[x]$ 首一、不可约且 $f(u)=0$，则 $f=p$。(v) 若 $f\in K[x]$ 首一、$f(u)=0$ 且 $\deg f=\deg p$，则 $f=p$。
+
+**证明：**
+1. 有非零 $f\in K[x]$ 使 $f(u)=0$，除以首项系数得到以 $u$ 为根的首一多项式。在这些首一多项式中取次数最小的一个 $p$。次数为 0 的首一多项式是常数 $1$，而 $1\neq0$，所以 $\deg p\ge1$。
+    - 【依据】代数元的定义；代入保持运算（$(cf)(u)=cf(u)$）；自然数的最小数原理。
+2. 若 $p,p'$ 都是次数最小的首一多项式，则 $p-p'$ 以 $u$ 为根，且为零或次数小于 $\deg p$；若它非零，除以首项系数就得到次数更小的、以 $u$ 为根的首一多项式，矛盾。所以 $p=p'$。(i) 得证。
+    - 【依据】两个同次首一多项式之差的首项抵消；代入保持运算；第 1 步的最小性。
+3. 若 $p\mid f$，写 $f=qp$，则 $f(u)=q(u)p(u)=0$。反之若 $f(u)=0$，写 $f=qp+r$（$r=0$ 或 $\deg r<\deg p$），则 $r(u)=f(u)-q(u)p(u)=0$；若 $r\neq0$，除以首项系数与最小性矛盾。所以 $r=0$，$p\mid f$。(ii) 得证。
+    - 【依据】代入保持运算；带余除法（§0）；第 1 步。
+4. 若 $p=gh$，$\deg g,\deg h<\deg p$，则 $g(u)h(u)=p(u)=0$，所以 $g(u)=0$ 或 $h(u)=0$。而 $g,h$ 都非零、次数都小于 $\deg p$，除以首项系数与最小性矛盾。所以 $p$ 不可约。(iii) 得证。
+    - 【依据】代入保持运算；域无零因子；第 1 步；不可约的定义（$\deg p\ge1$ 已由第 1 步给出）。
+5. 设 $f$ 首一、不可约且 $f(u)=0$。由第 3 步 $p\mid f$，写 $f=pq$。若 $\deg q\ge1$，则 $\deg p,\deg q<\deg f$，$f$ 可约，矛盾；所以 $q$ 是非零常数，比较首项系数（$f$、$p$ 都首一）得 $q=1$，$f=p$。(iv) 得证。
+    - 【依据】第 1、3 步；次数公式；不可约的定义。
+6. 设 $f$ 首一、$f(u)=0$、$\deg f=\deg p$。由第 3 步 $f=pq$，$\deg q=0$，比较首项系数得 $q=1$。(v) 得证。
+    - 【依据】第 3 步；次数公式。
+
+### <a id="f-33"></a>F-33 单代数扩张：$K(u)=K[u]$，次数等于极小多项式的次数
+<!-- gen:start -->
+<details><summary>被引用于 56 处</summary>
+
+**基础事实**：[F-35 第 4 步](#f-35-4)
+
+**hw08 Diff**：[G-44 卡 第 2 步](batches/hw08-diff.md#g-44-2) · [G-44 卡 第 5 步](batches/hw08-diff.md#g-44-5) · [G-44 卡 第 9 步](batches/hw08-diff.md#g-44-9) · [G-44 卡 第 10 步](batches/hw08-diff.md#g-44-10) · [G-44 卡 第 12 步](batches/hw08-diff.md#g-44-12) · [G-44 卡 第 13 步](batches/hw08-diff.md#g-44-13) · [G-44 卡](batches/hw08-diff.md#g-44) · [G-45 卡 第 4 步](batches/hw08-diff.md#g-45-4) · [G-45 卡 第 5 步](batches/hw08-diff.md#g-45-5) · [G-46 卡 第 2 步](batches/hw08-diff.md#g-46-2) · [G-46 卡 第 4 步](batches/hw08-diff.md#g-46-4) · [G-46 卡 第 7 步](batches/hw08-diff.md#g-46-7) · [G-46 卡 第 8 步](batches/hw08-diff.md#g-46-8) · [G-47 卡 第 2 步](batches/hw08-diff.md#g-47-2) · [G-47 卡 第 3 步](batches/hw08-diff.md#g-47-3) · [G-47 卡 第 4 步](batches/hw08-diff.md#g-47-4) · [G-47 卡 第 13 步](batches/hw08-diff.md#g-47-13) · [G-48 卡 第 4 步](batches/hw08-diff.md#g-48-4) · [G-48 卡 第 5 步](batches/hw08-diff.md#g-48-5) · [G-48 卡 第 7 步](batches/hw08-diff.md#g-48-7) · [G-48 卡 第 10 步](batches/hw08-diff.md#g-48-10) · [G-48 卡](batches/hw08-diff.md#g-48) · [G-49 卡](batches/hw08-diff.md#g-49) · [G-49 卡 第 1 步](batches/hw08-diff.md#g-49-1) · [G-49 卡 第 2 步](batches/hw08-diff.md#g-49-2) · [专题 J](batches/hw08-diff.md#topic-j) · [专题 K](batches/hw08-diff.md#topic-k) · [专题 M](batches/hw08-diff.md#topic-m)
+
+**hw08 逐步**：[(1) 第 4 步](batches/hw08-stepwise.md#p-1-4) · [(4) 第 1 步](batches/hw08-stepwise.md#p-4-1) · [(4) 第 9 步](batches/hw08-stepwise.md#p-4-9) · [(4) 第 12 步](batches/hw08-stepwise.md#p-4-12) · [(4) 第 13 步](batches/hw08-stepwise.md#p-4-13) · [(4) 第 17 步](batches/hw08-stepwise.md#p-4-17) · [(5) 第 5 步](batches/hw08-stepwise.md#p-5-5) · [(5) 第 6 步](batches/hw08-stepwise.md#p-5-6) · [(S1) 第 1 步](batches/hw08-stepwise.md#p-s1-1) · [(S1) 第 2 步](batches/hw08-stepwise.md#p-s1-2) · [(S1) 第 6 步](batches/hw08-stepwise.md#p-s1-6) · [(S2) 第 2 步](batches/hw08-stepwise.md#p-s2-2) · [(S2) 第 3 步](batches/hw08-stepwise.md#p-s2-3) · [(S2) 第 5 步](batches/hw08-stepwise.md#p-s2-5) · [(S3) 第 1 步](batches/hw08-stepwise.md#p-s3-1) · [(S4) 第 1 步](batches/hw08-stepwise.md#p-s4-1) · [(S4) 第 8 步](batches/hw08-stepwise.md#p-s4-8) · [(S4) 第 9 步](batches/hw08-stepwise.md#p-s4-9) · [(S5) 第 4 步](batches/hw08-stepwise.md#p-s5-4) · [(S6) 第 1 步](batches/hw08-stepwise.md#p-s6-1) · [(S6) 第 6 步](batches/hw08-stepwise.md#p-s6-6) · [(S7) 第 6 步](batches/hw08-stepwise.md#p-s7-6) · [(S8) 第 2 步](batches/hw08-stepwise.md#p-s8-2) · [(S9) 第 2 步](batches/hw08-stepwise.md#p-s9-2) · [(S9) 第 8 步](batches/hw08-stepwise.md#p-s9-8) · [(S10) 第 1 步](batches/hw08-stepwise.md#p-s10-1) · [(S10) 第 2 步](batches/hw08-stepwise.md#p-s10-2)
+
+</details>
+<!-- gen:end -->
+
+
+**命题：** 设 $u\in F$ 在 $K$ 上代数，极小多项式 $p$ 的次数为 $n$。(i) $1,u,\dots,u^{n-1}$ 是 $K[u]$ 的 $K$-基。(ii) $K[u]$ 是域，$K(u)=K[u]$；对非零元 $f(u)$，取 $a,b\in K[x]$ 使 $af+bp=1$，则 $f(u)^{-1}=a(u)$。(iii) $[K(u):K]=n=\deg p$。(iv) 对 $F$ 中任一元素 $u$：$u$ 在 $K$ 上代数 $\iff$ $[K(u):K]$ 有限；若 $[F:K]$ 有限，则 $F$ 中每个元素都在 $K$ 上代数，且次数不超过 $[F:K]$。
+
+**证明：**
+1. <a id="f-33-1"></a>$K[u]$ 对加法、乘法封闭，含 $K$ 与 $u$，是 $F$ 的子环；它含于 $K(u)$。
+    - 【依据】代入保持运算（$f(u)+g(u)=(f+g)(u)$，$f(u)g(u)=(fg)(u)$）；[F-30(i)](#f-30)（$K(u)$ 是含 $K$ 与 $u$ 的子域，对加法与乘法封闭）。
+2. 任取 $f(u)\in K[u]$，写 $f=qp+r$（$r=0$ 或 $\deg r<n$），则 $f(u)=r(u)$ 是 $1,u,\dots,u^{n-1}$ 的 $K$-线性组合。
+    - 【依据】带余除法；$p(u)=0$；代入保持运算。
+3. <a id="f-33-3"></a>若 $\sum_{i<n}c_iu^i=0$ 且 $c_i$ 不全为零，则 $\sum_{i<n}c_ix^i$ 是次数小于 $n$ 的非零多项式，以 $u$ 为根，于是被 $p$ 整除，与次数公式矛盾。所以 $1,u,\dots,u^{n-1}$ 线性无关；结合第 2 步得 (i)。
+    - 【依据】[F-32(ii)](#f-32)（$f(u)=0\iff p\mid f$）；次数公式（$p$ 的非零倍式的次数至少为 $n$）。
+4. <a id="f-33-4"></a>设 $\beta=f(u)\neq0$。则 $p\nmid f$。$\gcd(p,f)$ 是 $p$ 的首一因子，而 $p$ 不可约，所以 $\gcd(p,f)$ 只能是 $1$ 或 $p$；后者整除 $f$，不可能。所以 $\gcd(p,f)=1$，有 $a,b\in K[x]$ 使 $af+bp=1$，代入 $u$ 得 $a(u)f(u)=1$，$\beta^{-1}=a(u)\in K[u]$。
+    - 【依据】[F-32(ii)(iii)](#f-32)；不可约的定义（$p$ 的首一因子只有 $1$ 与 $p$）；$K[x]$ 中的 Bézout（§0）；代入保持运算。
+5. <a id="f-33-5"></a>所以 $K[u]$ 是含 $K$ 与 $u$ 的子域，$K(u)\subseteq K[u]$；结合第 1 步得 $K(u)=K[u]$。由 (i) 得 $[K(u):K]=n$。(ii)(iii) 得证。
+    - 【依据】第 1、3、4 步；[F-30(i)](#f-30)（$K(u)$ 含于每个包含 $K$ 与 $u$ 的子域）。
+6. (iv)（⇒）由 (iii)。（⇐）若 $[K(u):K]=m$ 有限，则 $1,u,\dots,u^m$ 这 $m+1$ 个向量线性相关：有不全为零的 $c_i\in K$ 使 $\sum c_iu^i=0$，即 $u$ 是非零多项式 $\sum c_ix^i$ 的根，所以 $u$ 代数。
+    - 【依据】第 5 步；§0 线性代数（$m$ 维空间中任意 $m+1$ 个向量线性相关）；代数元的定义。
+7. 若 $[F:K]=N$ 有限，则对每个 $u\in F$，$K(u)$ 是 $F$ 的 $K$-子空间，$[K(u):K]\le N$；由第 6 步，$u$ 代数，次数不超过 $N$。
+    - 【依据】§0 线性代数（子空间的维数不超过全空间的维数）；第 6 步。
+
+### <a id="f-34"></a>F-34 超越元生成的域
+<!-- gen:start -->
+<details><summary>被引用于 12 处</summary>
+
+**hw08 Diff**：[拆解表 (S9)](batches/hw08-diff.md#tbl-s9) · [G-48 卡 第 1 步](batches/hw08-diff.md#g-48-1) · [G-48 卡 第 7 步](batches/hw08-diff.md#g-48-7) · [G-48 卡 第 8 步](batches/hw08-diff.md#g-48-8) · [G-48 卡 第 9 步](batches/hw08-diff.md#g-48-9) · [G-49 卡 第 6 步](batches/hw08-diff.md#g-49-6) · [专题 K](batches/hw08-diff.md#topic-k) · [专题 M](batches/hw08-diff.md#topic-m)
+
+**hw08 逐步**：[(5) 第 1 步](batches/hw08-stepwise.md#p-5-1) · [(S9) 第 1 步](batches/hw08-stepwise.md#p-s9-1) · [(S9) 第 3 步](batches/hw08-stepwise.md#p-s9-3) · [(S9) 第 5 步](batches/hw08-stepwise.md#p-s9-5)
+
+</details>
+<!-- gen:end -->
+
+
+**命题：** 设 $u\in F$ 在 $K$ 上超越。(i) 若 $f\in K[x]$ 且 $f(u)=0$，则 $f=0$；所以 $g\neq0$ 时 $g(u)\neq0$。(ii) $K(u)=\{f(u)/g(u):f,g\in K[x],\ g\neq0\}$。(iii) 对每个 $N$，$1,u,\dots,u^N$ 在 $K$ 上线性无关，所以 $[K(u):K]=\infty$。(iv) 若 $h\in K[x]$，$\deg h\ge1$，则 $h(u)$ 也在 $K$ 上超越；特别地，$u^n$（$n\ge1$）、$u+c$（$c\in K$）在 $K$ 上超越。
+
+**证明：**
+1. 若 $f\neq0$ 且 $f(u)=0$，则 $u$ 代数，矛盾。所以 $f(u)=0$ ⇒ $f=0$。(i) 得证。
+    - 【依据】代数元、超越元的定义。
+2. <a id="f-34-2"></a>记 $R=\{f(u)/g(u):g\neq0\}$（由第 1 步分母非零）。$R$ 含 $K$（取 $g=1$，$f$ 为常数）与 $u$；由 $\frac{f(u)}{g(u)}\pm\frac{f'(u)}{g'(u)}=\frac{(fg'\pm f'g)(u)}{(gg')(u)}$、$\frac{f(u)}{g(u)}\cdot\frac{f'(u)}{g'(u)}=\frac{(ff')(u)}{(gg')(u)}$，且 $gg'\neq0$，$R$ 对加、减、乘封闭；若 $f'(u)/g'(u)\neq0$，则 $f'\neq0$，它的逆 $g'(u)/f'(u)\in R$。所以 $R$ 是含 $K$ 与 $u$ 的子域，$K(u)\subseteq R$。
+    - 【依据】第 1 步；代入保持运算；$K[x]$ 无零因子（§0）；子域的定义；[F-30(i)](#f-30)。
+3. <a id="f-34-3"></a>反之，$K(u)$ 含 $K$ 与 $u$，对加、乘、求逆封闭，所以含每个 $f(u)$ 与每个 $g(u)^{-1}$（$g\neq0$），从而 $R\subseteq K(u)$。(ii) 得证。
+    - 【依据】[F-30(i)](#f-30)；子域的定义；第 1 步。
+4. 若 $\sum_{i\le N}c_iu^i=0$（$c_i\in K$），则 $\sum c_ix^i$ 以 $u$ 为根，由第 1 步它是零多项式，所有 $c_i=0$。所以 $1,u,\dots,u^N$ 线性无关。若 $[K(u):K]=m$ 有限，取 $N=m$ 得到 $m+1$ 个线性无关的向量，矛盾。(iii) 得证。
+    - 【依据】第 1 步；系数比较（§0）；§0 线性代数（线性无关的向量个数不超过维数）。
+5. 设 $q\in K[y]$ 非零且 $q(h(u))=0$。记 $d=\deg q$，$e=\deg h\ge1$，则 $q(h(x))\in K[x]$ 的次数为 $de$，首项系数为 $q$ 的首项系数乘以 $h$ 的首项系数的 $d$ 次方，非零（$d=0$ 时 $q(h(x))$ 是非零常数）。所以 $q(h(x))$ 是以 $u$ 为根的非零多项式，与第 1 步矛盾。(iv) 得证。
+    - 【依据】次数公式（$h^k$ 的次数为 $ke$，首项系数为 $h$ 的首项系数的 $k$ 次方）；代入保持运算（$q(h(x))$ 在 $u$ 处的值为 $q(h(u))$）；第 1 步。
+
+### <a id="f-35"></a>F-35 次数为 2、3 的多项式；二次扩张
+<!-- gen:start -->
+<details><summary>被引用于 8 处</summary>
+
+**hw08 Diff**：[G-46 卡](batches/hw08-diff.md#g-46) · [G-46 卡 第 4 步](batches/hw08-diff.md#g-46-4) · [G-46 卡 第 5 步](batches/hw08-diff.md#g-46-5) · [专题 J](batches/hw08-diff.md#topic-j) · [专题 L](batches/hw08-diff.md#topic-l)
+
+**hw08 逐步**：[(4) 第 2 步](batches/hw08-stepwise.md#p-4-2) · [(S4) 第 4 步](batches/hw08-stepwise.md#p-s4-4) · [(S8) 第 8 步](batches/hw08-stepwise.md#p-s8-8)
+
+</details>
+<!-- gen:end -->
+
+
+**命题：** (i) 设 $f\in K[x]$，$\deg f\in\{2,3\}$。则 $f$ 在 $K$ 上不可约 $\iff$ $f$ 在 $K$ 中没有根。(ii) 设 $E\subseteq F$ 是域，$\alpha\in F$，$\alpha\notin E$，$\alpha^2\in E$。则 $x^2-\alpha^2$ 是 $\alpha$ 在 $E$ 上的极小多项式，$[E(\alpha):E]=2$。
+
+**证明：**
+1. 若 $f$ 有根 $a\in K$，则 $f=(x-a)q$，$\deg q=\deg f-1\ge1$，两个因子的次数都小于 $\deg f$，所以 $f$ 可约。
+    - 【依据】因式定理；次数公式。
+2. 若 $f=gh$，$\deg g,\deg h<\deg f$，则 $\deg g,\deg h\ge1$ 且 $\deg g+\deg h=\deg f\le3$，所以其中一个（不妨设为 $g$）的次数为 1。写 $g=cx+d$（$c\neq0$），则 $-d/c\in K$ 是 $g$ 的根，从而是 $f$ 的根。结合第 1 步得 (i)。
+    - 【依据】次数公式；代入保持运算（$f(a)=g(a)h(a)$）。
+3. $\alpha$ 是 $x^2-\alpha^2\in E[x]$ 的根。在 $F$ 中 $x^2-\alpha^2=(x-\alpha)(x+\alpha)$，所以它在 $F$ 中的根只有 $\pm\alpha$；二者都不在 $E$ 中（若 $-\alpha\in E$，则 $\alpha\in E$）。所以 $x^2-\alpha^2$ 在 $E$ 中没有根。
+    - 【依据】直接计算；域无零因子（$(c-\alpha)(c+\alpha)=0\Rightarrow c=\pm\alpha$）；子域对取负封闭。
+4. <a id="f-35-4"></a>由 (i)，$x^2-\alpha^2$ 在 $E$ 上不可约；它首一且以 $\alpha$ 为根，所以是 $\alpha$ 在 $E$ 上的极小多项式，$[E(\alpha):E]=2$。(ii) 得证。
+    - 【依据】第 2、3 步；[F-32(iv)](#f-32)（首一、不可约、以 $\alpha$ 为根 ⇒ 极小多项式）；[F-33(iii)](#f-33)（扩张次数等于极小多项式的次数）。
+
+### <a id="f-36"></a>F-36 线性代换保持不可约性
+<!-- gen:start -->
+<details><summary>被引用于 10 处</summary>
+
+**hw08 Diff**：[拆解表 (S7)](batches/hw08-diff.md#tbl-s7) · [G-46 卡](batches/hw08-diff.md#g-46) · [G-46 卡 第 7 步](batches/hw08-diff.md#g-46-7) · [G-46 卡 第 8 步](batches/hw08-diff.md#g-46-8) · [G-47 卡 第 5 步](batches/hw08-diff.md#g-47-5) · [专题 L](batches/hw08-diff.md#topic-l)
+
+**hw08 逐步**：[(4) 第 14 步](batches/hw08-stepwise.md#p-4-14) · [(S7) 第 3 步](batches/hw08-stepwise.md#p-s7-3) · [(S7) 第 5 步](batches/hw08-stepwise.md#p-s7-5) · [(S8) 第 1 步](batches/hw08-stepwise.md#p-s8-1)
+
+</details>
+<!-- gen:end -->
+
+
+**命题：** 设 $a,c\in K$，$a\neq0$，令 $\sigma:K[x]\to K[x]$，$\sigma(f)(x)=f(ax+c)$。(i) $\sigma$ 保持加法与乘法，把常数映成自身，保持次数（$\sigma(f)$ 的首项系数为 $f$ 的首项系数乘 $a^{\deg f}$），且是双射，逆映射为 $\tau(f)(x)=f\big(a^{-1}(x-c)\big)$；特别地 $g\mid f\Rightarrow\sigma(g)\mid\sigma(f)$。(ii) $f$ 在 $K$ 上不可约 $\iff$ $\sigma(f)$ 在 $K$ 上不可约。常用特例：$f(x)\mapsto f(x+1)$（配合 Eisenstein 判别法），$f(x)\mapsto f(-x)$。
+
+**证明：**
+1. $\sigma$ 就是把 $x$ 代成 $ax+c\in K[x]$，所以保持加法与乘法，并把常数映成自身；若 $f=gq$，则 $\sigma(f)=\sigma(g)\sigma(q)$。
+    - 【依据】代入保持运算（§0，取 $R=K[x]$，$r=ax+c$）。
+2. 若 $f=\sum_{k\le n}b_kx^k$，$b_n\neq0$，则 $\sigma(f)=\sum_kb_k(ax+c)^k$，其中 $(ax+c)^k$ 的次数为 $k$、首项系数为 $a^k$，所以 $\sigma(f)$ 的次数为 $n$，首项系数为 $b_na^n\neq0$。
+    - 【依据】次数公式；$a\neq0$，域无零因子。
+3. $\tau$ 同样保持运算、把常数映成自身。$\tau\sigma$ 把 $x$ 映成 $\tau(ax+c)=a\cdot a^{-1}(x-c)+c=x$，$\sigma\tau$ 把 $x$ 映成 $a^{-1}\big((ax+c)-c\big)=x$；保持运算且固定常数与 $x$ 的映射把 $\sum b_kx^k$ 映成自身，所以 $\tau\sigma$ 与 $\sigma\tau$ 都是恒等映射，$\sigma$ 是双射。(i) 得证。
+    - 【依据】第 1 步（对 $\tau$ 同理）；直接计算。
+4. 若 $f$ 可约：$f=gh$，$\deg g,\deg h<\deg f$，则 $\sigma(f)=\sigma(g)\sigma(h)$，两个因子的次数与 $g,h$ 相同，所以 $\sigma(f)$ 可约。若 $\sigma(f)$ 可约，对 $\tau$ 同样论证得 $f=\tau(\sigma(f))$ 可约。又 $\deg\sigma(f)=\deg f$，"次数 $\ge1$"也保持。(ii) 得证。
+    - 【依据】第 1–3 步；不可约的定义。
 
 ---
 
