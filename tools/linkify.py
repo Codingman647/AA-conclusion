@@ -8,6 +8,12 @@
 生成的内容：
 - 锚点 <a id="..."></a>：放在标题行开头（含"专题小结"与"专题 X"标题）、被引用的步骤开头、拆解表行首列、附录段落开头、索引条目开头。
 - 引用链接：[F-22](../foundations.md#f-22)、[G-25(1)](#g-25)、[题 (5)](hw05-stepwise.md#p-5) 等。
+  明确指向补丁的引用（"G-30 的 v0.5 补丁""G-05（v0.5 补丁…）""本批 G-30 补丁"，或该引理只有一个补丁时的
+  "G-xx 补丁"）链接到对应的补丁卡 patch-g-xx。
+- 编号位数不限（G-100、F-100 也能识别），编号右侧必须是非数字。
+
+只有生成器自己的锚点命名空间（f-/g-/patch-g-/p-/app-/tbl-/topic(s)/breakdown/skip/appendix/
+supplement/pool/patch-pool）会被剥离；其他手写的 <a id="..."></a> 原样保留。
 - <!-- gen:start --> ... <!-- gen:end --> 块：放在标题行下方，含"↑ 索引"链接与可折叠的"被引用于"列表。
 - lemma-library.md 每个条目下的"*位置*"与"*被引用于*"子条目。
 """
@@ -38,11 +44,11 @@ def batch_order():
     lib = strip(read(LIB))
     lib = lib[lib.find('## 版本记录'):]
     order = []
-    for m in re.finditer(r'batches/(hw\d\d)-diff\.md', lib):
+    for m in re.finditer(r'batches/(hw\d{2,})-diff\.md', lib):
         if m.group(1) not in order:
             order.append(m.group(1))
     for name in sorted(os.listdir(os.path.join(ROOT, 'batches'))):
-        m = re.match(r'(hw\d\d)-diff\.md$', name)
+        m = re.match(r'(hw\d{2,})-diff\.md$', name)
         if m and m.group(1) not in order:
             order.append(m.group(1))
     return order
@@ -69,8 +75,11 @@ def relpath(src, dst):
 
 GEN_BLOCK = re.compile(r'<!-- gen:start -->\n.*?<!-- gen:end -->\n\n', re.S)
 LIB_SUB = re.compile(r'^  - \*(?:位置|被引用于)\*.*\n', re.M)
-ANCHOR = re.compile(r'<a id="[^"]*"></a>')
-REF_TEXT = r'(?:[FG]-\d\d(?:\([0-9a-z]+\))*|题 \((?:S?\d+|[a-z])\)(?:\([a-z]\))*|\((?:S?\d+)\)(?:\([a-z]\))*|补充题 S\d+|S\d+|hw\d\d \(S?\d+\)|附录题 \d+)'
+# 只剥离生成器自己的锚点命名空间（E.4），手写的其他锚点原样保留
+GEN_ID = (r'(?:(?:patch-)?[fg]-\d+(?:-\d+)?|p-[a-z0-9]+(?:-\d+)?|app-[a-z0-9]+|tbl-[a-z0-9]+'
+          r'|topics|topic-[a-z]|breakdown|skip|appendix|supplement|pool|patch-pool)')
+ANCHOR = re.compile(r'<a id="' + GEN_ID + r'"></a>')
+REF_TEXT = r'(?:[FG]-\d{2,}(?:\([0-9a-z]+\))*|题 \((?:S?\d+|[a-z])\)(?:\([a-z]\))*|\((?:S?\d+)\)(?:\([a-z]\))*|补充题 S\d+|S\d+|hw\d{2,} \(S?\d+\)|附录题 \d+)'
 GEN_LINK = re.compile(r'\[(' + REF_TEXT + r')\]\(([\w./-]*\.md)?#[a-z0-9-]+\)')
 
 
@@ -109,18 +118,28 @@ def segments(line):
     return out
 
 
-RE_FG = re.compile(r'(?<![\w-])([FG])-(\d\d)((?:\([0-9a-z]+\))*)')
+RE_FG = re.compile(r'(?<![\w-])([FG])-(\d{2,})(?!\d)((?:\([0-9a-z]+\))*)')
+# 紧跟在 G 编号后面的补丁说明："的 v0.5 补丁"、"（v0.5 补丁"、" 补丁"、"（补丁"
+RE_PATCH_AFTER = re.compile(r'\s*(?:的\s*(v0\.\d+(?:\.\d+)?)\s*补丁|（(v0\.\d+(?:\.\d+)?)\s*补丁|（?(补丁))')
 RE_PROB = re.compile(r'题 ((?:\((?:S?\d+|[a-z])\))+)')
 RE_SUPP = re.compile(r'补充题 (S\d+)((?:、S\d+)*)')
-RE_HW = re.compile(r'(hw\d\d) \((S?\d+)\)')
+RE_HW = re.compile(r'(hw\d{2,}) \((S?\d+)\)')
 RE_APP = re.compile(r'附录题 (\d+)')
 
 
 def find_refs(text):
-    """返回 [(start, end, kind, payload)]，kind ∈ F/G/prob/hw/app。"""
+    """返回 [(start, end, kind, payload, patch)]，kind ∈ F/G/prob/hw/app。
+
+    patch 只对 G 有意义：None（普通引用）、'' （"G-xx 补丁"，未写版本）或版本号如 'v0.5'。
+    """
     refs = []
     for m in RE_FG.finditer(text):
-        refs.append((m.start(), m.end(), m.group(1), m.group(2)))
+        patch = None
+        if m.group(1) == 'G':
+            pm = RE_PATCH_AFTER.match(text, m.end())
+            if pm:
+                patch = pm.group(1) or pm.group(2) or ''
+        refs.append((m.start(), m.end(), m.group(1), m.group(2), patch))
     for m in RE_PROB.finditer(text):
         # "题 (8)(a)(b)" 是一题的子问，链接到 (8)；"题 (4)(5)" 是两题，各自链接
         base = m.start(1)
@@ -129,22 +148,22 @@ def find_refs(text):
             gs, ge = base + g.start(), base + g.end()
             if re.fullmatch(r'S?\d+', g.group(1)):
                 if cur:
-                    refs.append((cur[0], cur[1], 'prob', cur[2]))
+                    refs.append((cur[0], cur[1], 'prob', cur[2], None))
                 cur = [m.start() if cur is None else gs, ge, g.group(1)]
             elif cur:
                 cur[1] = ge
         if cur:
-            refs.append((cur[0], cur[1], 'prob', cur[2]))
+            refs.append((cur[0], cur[1], 'prob', cur[2], None))
     for m in RE_SUPP.finditer(text):
-        refs.append((m.start(), m.start() + len('补充题 ') + len(m.group(1)), 'prob', m.group(1)))
+        refs.append((m.start(), m.start() + len('补充题 ') + len(m.group(1)), 'prob', m.group(1), None))
         p = m.start() + len('补充题 ') + len(m.group(1))
         for extra in re.findall(r'、(S\d+)', m.group(2)):
-            refs.append((p + 1, p + 1 + len(extra), 'prob', extra))
+            refs.append((p + 1, p + 1 + len(extra), 'prob', extra, None))
             p += 1 + len(extra)
     for m in RE_HW.finditer(text):
-        refs.append((m.start(), m.end(), 'hw', (m.group(1), m.group(2))))
+        refs.append((m.start(), m.end(), 'hw', (m.group(1), m.group(2)), None))
     for m in RE_APP.finditer(text):
-        refs.append((m.start(), m.end(), 'app', m.group(1)))
+        refs.append((m.start(), m.end(), 'app', m.group(1), None))
     refs.sort()
     # 去掉重叠（保留先出现的）
     out = []
@@ -179,7 +198,7 @@ def file_tag(path, order):
         return '基础事实'
     if path == LIB:
         return '索引'
-    m = re.match(r'batches/(hw\d\d)-(diff|stepwise)\.md', path)
+    m = re.match(r'batches/(hw\d{2,})-(diff|stepwise)\.md', path)
     return '%s %s' % (m.group(1), 'Diff' if m.group(2) == 'diff' else '逐步')
 
 
@@ -207,7 +226,7 @@ def scan(path, text):
             h = line.lstrip('#').strip()
             hid = None
             if kind == 'found':
-                m = re.match(r'([FG])-(\d\d)', h)
+                m = re.match(r'([FG])-(\d{2,})(?!\d)', h)
                 if m:
                     hid = '%s-%s' % (m.group(1).lower(), m.group(2))
                     ctx = Ctx(hid, '%s-%s%s' % (m.group(1), m.group(2), '' if m.group(1) == 'F' else ' 逐步版'), (m.group(1), m.group(2)))
@@ -224,7 +243,7 @@ def scan(path, text):
                 elif h.startswith('['):
                     ctx = Ctx(None, h)
             elif kind == 'diff':
-                m = re.match(r'\[(ADD|UPGRADE|PATCH)\] G-(\d\d)', h)
+                m = re.match(r'\[(ADD|UPGRADE|PATCH)\] G-(\d{2,})(?!\d)', h)
                 if m:
                     t, n = m.group(1), m.group(2)
                     hid = ('patch-g-%s' if t == 'PATCH' else 'g-%s') % n
@@ -271,7 +290,7 @@ def scan(path, text):
             continue
         # ---- 索引条目
         if kind == 'lib':
-            m = re.match(r'- \*\*G-(\d\d)', line)
+            m = re.match(r'- \*\*G-(\d{2,})(?!\d)', line)
             if m:
                 lib_entry = m.group(1)
                 flags['lib_entry'] = lib_entry
@@ -333,23 +352,33 @@ def locate(order):
         p = 'batches/%s-diff.md' % b
         if not os.path.exists(os.path.join(ROOT, p)):
             continue
-        for m in re.finditer(r'^### \[(ADD|UPGRADE|PATCH)\] G-(\d\d)', strip(read(p)), re.M):
+        for m in re.finditer(r'^### \[(ADD|UPGRADE|PATCH)\] G-(\d{2,})(?!\d)', strip(read(p)), re.M):
             t, n = m.groups()
             if t == 'PATCH':
                 patches[n].append((p, 'patch-g-' + n, '补丁（%s）' % b))
             else:
                 cards[n].append((p, 'g-' + n, '卡片（%s %s）' % (b, t)))
                 primary[('G', n)] = (p, 'g-' + n)
-    for m in re.finditer(r'^### ([FG])-(\d\d)', strip(read(FOUND)), re.M):
+    for m in re.finditer(r'^### ([FG])-(\d{2,})(?!\d)', strip(read(FOUND)), re.M):
         k, n = m.groups()
         if k == 'F':
             primary[('F', n)] = (FOUND, 'f-' + n)
         else:
             fstep[n] = (FOUND, 'g-' + n, '逐步版')
             primary.setdefault(('G', n), (FOUND, 'g-' + n))
-    for m in re.finditer(r'^- \*\*G-(\d\d)', strip(read(LIB)), re.M):
+    for m in re.finditer(r'^- \*\*G-(\d{2,})(?!\d)', strip(read(LIB)), re.M):
         primary.setdefault(('G', m.group(1)), (LIB, 'g-' + m.group(1)))
     return primary, cards, patches, fstep
+
+
+def version_batches():
+    """版本记录中"- **v0.5**（……`batches/hw02-diff.md`）"给出的版本号 → 批次。"""
+    lib = strip(read(LIB))
+    lib = lib[lib.find('## 版本记录'):]
+    out = {}
+    for m in re.finditer(r'^- \*\*(v\d+(?:\.\d+)+)\*\*.*?batches/(hw\d{2,})-diff\.md', lib, re.M):
+        out.setdefault(m.group(1), m.group(2))
+    return out
 
 
 # ---------------------------------------------------------------- 生成
@@ -360,18 +389,37 @@ def build(order):
     texts = {f: strip(read(f)) for f in files}
     scans = {f: scan(f, texts[f]) for f in files}
     primary, cards, patches, fstep = locate(order)
+    vbatch = version_batches()
 
     def batch_of(path):
-        m = re.match(r'batches/(hw\d\d)-', path)
+        m = re.match(r'batches/(hw\d{2,})-', path)
         return m.group(1) if m else None
 
-    def target_of(src, kind, payload, snap):
+    def patch_target(src, n, patch):
+        """补丁引用的目标文件；找不到唯一的补丁卡时返回 None（退回主位置）。"""
+        files_ = [p for p, _, _ in patches.get(n, [])]
+        if not files_:
+            return None
+        if patch:   # 写明了版本
+            b = vbatch.get(patch)
+            p = 'batches/%s-diff.md' % b if b else None
+            return p if p in files_ else None
+        b = batch_of(src)  # 未写版本：优先本批的补丁，否则要求只有一个补丁
+        if b and 'batches/%s-diff.md' % b in files_:
+            return 'batches/%s-diff.md' % b
+        return files_[0] if len(files_) == 1 else None
+
+    def target_of(src, kind, payload, snap, patch=None):
         """返回 (目标文件, id, 计入返回列表的键或 None)。"""
         if kind == 'F':
             return FOUND, 'f-' + payload, ('F', payload)
         if kind == 'G':
             if src == LIB:
                 return LIB, 'g-' + payload, ('G', payload)
+            if patch is not None:
+                pf = patch_target(src, payload, patch)
+                if pf:
+                    return pf, 'patch-g-' + payload, ('G', payload)
             f, i = primary.get(('G', payload), (LIB, 'g-' + payload))
             return f, i, ('G', payload)
         if kind == 'prob':
@@ -396,8 +444,8 @@ def build(order):
             for ok, seg in segments(line):
                 if not ok:
                     continue
-                for (_, _, kind, payload) in find_refs(seg):
-                    t = target_of(f, kind, payload, snap)
+                for (_, _, kind, payload, patch) in find_refs(seg):
+                    t = target_of(f, kind, payload, snap, patch)
                     if not t or not t[2] or not snap[0]:
                         continue
                     key = t[2]
@@ -417,8 +465,8 @@ def build(order):
             refs = find_refs(seg)
             pos = 0
             buf = ''
-            for (s, e, kind, payload) in refs:
-                t = target_of(f, kind, payload, snap)
+            for (s, e, kind, payload, patch) in refs:
+                t = target_of(f, kind, payload, snap, patch)
                 buf += seg[pos:s]
                 if t:
                     buf += '[%s](%s#%s)' % (seg[s:e], relpath(f, t[0]), t[1])
@@ -482,7 +530,7 @@ def build(order):
             if flags.get('lib_entry'):
                 # 条目标题中的编号本身不加链接，只在前面放锚点
                 n = flags['lib_entry']
-                m = re.match(r'- \*\*G-\d\d', line)
+                m = re.match(r'- \*\*G-\d{2,}', line)
                 line = '- <a id="g-%s"></a>**G-%s' % (n, n) + linkify_line(f, line[m.end():], snap)
             elif snap is not None and not line.startswith('|---'):
                 line = linkify_line(f, line, snap)
@@ -554,7 +602,7 @@ def check(order):
             if skip or line.startswith('>') or line.startswith('|---'):
                 continue
             plain = re.sub(r'\[[^\]]*\]\([^)]*#[^)]*\)', '', line)
-            plain = re.sub(r'^- (<a id="[^"]*"></a>)?\*\*G-\d\d', '', plain)  # 索引条目标题
+            plain = re.sub(r'^- (<a id="[^"]*"></a>)?\*\*G-\d{2,}', '', plain)  # 索引条目标题
             for okseg, seg in segments(plain):
                 if okseg:
                     for r in find_refs(seg):

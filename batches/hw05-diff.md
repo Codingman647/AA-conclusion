@@ -63,7 +63,7 @@
   - (c)（单群版）若 $G$ 是单群（不要求有限），$H$ 是真子群，则 $\rho$ 是单射，$G$ 同构于 $S_n$ 的子群，从而 $G$ 有限且 $\lvert G\rvert\mid n!$。若 $G$ 还非交换，则 $\rho(G)\le A_n$，$\lvert G\rvert\mid n!/2$。
   - 推论：无限单群没有指数有限的真子群。$A_5$ 没有指数为 2、3、4 的子群（即没有 30、20、15 阶子群）。
   - *v0.2 的 Sylow 版补丁保持不变*：取 $H=N_G(P)$，$n=n_p$，详见 `hw06-diff.md`。
-- **考场触发信号：** "单群 $G$ 有指数为 $n$ 的子群"；"证明无限单群没有指数有限的子群"；"证明某个单群没有某阶子群"；"$\lvert G\rvert\nmid n!$ ⇒ 非单"；"指数有限的子群包含指数有限的正规子群"。
+- **考场触发信号：** "单群 $G$ 有指数为 $n$ 的子群"；"证明无限单群没有指数有限的真子群"；"证明某个单群没有某阶子群"；"$\lvert G\rvert\nmid n!$ ⇒ 非单"；"指数有限的子群包含指数有限的正规子群"。
 - **一句话复现锚点：** 左乘作用于 $G/H$ 给出 $\rho:G\to S_n$，$\ker\rho=\operatorname{core}_G(H)\le H$，$G/\operatorname{core}\hookrightarrow S_n$。$G$ 单且 $H$ 为真子群 ⇒ 核不是 $G$，只能是 $\{e\}$ ⇒ $G\hookrightarrow S_n$。$G$ 非交换且单 ⇒ $\rho(G)\cap A_n$ 在 $\rho(G)$ 中的指数至多为 2，又不能等于 2 ⇒ $\rho(G)\le A_n$。
 
 - **详细证明：**
@@ -130,11 +130,11 @@
 
 - **精确命题：** 设 $G$ 是群，$a\in G$。
   - (i) 设 $H\le G$ 有限（$a$ 不必属于 $H$），则 $\{hah^{-1}:h\in H\}$ 恰有 $[H:C_H(a)]$ 个元素，其中 $C_H(a)=H\cap C_G(a)$。所以这个个数整除 $\lvert H\rvert$。
-  - (ii) $Z(G)\le C_G(a)$。若 $[G:Z(G)]$ 有限（$G$ 可以无限），则 $\lvert\operatorname{cl}(a)\rvert=[G:C_G(a)]\le[G:Z(G)]$；若 $G$ 有限，还有 $\lvert\operatorname{cl}(a)\rvert$ 整除 $[G:Z(G)]$。
-  - (iii) 设 $G$ 有限，$a\notin Z(G)$，$p$ 是 $[G:Z(G)]$ 的最小素因子，则 $\lvert\operatorname{cl}(a)\rvert\le[G:Z(G)]/p\le[G:Z(G)]/2$。
+  - (ii) $Z(G)\le C_G(a)$。若 $[G:Z(G)]$ 有限（$G$ 可以无限），则 $\lvert\operatorname{cl}(a)\rvert=[G:C_G(a)]$ 整除 $[G:Z(G)]$，特别地 $\lvert\operatorname{cl}(a)\rvert\le[G:Z(G)]$。
+  - (iii) 设 $[G:Z(G)]$ 有限（$G$ 可以无限），$a\notin Z(G)$，$p$ 是 $[G:Z(G)]$ 的最小素因子，则 $\lvert\operatorname{cl}(a)\rvert\le[G:Z(G)]/p\le[G:Z(G)]/2$。
   - 推论：$[G:Z(G)]$ 有限的群中，每个共轭类都有限。
 - **考场触发信号：** "形如 $hah^{-1}$ 的元素有多少个"；"共轭类大小的上界或整除关系"；题设给出 $[G:Z(G)]$；"证明每个共轭类都有限"。
-- **一句话复现锚点：** $hah^{-1}=h'ah'^{-1}\iff h^{-1}h'\in C_H(a)$，所以 $h\mapsto hah^{-1}$ 在 $C_H(a)$ 的每个左陪集上取常值，不同陪集上取值不同。$Z\le C$ ⇒ $gZ\mapsto gC$ 是满射。$a\notin Z$ ⇒ $C_G(a)/Z$ 是 $G/Z$ 的非平凡子群，它的阶至少为 $p$。
+- **一句话复现锚点：** $hah^{-1}=h'ah'^{-1}\iff h^{-1}h'\in C_H(a)$，所以 $h\mapsto hah^{-1}$ 在 $C_H(a)$ 的每个左陪集上取常值，不同陪集上取值不同。$Z\le C$ ⇒ $gZ\mapsto gC$ 是满射，且由指数的乘法公式 $[G:Z]=[G:C][C:Z]$（任意群，[F-44](../foundations.md#f-44)）得整除。$a\notin Z$ ⇒ $C_G(a)/Z$ 是 $G/Z$ 的非平凡子群，它的阶至少为 $p$。
 
 - **详细证明：**
 
@@ -153,8 +153,8 @@
         - 【依据】若 $gZ=g'Z$，则 $g^{-1}g'\in Z\subseteq C_G(a)$，所以 $gC_G(a)=g'C_G(a)$（陪集相等的判别）；每个 $gC_G(a)$ 都是 $gZ$ 的像。
     5. <a id="g-31-5"></a>$\lvert\operatorname{cl}(a)\rvert=[G:C_G(a)]\le[G:Z(G)]$。
         - 【依据】[G-28(2)](hw04-diff.md#g-28)（对任意群，轨道与 $G/G_x$ 一一对应）；[F-22](../foundations.md#f-22)（共轭作用的稳定化子为 $C_G(a)$）；第 4 步。
-    6. $G$ 有限时 $[G:Z]=[G:C_G(a)]\,[C_G(a):Z]$，所以 $\lvert\operatorname{cl}(a)\rvert$ 整除 $[G:Z(G)]$。
-        - 【依据】Lagrange（$\lvert G\rvert/\lvert Z\rvert=(\lvert G\rvert/\lvert C\rvert)(\lvert C\rvert/\lvert Z\rvert)$，且 $Z\le C\le G$）。
+    6. <a id="g-31-6"></a>$[G:Z]$ 有限时 $[G:Z]=[G:C_G(a)]\,[C_G(a):Z]$（两个因子都有限），所以 $\lvert\operatorname{cl}(a)\rvert$ 整除 $[G:Z(G)]$。
+        - 【依据】[F-44](../foundations.md#f-44)（$K\le H\le G$ 且 $[G:K]$ 有限 ⇒ $[G:K]=[G:H][H:K]$，对任意群成立），取 $K=Z$，$H=C_G(a)$；第 3、5 步。
 
     **(iii)**
 
@@ -172,7 +172,7 @@
 
 - **隐藏胶水与易错点：**
   - ① $h\mapsto hah^{-1}$ 一般不是单射，所以个数是 $[H:C_H(a)]$，不是 $\lvert H\rvert=m$。$a$ 不必在 $H$ 中，$H$ 只是作用的群。
-  - ② "整除"需要有限性（指数的乘法公式）；无限群中只用满射 $G/Z\to G/C$ 得到"$\le$"。
+  - ② "整除"只需要 $[G:Z(G)]$ 有限，不需要 $G$ 有限：指数的乘法公式 $[G:Z]=[G:C][C:Z]$ 对任意群成立（[F-44](../foundations.md#f-44)）。满射 $G/Z\to G/C$ 只给出较弱的"$\le$"。
   - ③ (iii) 的改进来自 $a$ 本身属于 $C_G(a)\setminus Z(G)$。由此可见，[题 (3)](hw05-stepwise.md#p-3) 的上界 $n$ 在 $n>1$ 时永远取不到：中心元的类长为 1，非中心元的类长至多为 $n/2$。
 - **条件边界与典型反例：**
   - (iii) 的界可以取到：$S_3$ 中 $[G:Z]=6$，$p=2$，$(12)$ 的类长为 $3=6/2$；$D_4$、$Q_8$ 中 $[G:Z]=4$，非中心元的类长都是 $2=4/2$。
@@ -199,7 +199,7 @@
 - **精确命题：** 设 $G$ 传递地作用于 $X$，$N\trianglelefteq G$，记 $\Omega$ 为 $N$-轨道全体。
   - (i) 对 $g\in G$、$x\in X$，$g.(N.x)=N.(g.x)$。所以 $G$ 把 $N$-轨道映成 $N$-轨道，且在 $\Omega$ 上的作用是传递的。
   - (ii) 任意两条 $N$-轨道之间都有双射（由某个 $g$ 给出），所以所有 $N$-轨道一样大；有限时都等于 $[N:N_x]$，其中 $N_x=N\cap G_x$。
-  - (iii) $\lvert\Omega\rvert=[G:NG_x]$；$G$ 有限时 $\lvert\Omega\rvert$ 整除 $[G:N]$，且 $\lvert X\rvert=\lvert\Omega\rvert\cdot\lvert N.x\rvert$。
+  - (iii) $\lvert\Omega\rvert=[G:NG_x]$；$[G:N]$ 有限时（$G$ 可以无限）$\lvert\Omega\rvert$ 整除 $[G:N]$，且 $\lvert X\rvert=\lvert\Omega\rvert\cdot\lvert N.x\rvert$。
   - (iv) 推论：$\lvert X\rvert=p$（素数）时，$N$ 要么平凡作用（$N$ 含于作用的核），要么传递。特别地，若 $G\le S_p$ 传递，$\{e\}\neq N\trianglelefteq G$，则 $N$ 传递。
 - **考场触发信号：** 传递作用与正规子群同时出现；"$N$ 的轨道一样大"或"求 $N$-轨道的个数"；素数个点上的传递置换群；块、非本原作用。
 - **一句话复现锚点：** $g(n.x)=(gng^{-1}).(g.x)\in N.(g.x)$，反方向用 $g^{-1}$。$G$ 传递 ⇒ 对任两条 $N$-轨道 $N.x$、$N.y$，取 $g$ 使 $g.x=y$，则 $g$ 把 $N.x$ 双射到 $N.y$。$\operatorname{Stab}_G(N.x)=\{g:g.x\in N.x\}=NG_x$。
@@ -228,8 +228,8 @@
         - 【依据】第 2 步；轨道划分（两条 $N$-轨道相交即相等）；作用公理。
     7. <a id="g-32-7"></a>$NG_x$ 是子群，$\lvert\Omega\rvert=[G:NG_x]$。
         - 【依据】[F-16](../foundations.md#f-16)（$N$ 正规时 $NG_x$ 是子群）；第 3、6 步；[G-28(2)](hw04-diff.md#g-28)。
-    8. $G$ 有限时，$N\le NG_x\le G$，$[G:N]=[G:NG_x]\,[NG_x:N]$，所以 $\lvert\Omega\rvert$ 整除 $[G:N]$。
-        - 【依据】Lagrange。
+    8. <a id="g-32-8"></a>$[G:N]$ 有限时，$N\le NG_x\le G$，$[G:N]=[G:NG_x]\,[NG_x:N]$，所以 $\lvert\Omega\rvert$ 整除 $[G:N]$。
+        - 【依据】[F-44](../foundations.md#f-44)（$K\le H\le G$ 且 $[G:K]$ 有限 ⇒ $[G:K]=[G:H][H:K]$，对任意群成立）；第 7 步（$\lvert\Omega\rvert=[G:NG_x]$）。
     9. $X$ 是 $\lvert\Omega\rvert$ 条一样大的 $N$-轨道的不交并，所以 $\lvert X\rvert=\lvert\Omega\rvert\cdot\lvert N.x\rvert$。
         - 【依据】轨道划分；第 4 步。
 
@@ -326,7 +326,7 @@
 - **精确命题：** 设 $H,K$ 是群 $G$ 的指数有限的子群（$G$ 可以无限）。
   - (i) $[G:H\cap K]\le[G:H][G:K]$；特别地，$H\cap K$ 的指数也有限。
   - (ii) 等号成立 $\iff G=HK$。
-  - (iii) 若 $G$ 有限，且 $\gcd([G:H],[G:K])=1$，则等号成立，且 $G=HK$。
+  - (iii) 若 $\gcd([G:H],[G:K])=1$（$G$ 可以无限），则等号成立，且 $G=HK$。
   - 推论：有限个指数有限的子群之交，指数仍有限，且 $[G:\bigcap_iH_i]\le\prod_i[G:H_i]$。
 - **考场触发信号：** 求两个子群之交的指数；证明 $G=HK$；两个指数互素；需要说明"有限个有限指数子群之交仍有有限指数"。
 - **一句话复现锚点：** $G$ 对角地作用于 $G/H\times G/K$，$(H,K)$ 的稳定化子为 $H\cap K$，轨道长 $[G:H\cap K]\le\lvert G/H\times G/K\rvert$。轨道是整个集合 $\iff$ 对任意 $a,b$ 有 $g$ 使 $gH=aH$、$gK=bK$ $\iff G=HK$。有限情形另证：$\lvert HK\rvert=\lvert H\rvert\lvert K\rvert/\lvert H\cap K\rvert\le\lvert G\rvert$（[G-08](../foundations.md#g-08)）。
@@ -353,8 +353,8 @@
 
     **(iii)**
 
-    7. $G$ 有限时 $[G:H\cap K]=[G:H][H:H\cap K]=[G:K][K:H\cap K]$，所以 $[G:H]$ 与 $[G:K]$ 都整除 $[G:H\cap K]$。
-        - 【依据】Lagrange。
+    7. <a id="g-34-7"></a>由 (i)，$[G:H\cap K]$ 有限，所以 $[G:H\cap K]=[G:H][H:H\cap K]=[G:K][K:H\cap K]$，$[G:H]$ 与 $[G:K]$ 都整除 $[G:H\cap K]$。
+        - 【依据】第 3 步；[F-44](../foundations.md#f-44)（$K\le H\le G$ 且 $[G:K]$ 有限 ⇒ $[G:K]=[G:H][H:K]$，对任意群成立），分别用于 $H\cap K\le H\le G$ 与 $H\cap K\le K\le G$。
     8. 二者互素，所以 $[G:H][G:K]$ 整除 $[G:H\cap K]$；结合 (i) 得等号，再由 (ii) 得 $G=HK$。
         - 【依据】Euclid 引理（$a\mid c$、$b\mid c$、$\gcd(a,b)=1\Rightarrow ab\mid c$）；第 3 步；第 4–6 步。
 
@@ -371,7 +371,7 @@
 - **隐藏胶水与易错点：**
   - ① $HK$ 一般不是子群，这里只把它当作集合使用（$\lvert HK\rvert$ 公式与 (ii) 都不需要子群性）。$G=HK$ 时它自然是子群。
   - ② (ii) "⇐"中要取 $g=ah$，而不是 $g=a$ 或 $g=b$。
-  - ③ 本卡只对有限群证明 (iii)。
+  - ③ (iii) 对任意群成立：第 7 步用的指数乘法公式只要求 $[G:H\cap K]$ 有限（[F-44](../foundations.md#f-44)），不要求 $G$ 有限。
   - ④ 推论给出 $\operatorname{core}_G(H)$（$H$ 的共轭至多 $n$ 个）的指数 $\le n^n$；[G-02(a)](#g-02) 给出的"整除 $n!$"更精确。
 - **条件边界与典型反例：**
   - 严格不等号，以及删去 (iii) 的"互素"→ $S_3$ 中 $H=\langle(12)\rangle$、$K=\langle(13)\rangle$：$[G:H\cap K]=6<9=[G:H][G:K]$，$HK$ 只有 4 个元素，不等于 $G$；此时 $[G:H]=[G:K]=3$，不互素。
@@ -388,15 +388,15 @@
 
 - **新触发信号：** "利用 Cayley 定理的证明，确定 $G$ 同构于 $S_n$ 的哪个子群"；"正则置换群"。
 - **补充结论：**
-  - 作用称为**正则的**，若它传递且稳定化子平凡；等价地，对任意 $x,y\in X$，恰有一个 $g$ 使 $g.x=y$。
+  - 作用称为**正则的**，若它传递且稳定化子平凡；等价地，$X\neq\varnothing$，且对任意 $x,y\in X$，恰有一个 $g$ 使 $g.x=y$（$X=\varnothing$ 时后一条件真空成立，但空集上的作用没有轨道，不传递）。
   - 左正则作用是正则的；由 [G-28(2)](hw04-diff.md#g-28)，任一正则作用都与左乘作用于 $G$ 自身"一样"。
-  - Cayley 像 $\lambda(G)\le S_{\lvert G\rvert}$ 是正则子群：其中非单位元都没有不动点，且 $\lambda_g$ 是 $\lvert G\rvert/\operatorname{ord}g$ 个 $\operatorname{ord}g$-轮换之积（[F-20](../foundations.md#f-20)）。
+  - Cayley 像 $\lambda(G)\le\operatorname{Sym}(G)$ 是正则子群，其中非单位元都没有不动点；$G$ 有限时 $\lambda(G)\le S_{\lvert G\rvert}$，且 $\lambda_g$ 是 $\lvert G\rvert/\operatorname{ord}g$ 个 $\operatorname{ord}g$-轮换之积（[F-20](../foundations.md#f-20)）。
   - 换一种编号，就等于用 $S_n$ 中某个 $\pi$ 去共轭整个像：$\pi\lambda(G)\pi^{-1}$。所以"同构于 $S_n$ 的哪个子群"的答案只在共轭的意义下确定。
 - **[题 (1)](hw05-stepwise.md#p-1) 实例：** $U_4=\{1,i,-1,-i\}$ 按 $1,i,-1,-i\mapsto1,2,3,4$ 编号，得
   - $\lambda_i=(1234)$，$\lambda_{-1}=(13)(24)$，$\lambda_{-i}=(1432)$；
   - $U_4\cong\langle(1234)\rangle=\{e,(1234),(13)(24),(1432)\}$。
 
-  换编号还可以得到 $\langle(1243)\rangle$ 或 $\langle(1324)\rangle$（$S_4$ 中三个 4 阶循环子群彼此共轭），但得不到 $V_4$，因为 $V_4$ 不循环。
+  换编号得到的是 $\pi\langle(1234)\rangle\pi^{-1}$，它是 $S_4$ 中三个 4 阶循环子群 $\langle(1234)\rangle$、$\langle(1243)\rangle$、$\langle(1324)\rangle$ 之一（三者彼此共轭）；$\pi\in N_{S_4}(\langle(1234)\rangle)$（8 阶）时仍得到 $\langle(1234)\rangle$ 本身。得不到 $V_4$，因为 $V_4$ 不循环。
 - **易漏细节：**
   - ① 题目问"同构于哪个子群"，要写出这个子群的全部元素，并说明它是循环子群。
   - ② 右正则表示 $\rho_g(x)=xg^{-1}$ 也给出正则子群；对交换群 $U_4$，$\rho_g=\lambda_{g^{-1}}$，所以两种表示的像相同。
@@ -467,10 +467,10 @@
 - **来源：** [补充题 S6](hw05-stepwise.md#p-s6)。
 
 ### <a id="patch-pool"></a>[PATCH] 常驻反例池
-- $Q_8$：忠实置换作用至少需要 8 个点（[G-33](#g-33)）；类长 $1,1,2,2,2$，$P(Q_8)=5/8$（[G-29](hw04-diff.md#g-29) 补丁）。
-- $D_4$：$D_4\hookrightarrow S_4$，说明 [G-33(ii)](#g-33) 的条件不能换成"$z$ 在中心里"；$P(D_4)=5/8$（[G-29](hw04-diff.md#g-29) 补丁）。
+- $Q_8$：忠实置换作用至少需要 8 个点（[G-33](#g-33)）；类长 $1,1,2,2,2$，$P(Q_8)=5/8$（[G-29](#patch-g-29) 补丁）。
+- $D_4$：$D_4\hookrightarrow S_4$，说明 [G-33(ii)](#g-33) 的条件不能换成"$z$ 在中心里"；$P(D_4)=5/8$（[G-29](#patch-g-29) 补丁）。
 - $\mathbb Z_6\hookrightarrow S_5$（$g\mapsto(12)(345)$）：忠实作用的每条轨道单独都不忠实（[G-33](#g-33)）。
-- $\mathbb Z_2$：交换单群，$\lambda(\mathbb Z_2)\not\le A_2$（[G-02(c)](#g-02) 的 $A_n$ 加强需要"非交换"；[G-17](hw06-diff.md#g-17) 补丁）。
+- $\mathbb Z_2$：交换单群，$\lambda(\mathbb Z_2)\not\le A_2$（[G-02(c)](#g-02) 的 $A_n$ 加强需要"非交换"；[G-17](#patch-g-17) 补丁）。
 - $\mathbb Z\supset2\mathbb Z$：非单的无限群可以有指数有限的真子群（[G-02(c)](#g-02)）。
 - $A_5\supset A_4$：指数 5，$60\mid5!$，核平凡（[G-02(b)](#g-02) 删条件）。
 - $S_3$ 中 $\langle(12)\rangle$ 与 $\langle(13)\rangle$：Poincaré 不等式取严格不等号（[G-34](#g-34)）；$N=\langle(12)\rangle$ 不正规时 $N$-轨道不等长（[G-32](#g-32)）。
@@ -494,7 +494,7 @@
 - $\lambda_{-1}$：$1\leftrightarrow3$，$2\leftrightarrow4$，即 $(13)(24)$；
 - $\lambda_{-i}$：$1\mapsto4\mapsto3\mapsto2\mapsto1$，即 $(1432)$。
 
-所以 $U_4$ 同构于 $S_4$ 的循环子群 $\langle(1234)\rangle=\{e,(1234),(13)(24),(1432)\}$。换一种编号，得到的是它在 $S_4$ 中的共轭子群 $\langle(1243)\rangle$ 或 $\langle(1324)\rangle$。∎（[G-28](hw04-diff.md#g-28) 补丁）
+所以 $U_4$ 同构于 $S_4$ 的循环子群 $\langle(1234)\rangle=\{e,(1234),(13)(24),(1432)\}$。换一种编号，得到的是它在 $S_4$ 中的某个共轭子群，即 $\langle(1234)\rangle$、$\langle(1243)\rangle$、$\langle(1324)\rangle$ 之一（编号置换落在 $N_{S_4}(\langle(1234)\rangle)$ 中时仍是 $\langle(1234)\rangle$）。∎（[G-28](#patch-g-28) 补丁）
 
 <a id="app-2"></a>**(2)** 设 $H$ 是 $G$ 的真子群，$[G:H]=n$。$G$ 左乘作用于 $G/H$，得同态 $\rho:G\to\operatorname{Sym}(G/H)\cong S_n$，其核 $K=\bigcap_xxHx^{-1}\le H$ 是 $G$ 的正规子群。$H\neq G$，所以 $K\neq G$；$G$ 是单群，所以 $K=\{e\}$。于是 $\rho$ 是单射，$G\cong\rho(G)\le S_n$。
 
@@ -516,7 +516,7 @@
 
 对比：$D_4$ 作为正方形的对称群，忠实地作用于 4 个顶点，所以 $D_4\hookrightarrow S_4$；$D_4$ 的子群 $\langle s\rangle$ 与 $\langle rs\rangle$ 交平凡，没有公共的非单位元。∎（[G-33](#g-33)）
 
-<a id="app-s3"></a>**(S3)** 设 $\lvert G\rvert=n$，左正则表示给出 $G\hookrightarrow S_n$。把 $S_n$ 看成 $S_{n+2}$ 的子群，令 $t=(n+1\ n+2)$，定义 $\psi(\sigma)=\sigma$（$\sigma$ 偶）或 $\sigma t$（$\sigma$ 奇）。$t$ 与 $S_n$ 中的元素交换且 $t^2=e$，$\mathrm{sgn}$ 是同态，所以 $\psi$ 是同态；$\psi(\sigma)$ 在 $\{1,\dots,n\}$ 上就是 $\sigma$，所以 $\psi$ 是单射；$\psi(\sigma)$ 总是偶置换。于是 $G\hookrightarrow S_n\hookrightarrow A_{n+2}$。∎（[G-17](hw06-diff.md#g-17) 补丁）
+<a id="app-s3"></a>**(S3)** 设 $\lvert G\rvert=n$，左正则表示给出 $G\hookrightarrow S_n$。把 $S_n$ 看成 $S_{n+2}$ 的子群，令 $t=(n+1\ n+2)$，定义 $\psi(\sigma)=\sigma$（$\sigma$ 偶）或 $\sigma t$（$\sigma$ 奇）。$t$ 与 $S_n$ 中的元素交换且 $t^2=e$，$\mathrm{sgn}$ 是同态，所以 $\psi$ 是同态；$\psi(\sigma)$ 在 $\{1,\dots,n\}$ 上就是 $\sigma$，所以 $\psi$ 是单射；$\psi(\sigma)$ 总是偶置换。于是 $G\hookrightarrow S_n\hookrightarrow A_{n+2}$。∎（[G-17](#patch-g-17) 补丁）
 
 <a id="app-s4"></a>**(S4)** $G$ 作用于 $Y=G/H\times G/K$：$g.(aH,bK)=(gaH,gbK)$。$(H,K)$ 的稳定化子为 $H\cap K$，所以 $[G:H\cap K]=\lvert G.(H,K)\rvert\le\lvert Y\rvert=[G:H][G:K]$。
 
@@ -524,10 +524,10 @@
 - 若 $G.(H,K)=Y$，则对每个 $b$，有 $g\in H$ 使 $gK=bK$，于是 $b\in HK$，$G=HK$；
 - 反之若 $G=HK$，对 $(aH,bK)$ 写 $a^{-1}b=hk$，取 $g=ah$，则 $(gH,gK)=(aH,bK)$。
 
-$G$ 有限时，$[G:H]$ 与 $[G:K]$ 都整除 $[G:H\cap K]$；若二者互素，则它们的积整除 $[G:H\cap K]$，结合不等式得等号。∎（[G-34](#g-34)）
+$[G:H\cap K]$ 有限，由指数的乘法公式（对任意群成立，[F-44](../foundations.md#f-44)），$[G:H]$ 与 $[G:K]$ 都整除 $[G:H\cap K]$；若二者互素，则它们的积整除 $[G:H\cap K]$，结合不等式得等号（题目只要求 $G$ 有限的情形，这里对任意群成立）。∎（[G-34](#g-34)）
 
 <a id="app-s5"></a>**(S5)** $G\le S_p$ 传递，$N\trianglelefteq G$。由 (5)，所有 $N$-轨道一样大，所以轨道长整除 $p$，只能是 1 或 $p$。若为 1，则 $N$ 固定每个点，$N=\{e\}$（$S_p$ 中只有恒等置换固定所有点），矛盾。所以轨道长为 $p$，$N$ 传递。∎（[G-32](#g-32)）
 
 <a id="app-s6"></a>**(S6)** 由 [G-29](hw04-diff.md#g-29)，$P(G)=k(G)/\lvert G\rvert$。中心元各成一类，其余元素所在的类至少有 2 个元素，所以 $k(G)\le\lvert Z\rvert+(\lvert G\rvert-\lvert Z\rvert)/2$。$G$ 非交换，所以 $G/Z$ 不循环（[G-04](../foundations.md#g-04)），$[G:Z]\ge4$。于是 $P(G)\le\frac12+\frac{\lvert Z\rvert}{2\lvert G\rvert}\le\frac58$。
 
-$D_4$ 与 $Q_8$ 的中心都是 2 阶的，$[G:Z]=4$，非中心元的类长都是 2，各有 5 个共轭类，$P=5/8$。∎（[G-29](hw04-diff.md#g-29) 补丁）
+$D_4$ 与 $Q_8$ 的中心都是 2 阶的，$[G:Z]=4$，非中心元的类长都是 2，各有 5 个共轭类，$P=5/8$。∎（[G-29](#patch-g-29) 补丁）

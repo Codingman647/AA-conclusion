@@ -7,7 +7,7 @@
 
 **可以直接引用、不再证明的内容**（引用时附一句内容）：
 
-- **定义**：群、子群、陪集、正规子群（对一切 $g$ 有 $gHg^{-1}=H$；只验证 $gHg^{-1}\subseteq H$ 对一切 $g$ 成立也够，因为对 $g^{-1}$ 使用它就得到反包含）、商群（运算 $(xN)(yN)=xyN$）、同态与同构（同构 = 保持乘法的双射）、群作用、轨道与稳定化子、正规化子 $N_G(H)=\{g:gHg^{-1}=H\}$、中心与中心化子、元素的阶（使 $x^n=e$ 的最小正整数 $n$）、Sylow $p$-子群（阶等于 $\lvert G\rvert$ 的 $p$-部分的子群）、外直积（逐分量运算）、内直积（$H,K\trianglelefteq G$，$H\cap K=\{e\}$，$HK=G$）、单群（没有非平凡真正规子群）、特征子群（在 $G$ 的一切自同构下不变的子群，记作 $K\operatorname{char}G$）、交错群 $A_n=\ker\mathrm{sgn}$、二面体群 $D_n$（$n\ge3$，正 $n$ 边形的对称群：由旋转 $r$ 与反射 $s$ 生成，$\operatorname{ord}r=n$，$\operatorname{ord}s=2$，$srs^{-1}=r^{-1}$，$2n$ 个元素 $r^is^j$（$0\le i<n$，$j\in\{0,1\}$）互不相同；$n=p$ 为素数时即 $D_p$）、共轭类 $\operatorname{cl}(a)=\{gag^{-1}:g\in G\}$（也记作 $a^G$；$H\le G$ 时 $a^H=\{hah^{-1}:h\in H\}$）、传递作用（只有一条轨道）、忠实作用（作用的核平凡）、不动点集 $X^g=\{x:g.x=x\}$、$\operatorname{core}_G(H)=\bigcap_{g\in G}gHg^{-1}$、轮换型（置换的不交轮换分解中各轮换长度组成的多重集，计入 1-轮换）、正则作用（传递且稳定化子平凡）、四元数群 $Q_8=\{\pm1,\pm i,\pm j,\pm k\}$（$-1$ 与一切元素交换，$(-1)^2=1$，$i^2=j^2=k^2=-1$，$ij=k=-ji$，$jk=i=-kj$，$ki=j=-ik$）。
+- **定义**：群、子群、陪集、正规子群（对一切 $g$ 有 $gHg^{-1}=H$；只验证 $gHg^{-1}\subseteq H$ 对一切 $g$ 成立也够，因为对 $g^{-1}$ 使用它就得到反包含）、商群（运算 $(xN)(yN)=xyN$）、同态与同构（同构 = 保持乘法的双射）、群作用、轨道与稳定化子、正规化子 $N_G(H)=\{g:gHg^{-1}=H\}$、中心与中心化子、元素的阶（使 $x^n=e$ 的最小正整数 $n$）、Sylow $p$-子群（阶等于 $\lvert G\rvert$ 的 $p$-部分的子群）、外直积（逐分量运算）、内直积（$H,K\trianglelefteq G$，$H\cap K=\{e\}$，$HK=G$）、单群（没有非平凡真正规子群）、特征子群（在 $G$ 的一切自同构下不变的子群，记作 $K\operatorname{char}G$）、交错群 $A_n=\ker\mathrm{sgn}$、二面体群 $D_n$（$n\ge3$，正 $n$ 边形的对称群：由旋转 $r$ 与反射 $s$ 生成，$\operatorname{ord}r=n$，$\operatorname{ord}s=2$，$srs^{-1}=r^{-1}$，$2n$ 个元素 $r^is^j$（$0\le i<n$，$j\in\{0,1\}$）互不相同；$n=p$ 为素数时即 $D_p$）、共轭类 $\operatorname{cl}(a)=\{gag^{-1}:g\in G\}$（也记作 $a^G$；$H\le G$ 时 $a^H=\{hah^{-1}:h\in H\}$）、传递作用（只有一条轨道）、忠实作用（作用的核平凡）、不动点集 $X^g=\{x:g.x=x\}$、$\operatorname{core}_G(H)=\bigcap_{g\in G}gHg^{-1}$、轮换型（置换的不交轮换分解中各轮换长度组成的多重集，计入 1-轮换）、轮换的点集（轮换 $c=(a_1\,\cdots\,a_k)$ 所列的点 $\{a_1,\dots,a_k\}$，也称它的轨道块；$k\ge2$ 时它就是通常的支撑 $\operatorname{supp}c=\{x:c(x)\neq x\}$，而 1-轮换 $(a)$ 的点集为 $\{a\}$、支撑为空集。含 1-轮换的不交轮换分解中，各轮换的点集划分 $\{1,\dots,n\}$）、正则作用（传递且稳定化子平凡）、四元数群 $Q_8=\{\pm1,\pm i,\pm j,\pm k\}$（$-1$ 与一切元素交换，$(-1)^2=1$，$i^2=j^2=k^2=-1$，$ij=k=-ji$，$jk=i=-kj$，$ki=j=-ik$）。
 - **定义级常用事实**：子群判别法（非空且对 $xy^{-1}$ 封闭）；子群之交是子群；陪集划分（左陪集两两相等或不交、并起来是 $G$，每个陪集含 $\lvert H\rvert$ 个元素；右陪集同样成立）；陪集相等的判别（$aH=bH\iff a^{-1}b\in H$）；同态的核是正规子群、同态像是子群；同态单射 $\iff$ 核平凡；轨道划分（作用的轨道两两不交、并起来是整个集合）；交换群的子群都正规；消去律；指数律（$x^{m+n}=x^mx^n$，$(x^m)^n=x^{mn}$）；置换的不交轮换分解（每个置换都是不交轮换之积，含 1-轮换时在不计顺序的意义下唯一；不交轮换可交换）。
 - **初等数论**：带余除法；Euclid 引理（$a\mid bc$ 且 $\gcd(a,b)=1$ ⇒ $a\mid c$）；算术基本定理（特别地，$p^n$ 的正因子只有 $p^j$，$0\le j\le n$）；$\gcd$、$\operatorname{lcm}$ 的基本性质（公倍数恰为 $\operatorname{lcm}$ 的倍数，$\gcd(m,n)=1\Rightarrow\operatorname{lcm}(m,n)=mn$，$\gcd(cx,cy)=c\gcd(x,y)$（$c\ge1$），$\gcd(k,m)=\gcd(k+qm,m)$）；Bézout（存在整数 $u,v$ 使 $um+vn=\gcd(m,n)$）。
 - **环论**（第七次作业起；域、$K[x]$ 的定义与常用事实另见下面"域与多项式"两项）：
@@ -45,9 +45,9 @@
 
 ### <a id="f-01"></a>F-01 元素的阶
 <!-- gen:start -->
-<details><summary>被引用于 101 处</summary>
+<details><summary>被引用于 103 处</summary>
 
-**基础事实**：[F-05 第 1 步](#f-05-1) · [F-05 第 3 步](#f-05-3) · [F-06 第 4 步](#f-06-4) · [F-12 第 2 步](#f-12-2) · [F-14 第 1 步](#f-14-1) · [F-14 第 2 步](#f-14-2) · [F-14 第 4 步](#f-14-4) · [F-18 第 3 步](#f-18-3) · [F-20 第 1 步](#f-20-1) · [F-20 第 2 步](#f-20-2) · [F-24 第 6 步](#f-24-6) · [F-24 第 7 步](#f-24-7) · [F-25 第 1 步](#f-25-1) · [F-26 第 5 步](#f-26-5) · [G-09 逐步版 第 2 步](#g-09-2) · [G-09 逐步版 第 4 步](#g-09-4) · [G-09 逐步版 第 5 步](#g-09-5) · [G-10 逐步版 第 2 步](#g-10-2)
+**基础事实**：[F-05 第 1 步](#f-05-1) · [F-05 第 3 步](#f-05-3) · [F-06 第 4 步](#f-06-4) · [F-12 第 2 步](#f-12-2) · [F-14 第 1 步](#f-14-1) · [F-14 第 2 步](#f-14-2) · [F-14 第 4 步](#f-14-4) · [F-18 第 3 步](#f-18-3) · [F-20 第 1 步](#f-20-1) · [F-20 第 2 步](#f-20-2) · [F-24 第 6 步](#f-24-6) · [F-24 第 7 步](#f-24-7) · [F-25 第 1 步](#f-25-1) · [F-26 第 5 步](#f-26-5) · [G-09 逐步版 第 2 步](#g-09-2) · [G-09 逐步版 第 4 步](#g-09-4) · [G-09 逐步版 第 5 步](#g-09-5) · [G-10 逐步版 第 2 步](#g-10-2) · [G-16 逐步版 第 3 步](#g-16-3) · [G-16 逐步版 第 4 步](#g-16-4)
 
 **hw06 Diff**：[G-17 卡 第 1 步](batches/hw06-diff.md#g-17-1) · [G-17 卡 第 6 步](batches/hw06-diff.md#g-17-6) · [G-17 卡 第 8 步](batches/hw06-diff.md#g-17-8) · [G-17 卡 第 11 步](batches/hw06-diff.md#g-17-11) · [G-19 卡 第 1 步](batches/hw06-diff.md#g-19-1) · [G-20 卡 第 2 步](batches/hw06-diff.md#g-20-2) · [G-20 卡 第 4 步](batches/hw06-diff.md#g-20-4) · [G-23 卡 第 2 步](batches/hw06-diff.md#g-23-2) · [G-23 卡 第 3 步](batches/hw06-diff.md#g-23-3) · [G-23 卡 第 5 步](batches/hw06-diff.md#g-23-5) · [G-23 卡 第 7 步](batches/hw06-diff.md#g-23-7) · [G-23 卡 第 8 步](batches/hw06-diff.md#g-23-8) · [G-23 卡 第 9 步](batches/hw06-diff.md#g-23-9) · [G-23 卡 第 12 步](batches/hw06-diff.md#g-23-12) · [G-24 卡 第 5 步](batches/hw06-diff.md#g-24-5) · [G-10 卡 第 2 步](batches/hw06-diff.md#g-10-2) · [G-10 卡 第 7 步](batches/hw06-diff.md#g-10-7) · [G-10 卡 第 8 步](batches/hw06-diff.md#g-10-8) · [G-11 卡 第 15 步](batches/hw06-diff.md#g-11-15) · [G-11 卡 第 16 步](batches/hw06-diff.md#g-11-16)
 
@@ -282,9 +282,9 @@
 
 ### <a id="f-08"></a>F-08 作用与到对称群的同态
 <!-- gen:start -->
-<details><summary>被引用于 22 处</summary>
+<details><summary>被引用于 23 处</summary>
 
-**基础事实**：[G-02 逐步版 第 1 步](#g-02-1)
+**基础事实**：[G-02 逐步版 第 1 步](#g-02-1) · [G-01 逐步版 第 1 步](#g-01-1)
 
 **hw06 Diff**：[G-17 卡 第 2 步](batches/hw06-diff.md#g-17-2) · [G-18 卡 第 12 步](batches/hw06-diff.md#g-18-12)
 
@@ -321,7 +321,9 @@
 
 ### <a id="f-09"></a>F-09 正规化子
 <!-- gen:start -->
-<details><summary>被引用于 32 处</summary>
+<details><summary>被引用于 33 处</summary>
+
+**基础事实**：[G-15 逐步版 第 1 步](#g-15-1)
 
 **hw06 Diff**：[G-18 卡 第 6 步](batches/hw06-diff.md#g-18-6) · [G-18 卡 第 15 步](batches/hw06-diff.md#g-18-15) · [G-21 卡 第 6 步](batches/hw06-diff.md#g-21-6) · [G-22 卡 第 1 步](batches/hw06-diff.md#g-22-1) · [G-22 卡 第 5 步](batches/hw06-diff.md#g-22-5) · [G-22 卡 第 6 步](batches/hw06-diff.md#g-22-6) · [G-22 卡 第 8 步](batches/hw06-diff.md#g-22-8) · [G-22 卡 第 9 步](batches/hw06-diff.md#g-22-9) · [G-22 卡 第 10 步](batches/hw06-diff.md#g-22-10) · [G-22 卡 第 11 步](batches/hw06-diff.md#g-22-11) · [G-22 卡 第 14 步](batches/hw06-diff.md#g-22-14) · [G-14 补丁 第 3 步](batches/hw06-diff.md#patch-g-14-3)
 
@@ -715,7 +717,7 @@
 6. $G$ 有限时 $\lvert\operatorname{cl}(a)\rvert=[G:C_G(a)]$，它整除 $\lvert G\rvert$；$H$ 有限时 $\lvert a^H\rvert=[H:C_H(a)]$。
     - 【依据】轨道-稳定化子定理；Lagrange；第 3 步。
 
-### <a id="f-23"></a>F-23 $k$-轮换在其支撑上的中心化子
+### <a id="f-23"></a>F-23 $k$-轮换在其点集上的中心化子
 <!-- gen:start -->
 <details><summary>被引用于 2 处</summary>
 
@@ -907,8 +909,8 @@
     - 【依据】第 1 步；逐点计算。
 4. 对一切整数 $m$，$\sigma^m=c_1^m\cdots c_r^m$。
     - 【依据】§0（不交轮换可交换）：$m\ge0$ 时对 $m$ 归纳，把各个 $c_i$ 换到一起；$m<0$ 时先由 $\sigma^{-1}=c_r^{-1}\cdots c_1^{-1}=c_1^{-1}\cdots c_r^{-1}$ 再用同样的论证（$c_i^{-1}$ 与 $c_j^{-1}$ 的支撑同样不交）。
-5. 记 $S_i$ 为 $c_i$ 的支撑。对 $x\in S_i$，$\sigma^m(x)=c_i^m(x)$；不属于任何 $S_i$ 的点被 $\sigma^m$ 固定。所以 $\sigma^m=e\iff$ 每个 $c_i^m$ 在 $S_i$ 上是恒等 $\iff$ 每个 $c_i^m=e$。
-    - 【依据】第 1、4 步（$c_j^m$ 固定 $S_j$ 以外的点，且把 $S_j$ 映到 $S_j$）；支撑两两不交。
+5. 记 $S_i$ 为 $c_i$ 的点集（§0；$c_i$ 是 1-轮换时 $S_i$ 为单点集）。对 $x\in S_i$，$\sigma^m(x)=c_i^m(x)$；不属于任何 $S_i$ 的点被 $\sigma^m$ 固定。所以 $\sigma^m=e\iff$ 每个 $c_i^m$ 在 $S_i$ 上是恒等 $\iff$ 每个 $c_i^m=e$。
+    - 【依据】第 1、4 步（$c_j^m$ 固定 $S_j$ 以外的点，且把 $S_j$ 映到 $S_j$）；各轮换的点集两两不交。
 6. $\sigma^m=e\iff$ 每个 $\ell_i\mid m\iff\operatorname{lcm}(\ell_1,\dots,\ell_r)\mid m$，所以 $\operatorname{ord}\sigma=\operatorname{lcm}(\ell_1,\dots,\ell_r)$。
     - 【依据】第 2、5 步；初等数论（公倍数恰为 $\operatorname{lcm}$ 的倍数）。
 7. $\sigma^{-1}=c_1^{-1}\cdots c_r^{-1}$，每个 $c_i^{-1}$ 由第 3 步得到。
@@ -1303,7 +1305,7 @@
 <!-- gen:end -->
 
 
-**命题：** 设 $A$ 是交换群（加法记号）。(i) $\operatorname{End}(A)$ 在逐点加法 $(f+g)(x)=f(x)+g(x)$ 与复合 $fg=f\circ g$ 下是含幺环，零元为零同态，单位元为 $\mathrm{id}_A$。(ii) $\operatorname{End}(A)$ 的单位恰为 $A$ 的自同构：$U\big(\operatorname{End}(A)\big)=\operatorname{Aut}(A)$。
+**命题：** 设 $A$ 是交换群（加法记号）。(i) $\operatorname{End}(A)$ 在逐点加法 $(f+g)(x)=f(x)+g(x)$ 与复合 $fg=f\circ g$ 下是含幺环，零元为零同态，单位元为 $\mathrm{id}_A$。(ii) 设 $A\neq\{0\}$（此时 $\mathrm{id}_A\neq0$）。$\operatorname{End}(A)$ 的单位恰为 $A$ 的自同构：$U\big(\operatorname{End}(A)\big)=\operatorname{Aut}(A)$。（$A=\{0\}$ 时 $\operatorname{End}(A)$ 是零环，$\mathrm{id}_A$ 等于零同态；按 §0 的约定，单位要求 $1\neq0$，所以零环不讨论单位，而 $\operatorname{Aut}(\{0\})$ 是平凡群。）
 
 **证明：**
 1. 对 $f,g\in\operatorname{End}(A)$：$(f+g)(x+y)=f(x)+f(y)+g(x)+g(y)=(f+g)(x)+(f+g)(y)$；$-f$ 同理；$(f\circ g)(x+y)=f\big(g(x)+g(y)\big)=f(g(x))+f(g(y))$。所以 $f+g$、$-f$、$f\circ g$ 都属于 $\operatorname{End}(A)$。
@@ -1314,7 +1316,7 @@
     - 【依据】映射复合的结合律。
 4. 左分配律：$\big(f\circ(g+h)\big)(x)=f\big(g(x)+h(x)\big)=f(g(x))+f(h(x))$；右分配律：$\big((g+h)\circ f\big)(x)=g(f(x))+h(f(x))$。
     - 【依据】$f$ 是同态（左分配律要用）；逐点加法的定义（右分配律）。
-5. (ii) $f$ 是单位 $\iff$ 存在 $g\in\operatorname{End}(A)$ 使 $f\circ g=g\circ f=\mathrm{id}_A$ $\iff$ $f$ 是双射（此时逆映射自动是同态）$\iff f\in\operatorname{Aut}(A)$。
+5. (ii)（$A\neq\{0\}$，所以 $\mathrm{id}_A\neq0$，单位有定义）$f$ 是单位 $\iff$ 存在 $g\in\operatorname{End}(A)$ 使 $f\circ g=g\circ f=\mathrm{id}_A$ $\iff$ $f$ 是双射（此时逆映射自动是同态）$\iff f\in\operatorname{Aut}(A)$。
     - 【依据】映射有双边逆 $\iff$ 双射；同构的逆映射也保持运算（§0）。
 
 ### <a id="f-43"></a>F-43 多项式环：次数与常数项映射
@@ -1342,6 +1344,62 @@
     - 【依据】多项式加法与乘法的定义（积的常数项为 $f_0g_0$）。
 5. <a id="f-43-5"></a>$p\in\ker\varepsilon\iff p_0=0\iff p=x(p_1+p_2x+\cdots)\in xR[x]$；而 $xR[x]=(x)$。
     - 【依据】直接计算；[F-39(i)](#f-39)。
+
+### <a id="f-44"></a>F-44 指数的乘法公式（任意群）
+<!-- gen:start -->
+<details><summary>被引用于 10 处</summary>
+
+**索引**：[G-31 条目](lemma-library.md#g-31) · [G-32 条目](lemma-library.md#g-32) · [G-34 条目](lemma-library.md#g-34)
+
+**hw05 Diff**：[G-31 卡](batches/hw05-diff.md#g-31) · [G-31 卡 第 6 步](batches/hw05-diff.md#g-31-6) · [G-32 卡 第 8 步](batches/hw05-diff.md#g-32-8) · [G-34 卡 第 7 步](batches/hw05-diff.md#g-34-7) · [G-34 卡](batches/hw05-diff.md#g-34) · [附录 (S4)](batches/hw05-diff.md#app-s4)
+
+**hw05 逐步**：[(S4) 第 7 步](batches/hw05-stepwise.md#p-s4-7)
+
+</details>
+<!-- gen:end -->
+
+**命题：** 设 $K\le H\le G$，$G$ 为任意群（可以无限）。则 $[G:K]$ 有限 $\iff[G:H]$ 与 $[H:K]$ 都有限，此时 $[G:K]=[G:H]\,[H:K]$；特别地，$[G:H]$ 与 $[H:K]$ 都整除 $[G:K]$。
+
+**证明：**
+1. 从 $H$ 在 $G$ 中的每个左陪集里各取一个代表元，得 $\{g_i\}_{i\in I}$；从 $K$ 在 $H$ 中的每个左陪集里各取一个代表元，得 $\{h_j\}_{j\in J}$。$I$、$J$ 都非空，且 $\lvert I\rvert=[G:H]$，$\lvert J\rvert=[H:K]$。
+    - 【依据】陪集划分（左陪集两两相等或不交，并起来是全群）；$H$ 本身是一个陪集，所以 $I\neq\varnothing$，同理 $J\neq\varnothing$。
+2. 每个 $x\in G$ 都属于某个 $g_ih_jK$：先取 $i$ 使 $x\in g_iH$，则 $g_i^{-1}x\in H$；再取 $j$ 使 $g_i^{-1}x\in h_jK$，于是 $x\in g_ih_jK$。
+    - 【依据】第 1 步（$\{g_iH\}$ 覆盖 $G$，$\{h_jK\}$ 覆盖 $H$）。
+3. 若 $g_ih_jK=g_{i'}h_{j'}K$，则 $i=i'$，$j=j'$。
+    - 【依据】$g_ih_j\in g_ih_jK\subseteq g_iH$（$h_jK\subseteq H$），同理 $g_ih_j\in g_{i'}h_{j'}K\subseteq g_{i'}H$，所以 $g_iH\cap g_{i'}H\neq\varnothing$，由陪集划分得 $g_iH=g_{i'}H$，即 $i=i'$；再左乘 $g_i^{-1}$ 得 $h_jK=h_{j'}K$，即 $j=j'$。
+4. $(i,j)\mapsto g_ih_jK$ 是 $I\times J$ 到 $G/K$（$K$ 在 $G$ 中左陪集的集合）的双射。
+    - 【依据】第 2 步（满射：$G/K$ 中每个陪集 $xK$ 含 $x$，而 $x\in g_ih_jK$ 推出 $xK=g_ih_jK$）；第 3 步（单射）。
+5. 所以 $[G:K]=\lvert I\times J\rvert$。$I,J$ 都有限时 $[G:K]=\lvert I\rvert\lvert J\rvert=[G:H][H:K]$ 有限；反之 $[G:K]$ 有限时，$I\times J$ 有限且 $I,J$ 都非空，所以 $I,J$ 都有限，且乘法公式成立。
+    - 【依据】第 1、4 步；乘法原理（非空集合 $I$、$J$ 中有一个无限时 $I\times J$ 无限）。
+
+### <a id="f-45"></a>F-45 商群的对应定理（群）
+<!-- gen:start -->
+<details><summary>被引用于 4 处</summary>
+
+**基础事实**：[G-15 逐步版 第 1 步](#g-15-1) · [G-15 逐步版 第 2 步](#g-15-2) · [G-15 逐步版 第 3 步](#g-15-3) · [G-16 逐步版 第 6 步](#g-16-6)
+
+</details>
+<!-- gen:end -->
+
+**命题：** 设 $N\trianglelefteq G$，$\pi:G\to G/N$，$g\mapsto gN$。(i) 若 $N\le H\le G$，则 $H/N=\{hN:h\in H\}=\pi(H)$ 是 $G/N$ 的子群，且 $\pi^{-1}(H/N)=H$。(ii) $H\mapsto H/N$ 是"$G$ 中含 $N$ 的子群"到"$G/N$ 的子群"的双射，逆为 $\bar L\mapsto\pi^{-1}(\bar L)$；特别地，对含 $N$ 的子群 $H,H'$，$H/N=H'/N\iff H=H'$。(iii) 对 $N\le H\le G$ 与 $g\in G$，$gHg^{-1}$ 也含 $N$，且 $(gN)(H/N)(gN)^{-1}=(gHg^{-1})/N$；所以 $H\trianglelefteq G\iff H/N\trianglelefteq G/N$。(iv) $G$ 有限时 $\lvert H/N\rvert=\lvert H\rvert/\lvert N\rvert$。
+
+**证明：**
+1. $\pi$ 是满同态，$\ker\pi=N$。
+    - 【依据】商群的运算 $(xN)(yN)=xyN$ 给出 $\pi(xy)=\pi(x)\pi(y)$；$G/N$ 的每个元素都形如 $gN$；陪集相等的判别（$gN=N\iff g\in N$）。
+2. (i) $H/N=\pi(H)$ 是 $G/N$ 的子群。
+    - 【依据】第 1 步；同态像是子群（§0），用于 $\pi$ 在 $H$ 上的限制。
+3. $\pi^{-1}(H/N)=H$：$H\subseteq\pi^{-1}(H/N)$ 显然；反之若 $gN=hN$（$h\in H$），则 $h^{-1}g\in N\subseteq H$，所以 $g\in H$。
+    - 【依据】陪集相等的判别；$N\le H$。
+4. 设 $\bar L$ 是 $G/N$ 的子群，$H=\pi^{-1}(\bar L)$。则 $H$ 是含 $N$ 的子群，且 $H/N=\pi(H)=\bar L$。
+    - 【依据】子群判别法（$e\in H$；$g,g'\in H\Rightarrow\pi(gg'^{-1})=\pi(g)\pi(g')^{-1}\in\bar L$）；$N=\pi^{-1}(\{N\})\subseteq H$；$\pi$ 满，所以 $\pi(\pi^{-1}(\bar L))=\bar L$（第 1 步）。
+5. (ii) $H\mapsto H/N$ 是双射，逆为 $\bar L\mapsto\pi^{-1}(\bar L)$。
+    - 【依据】第 3 步（$\pi^{-1}(H/N)=H$，所以 $H$ 由 $H/N$ 决定，映射是单射）；第 4 步（满射）。
+6. (iii) $N=gNg^{-1}\subseteq gHg^{-1}$，且 $(gN)(hN)(gN)^{-1}=ghg^{-1}N$，所以 $(gN)(H/N)(gN)^{-1}=\{ghg^{-1}N:h\in H\}=(gHg^{-1})/N$。
+    - 【依据】$N\trianglelefteq G$；商群的运算（$(gN)^{-1}=g^{-1}N$）。
+7. （⇒）若 $H\trianglelefteq G$，则对一切 $gN\in G/N$，$(gN)(H/N)(gN)^{-1}=(gHg^{-1})/N=H/N$，所以 $H/N\trianglelefteq G/N$。（⇐）若 $H/N\trianglelefteq G/N$，则对一切 $g$，$(gHg^{-1})/N=H/N$，而 $gHg^{-1}$ 与 $H$ 都含 $N$，由第 5 步得 $gHg^{-1}=H$，所以 $H\trianglelefteq G$。
+    - 【依据】第 5、6 步；正规子群的定义；$G/N$ 的每个元素都形如 $gN$。
+8. (iv) $H/N$ 恰为 $N$ 在 $H$ 中的全部左陪集，所以 $\lvert H/N\rvert=[H:N]=\lvert H\rvert/\lvert N\rvert$。
+    - 【依据】陪集的定义；Lagrange（用于 $N\le H$）。
 
 ---
 
@@ -1473,11 +1531,11 @@
 <!-- gen:start -->
 [↑ 索引](lemma-library.md#g-13)
 
-<details><summary>被引用于 4 处</summary>
+<details><summary>被引用于 6 处</summary>
 
-**基础事实**：[G-04 逐步版 第 5 步](#g-04-5)
+**基础事实**：[G-04 逐步版 第 5 步](#g-04-5) · [G-16 逐步版 第 2 步](#g-16-2)
 
-**索引**：[G-18 条目](lemma-library.md#g-18)
+**索引**：[G-16 条目](lemma-library.md#g-16) · [G-18 条目](lemma-library.md#g-18)
 
 **hw06 Diff**：[G-18 卡](batches/hw06-diff.md#g-18) · [G-18 卡 第 11 步](batches/hw06-diff.md#g-18-11)
 
@@ -1609,3 +1667,90 @@
     - 【依据】第一同构定理；同态像是子群；Lagrange（在 $S_n$ 中，$\lvert S_n\rvert=n!$）。
 3. 若 $K=\{e\}$，则 $\lvert G\rvert=\lvert G/K\rvert$ 整除 $n!$，与假设矛盾；所以 $K\neq\{e\}$。
     - 【依据】第 2 步。
+
+### <a id="g-01"></a>G-01 最小素因子指标必正规
+<!-- gen:start -->
+[↑ 索引](lemma-library.md#g-01)
+
+<details><summary>被引用于 1 处</summary>
+
+**hw02 Diff**：[专题 D](batches/hw02-diff.md#topic-d)
+
+</details>
+<!-- gen:end -->
+
+> v0.8.1 补写（依据外部审查：此前只有索引中的证明锚点）。
+
+**命题：** 设 $G$ 有限，$H\le G$，$[G:H]=p$，$p$ 是整除 $\lvert G\rvert$ 的最小素数。则 $H\trianglelefteq G$。
+
+**证明：**
+1. <a id="g-01-1"></a>$G$ 左乘作用于 $G/H$，得同态 $\rho:G\to\operatorname{Sym}(G/H)\cong S_p$，其核 $K=\bigcap_{x\in G}xHx^{-1}$ 满足 $K\le H$，$K\trianglelefteq G$。
+    - 【依据】[F-08(iii)](#f-08)（左乘作用于 $G/H$ 给出同态，核为 $\bigcap xHx^{-1}$，含于 $H$ 且正规）；对 $p$ 个陪集编号得 $\operatorname{Sym}(G/H)\cong S_p$。
+2. $G/K\cong\rho(G)\le S_p$，所以 $[G:K]$ 整除 $p!$。
+    - 【依据】第一同构定理；同态像是子群；Lagrange（在 $S_p$ 中，$\lvert S_p\rvert=p!$）；Lagrange（$\lvert G/K\rvert=[G:K]$）。
+3. 记 $m=[H:K]$，则 $[G:K]=[G:H][H:K]=pm$，且 $[G:K]$ 整除 $\lvert G\rvert$。
+    - 【依据】Lagrange（用于 $K\le H\le G$：$\lvert G\rvert/\lvert K\rvert=(\lvert G\rvert/\lvert H\rvert)(\lvert H\rvert/\lvert K\rvert)$，且 $\lvert G\rvert=\lvert K\rvert[G:K]$）。
+4. $pm$ 整除 $p!$，所以 $m$ 整除 $(p-1)!$。
+    - 【依据】第 2、3 步；两边约去 $p$。
+5. 若 $m>1$，取 $m$ 的素因子 $q$。由第 3 步 $q$ 整除 $\lvert G\rvert$，所以 $q\ge p$；由第 4 步 $q$ 整除 $(p-1)!=1\cdot2\cdots(p-1)$，所以 $q$ 整除某个 $i\le p-1$，$q\le p-1$。矛盾。所以 $m=1$。
+    - 【依据】整除的传递性（$q\mid m\mid pm\mid\lvert G\rvert$）；$p$ 是 $\lvert G\rvert$ 的最小素因子；Euclid 引理（素数整除乘积则整除某个因子）。
+6. $[H:K]=1$，即 $K=H$，所以 $H=K\trianglelefteq G$。
+    - 【依据】第 1、5 步；Lagrange（$\lvert H\rvert=\lvert K\rvert$ 且 $K\le H$）。
+
+### <a id="g-15"></a>G-15 商群正规化子拉回胶水
+<!-- gen:start -->
+[↑ 索引](lemma-library.md#g-15)
+
+<details><summary>被引用于 2 处</summary>
+
+**索引**：[G-14 条目](lemma-library.md#g-14)
+
+**hw06 Diff**：[G-14 补丁](batches/hw06-diff.md#patch-g-14)
+
+</details>
+<!-- gen:end -->
+
+> v0.8.1 补写（依据外部审查：此前只有索引中的证明锚点）。
+
+**命题：** 设 $Z\trianglelefteq G$，$Z\le H\le G$。则 $N_{G/Z}(H/Z)=N_G(H)/Z$。
+
+**证明：**
+1. <a id="g-15-1"></a>$Z\le H\le N_G(H)\le G$，所以 $N_G(H)/Z$ 是 $G/Z$ 的子群。
+    - 【依据】[F-09(i)](#f-09)（$H\le N_G(H)$，$N_G(H)$ 是子群）；[F-45(i)](#f-45)（含 $Z$ 的子群 $M$ 给出子群 $M/Z$）。
+2. <a id="g-15-2"></a>对 $g\in G$：$gZ\in N_{G/Z}(H/Z)\iff(gZ)(H/Z)(gZ)^{-1}=H/Z\iff(gHg^{-1})/Z=H/Z\iff gHg^{-1}=H\iff g\in N_G(H)$。
+    - 【依据】正规化子的定义（在 $G/Z$ 中与在 $G$ 中）；[F-45(iii)](#f-45)（$gHg^{-1}$ 含 $Z$，且 $(gZ)(H/Z)(gZ)^{-1}=(gHg^{-1})/Z$）；[F-45(ii)](#f-45)（两个含 $Z$ 的子群商相等当且仅当它们相等）。
+3. <a id="g-15-3"></a>$N_G(H)/Z=\{gZ:g\in N_G(H)\}$，且 $gZ\in N_G(H)/Z\iff g\in N_G(H)$。
+    - 【依据】[F-45(i)](#f-45)（$\pi^{-1}(N_G(H)/Z)=N_G(H)$，用到第 1 步的 $Z\le N_G(H)$）。
+4. $N_{G/Z}(H/Z)=N_G(H)/Z$。
+    - 【依据】第 2、3 步：$G/Z$ 的每个元素都形如 $gZ$，两边对同样的 $gZ$ 成立。
+
+### <a id="g-16"></a>G-16 有限 $p$-群存在任意 $p^k$ 阶正规子群
+<!-- gen:start -->
+[↑ 索引](lemma-library.md#g-16)
+
+<details><summary>被引用于 2 处</summary>
+
+**索引**：[G-02 条目](lemma-library.md#g-02)
+
+**hw06 Diff**：[G-02 补丁](batches/hw06-diff.md#patch-g-02)
+
+</details>
+<!-- gen:end -->
+
+> v0.8.1 补写（依据外部审查：此前只有索引中的证明锚点，且锚点漏写 $k=0$ 的情形）。
+
+**命题：** 设 $p$ 是素数，$\lvert G\rvert=p^n$（$n\ge0$）。则对每个 $0\le k\le n$，$G$ 有 $p^k$ 阶正规子群。
+
+**证明：**（对 $n$ 归纳；$n=0$ 时只有 $k=0$，由第 1 步得到。）
+1. $k=0$：$\{e\}$ 是 $G$ 的正规子群，阶为 $1=p^0$。
+    - 【依据】正规子群的定义（$g\{e\}g^{-1}=\{e\}$）。
+2. <a id="g-16-2"></a>下设 $1\le k\le n$，于是 $n\ge1$；归纳假设：每个 $p^{n-1}$ 阶群对一切 $0\le k'\le n-1$ 都有 $p^{k'}$ 阶正规子群。由 [G-13](#g-13)，$Z(G)\neq\{e\}$。
+    - 【依据】[G-13](#g-13)（$\lvert G\rvert=p^n$，$n\ge1$ ⇒ $Z(G)\neq\{e\}$）。
+3. <a id="g-16-3"></a>取 $z\in Z(G)$，$z\neq e$。$\operatorname{ord}z=p^j$，$j\ge1$；令 $x=z^{p^{j-1}}$，则 $\operatorname{ord}x=p$。
+    - 【依据】[F-01(iii)](#f-01)（$\operatorname{ord}z$ 整除 $p^n$）；算术基本定理（$p^n$ 的正因子只有 $p^j$）；$z\neq e$ 给出 $j\ge1$；[F-01(i)](#f-01)（$x^p=z^{p^j}=e$，所以 $\operatorname{ord}x\mid p$；$x\neq e$，因为 $0<p^{j-1}<p^j=\operatorname{ord}z$）。
+4. <a id="g-16-4"></a>$N=\langle x\rangle$ 是 $p$ 阶子群，且 $N\subseteq Z(G)$，所以 $N\trianglelefteq G$。
+    - 【依据】[F-01(ii)](#f-01)（$\lvert\langle x\rangle\rvert=\operatorname{ord}x$）；$x$ 与一切元素交换，所以 $x$ 的每个幂也与一切元素交换（指数律）；对 $g\in G$、$y\in N$ 有 $gyg^{-1}=y$，即 $gNg^{-1}=N$。
+5. $\lvert G/N\rvert=p^{n-1}$，由归纳假设，$G/N$ 有 $p^{k-1}$ 阶正规子群 $\bar L$（$0\le k-1\le n-1$）。
+    - 【依据】Lagrange；归纳假设。
+6. <a id="g-16-6"></a>$\bar L=H/N$，其中 $H=\pi^{-1}(\bar L)$ 是含 $N$ 的子群；$H\trianglelefteq G$；$\lvert H\rvert=\lvert\bar L\rvert\,\lvert N\rvert=p^{k-1}\cdot p=p^k$。
+    - 【依据】[F-45(ii)](#f-45)（$G/N$ 的子群都形如 $H/N$，$H\supseteq N$）；[F-45(iii)](#f-45)（$H/N\trianglelefteq G/N\Rightarrow H\trianglelefteq G$）；[F-45(iv)](#f-45)（$\lvert H/N\rvert=\lvert H\rvert/\lvert N\rvert$）。

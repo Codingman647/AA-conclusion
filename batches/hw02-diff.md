@@ -38,7 +38,7 @@
 | <a id="tbl-s2"></a>(S2) | $um+vn=1$，$b=a^{vn}$，$c=a^{um}$ | 唯一性要用 $b',c'$ 交换 | PATCH [G-09](../foundations.md#g-09) |
 | <a id="tbl-s3"></a>(S3) | $\psi(d)\le\varphi(d)$，$\sum\psi(d)=\sum\varphi(d)=n$ | 同阶元全在唯一的 $d$ 阶子群里 | PATCH [G-12](../lemma-library.md#g-12) |
 | <a id="tbl-s4"></a>(S4) | $h\in H\setminus K$，$k\in K\setminus H$ ⇒ $hk\notin H\cup K$ | 先排除 $H\subseteq K$ | PATCH [G-30](hw04-diff.md#g-30) |
-| <a id="tbl-s5"></a>(S5) | $(gN)^n=N$ | 需要 $N$ 正规；一般子群改用 $g^{n!}$ | 并入 [G-20](hw06-diff.md#g-20) 补丁 |
+| <a id="tbl-s5"></a>(S5) | $(gN)^n=N$ | 需要 $N$ 正规；一般子群改用 $g^{n!}$ | 并入 [G-20](#patch-g-20) 补丁 |
 
 ---
 
@@ -311,7 +311,7 @@
 
 - **隐藏胶水与易错点：**
   - ① $AB$ 一般只是集合；它是子群当且仅当 $AB=BA$。只要其中一个子群正规化另一个，就有 $AB=BA$。
-  - ② $A\cap B\trianglelefteq B$ 要求 $B$ 正规化 $A$；而 $A\cap B$ 在 $G$ 中一般不正规：$G=S_3$，$A=S_3$，$B=\langle(12)\rangle$，$A\cap B=B$ 不是 $S_3$ 的正规子群。
+  - ② $B\le N_G(A)$ 是 $A\cap B\trianglelefteq B$ 的充分条件，不是必要条件：$G=S_3$，$A=\langle(12)\rangle$，$B=\langle(13)\rangle$ 时 $A\cap B=\{e\}\trianglelefteq B$，但 $(13)(12)(13)^{-1}=(23)\notin A$，$B$ 不正规化 $A$。另一方面， $A\cap B$ 在 $G$ 中一般不正规：$G=S_3$，$A=S_3$，$B=\langle(12)\rangle$，$A\cap B=B$ 不是 $S_3$ 的正规子群。
   - ③ 正规性可以向下遗传到中间子群（推论 (a)），但不能"跨层"传递（[G-03](../foundations.md#g-03) 的 $D_4$ 反例）。
   - ④ 第二同构定理的同构是 $B/(A\cap B)\cong AB/A$，分母是被正规化的那个子群 $A$。
   - ⑤ [题 (6)](hw02-stepwise.md#p-6)(ii) 中 $A\le AB$ 来自 $e\in B$。
@@ -507,12 +507,12 @@
 - $\mathbb Z_4\to\mathbb Z_2$：同态使元素的阶严格变小（[G-35(ii)](#g-35)）。
 - $\mu_\infty$、$\mathbb Q/\mathbb Z$、$\bigoplus_{\mathbb N}\mathbb Z_2$：没有无限阶元的无限群（[G-37](#g-37)）。
 - $\mathbb Z(p^\infty)$：无限群，但每个真子群都有限（[G-37](#g-37)）。
-- $V_4$：有 3 个 2 阶子群，循环群"每个阶恰一个子群"的性质失效（[G-36](#g-36)）；是三个真子群之并（[G-30](hw04-diff.md#g-30) 补丁）。
-- $Q_8$：只有一个 2 阶子群，但有三个 4 阶子群，不循环（[G-12](../lemma-library.md#g-12) 补丁）。
+- $V_4$：有 3 个 2 阶子群，循环群"每个阶恰一个子群"的性质失效（[G-36](#g-36)）；是三个真子群之并（[G-30](#patch-g-30) 补丁）。
+- $Q_8$：只有一个 2 阶子群，但有三个 4 阶子群，不循环（[G-12](#patch-g-12) 补丁）。
 - $S_3$ 中 $\langle(12)\rangle\langle(13)\rangle$：4 个元素，不是子群（[G-38](#g-38)）。
-- $S_3$ 中 $H=\langle(12)\rangle$：$C_{S_3}(H)=H$ 不正规（[G-05](../lemma-library.md#g-05) 补丁）；$[S_3:H]=3$ 而 $(13)^3\notin H$（[G-20](hw06-diff.md#g-20) 补丁）；三个 2 阶子群彼此共轭但都不正规（[G-03](../foundations.md#g-03) 补丁）。
-- $S_3\trianglerighteq A_3$：3 阶正规子群而不在中心，[G-05(b)](../lemma-library.md#g-05) 不能删"最小素因子"（[G-05](../lemma-library.md#g-05) 补丁）。
-- $\mathbb Z_4$：生成元不能写成两个交换的 2 阶元之积，[G-09](../foundations.md#g-09) 逆命题不能删"互素"（[G-09](../foundations.md#g-09) 补丁）。
+- $S_3$ 中 $H=\langle(12)\rangle$：$C_{S_3}(H)=H$ 不正规（[G-05](#patch-g-05) 补丁）；$[S_3:H]=3$ 而 $(13)^3\notin H$（[G-20](#patch-g-20) 补丁）；三个 2 阶子群彼此共轭但都不正规（[G-03](#patch-g-03) 补丁）。
+- $S_3\trianglerighteq A_3$：3 阶正规子群而不在中心，[G-05(b)](../lemma-library.md#g-05) 不能删"最小素因子"（[G-05](#patch-g-05) 补丁）。
+- $\mathbb Z_4$：生成元不能写成两个交换的 2 阶元之积，[G-09](../foundations.md#g-09) 逆命题不能删"互素"（[G-09](#patch-g-09) 补丁）。
 
 ---
 
@@ -531,12 +531,12 @@
   1. 证"$x$ 与 $y$ 同阶"：找一个保持幂、只把 $e$ 对应到 $e$ 的双射把 $x$ 送到 $y$（取逆、共轭、自同构、单同态），或者直接证明 $x^m=e\iff y^m=e$。$ab$ 与 $ba$、$abc$ 与 $bca$ 都是共轭：$ba=a^{-1}(ab)a$。
   2. 求同态像的阶：$\operatorname{ord}f(a)$ 整除 $\operatorname{ord}a$；若 $G'$ 有限，还整除 $\lvert G'\rvert$。两者互素时 $f(a)=e'$。
   3. 求幂的阶：$\operatorname{ord}(a^k)=\operatorname{ord}a/\gcd(\operatorname{ord}a,k)$。
-  4. 交换且阶互素的元素相乘，阶相乘；反过来，有限阶元素可以唯一地拆成交换的、阶互素的部分，而且这些部分都是它的幂。
+  4. 交换且阶互素的元素相乘，可以保证阶相乘（[G-09](../foundations.md#g-09)）。反过来，若 $\operatorname{ord}a=mn$、$\gcd(m,n)=1$，则 $a$ 唯一地写成 $a=bc$，其中 $b,c$ 交换，$\operatorname{ord}b=m$，$\operatorname{ord}c=n$，而且 $b,c$ 都是 $a$ 的幂；唯一性是在预先指定各分量的阶之后才成立的。反复使用得到唯一的素数幂分解：$a=a_1\cdots a_r$，$a_i$ 两两交换，$\operatorname{ord}a_i$ 依次为 $\operatorname{ord}a$ 的各个素数幂因子。
   5. 数奇偶：用 $x\leftrightarrow x^{-1}$ 配对，不动点恰为 $x^2=e$ 的解。
 - **易错点：**
   - 阶无限的情形要单独说明。
   - 一般同态只给出"整除"，不给出"相等"。
-  - $\operatorname{ord}(ab)$ 与 $\operatorname{ord}a$、$\operatorname{ord}b$ 一般没有关系（$S_3$、$D_\infty$）；交换且阶互素时才相乘。
+  - $\operatorname{ord}(ab)$ 与 $\operatorname{ord}a$、$\operatorname{ord}b$ 一般没有关系（$S_3$、$D_\infty$）；"交换且阶互素"可以保证阶相乘，但只是充分条件，不是必要条件：$S_6$ 中 $a=(12)(34)(56)$、$b=(123)$，按从右往左计算 $ab=(243)(56)\neq(134)(56)=ba$，但 $\operatorname{ord}(ab)=6=\operatorname{ord}a\cdot\operatorname{ord}b$。
 - **对应卡片：** [G-35](#g-35)、[G-36(i)](#g-36)、[G-09](../foundations.md#g-09)、[F-01](../foundations.md#f-01)、[F-02](../foundations.md#f-02)、[F-26](../foundations.md#f-26)。
 - **例题：** [题 (1)](hw02-stepwise.md#p-1)[(10)](hw02-stepwise.md#p-10)；[补充题 S1](hw02-stepwise.md#p-s1)、[S2](hw02-stepwise.md#p-s2)；[hw06 (3)](hw06-stepwise.md#p-3)（$p$-群的元素阶刻画）。
 
@@ -555,7 +555,7 @@
 | 子群个数 | $\tau(n)=\prod(a_i+1)$ |
 
   3. $\varphi$ 用 $\varphi(p^a)=p^{a-1}(p-1)$ 与积性来算。
-  4. 判定一个有限群是否循环：$x^d=e$ 的解至多 $d$ 个（[G-12](../lemma-library.md#g-12)），或每个 $d\mid n$ 至多一个 $d$ 阶子群（[G-12](../lemma-library.md#g-12) 补丁）。
+  4. 判定一个有限群是否循环：$x^d=e$ 的解至多 $d$ 个（[G-12](../lemma-library.md#g-12)），或每个 $d\mid n$ 至多一个 $d$ 阶子群（[G-12](#patch-g-12) 补丁）。
 - **易错点：**
   - 求 $\langle g^k\rangle$ 的阶要用 $\gcd(n,k)$，不能用 $n/k$：$\lvert\langle g^{520}\rangle\rvert=2025/5=405$。
   - 非循环群中同阶子群可以不止一个（$V_4$），$d$ 阶元的个数也不再是 $\varphi(d)$。
@@ -569,7 +569,7 @@
   1. 从 Lagrange 定理出发：子群的阶、元素的阶都整除群的阶；阶互素的子群交平凡（[F-04](../foundations.md#f-04)）。
   2. "没有非平凡子群"一类题：任取 $a\neq e$，得 $\langle a\rangle=G$，再排除无限阶与合数阶（[G-37(i)](#g-37)）。
   3. 无限群的问题分两种情形：有无限阶元时用 $\langle g\rangle\cong\mathbb Z$；元素全是有限阶时用 $G=\bigcup_x\langle x\rangle$（[G-37(ii)](#g-37)）。
-  4. 子群的并：两个真子群盖不住全群；$H\cup K$ 是子群当且仅当一个包含另一个（[G-30](hw04-diff.md#g-30) 补丁）。
+  4. 子群的并：两个真子群盖不住全群；$H\cup K$ 是子群当且仅当一个包含另一个（[G-30](#patch-g-30) 补丁）。
 - **无限群反例清单**（只举不证）：
 
 | 现象 | 例子 |
@@ -595,19 +595,19 @@
 | 证明 $N_G(H)=G$ | 已知正规化子 | [F-09(ii)](../foundations.md#f-09) |
 | 指数为 2 | $[G:H]=2$ | [F-03](../foundations.md#f-03) |
 | 写成同态的核 | 能找到同态 $\varphi$ 使 $H=\ker\varphi$ | 同态的核是正规子群（§0） |
-| 唯一性、特征子群 | 唯一的某阶或某指数子群；正规子群的特征子群 | [G-03](../foundations.md#g-03) 补丁 |
-| 交与积 | $A\cap B$、$AB$；$A\cap B\trianglelefteq B$ | [G-38](#g-38) |
+| 唯一性、特征子群 | 唯一的某阶或某指数子群；正规子群的特征子群 | [G-03](#patch-g-03) 补丁 |
+| 交与积 | $A,B\trianglelefteq G$ ⇒ $A\cap B$、$AB$ 正规；$B\le N_G(A)$（如 $A\trianglelefteq G$）⇒ $A\cap B\trianglelefteq B$（充分而不必要） | [G-38](#g-38) |
 | 共轭类之并 | 类结构已知的有限群 | [G-27](hw04-diff.md#g-27) |
-| 最小素因子指数 | $[G:H]=p$ 是 $\lvert G\rvert$ 的最小素因子 | [G-01](../lemma-library.md#g-01) |
+| 最小素因子指数 | 有限群中 $[G:H]=p$ 是 $\lvert G\rvert$ 的最小素因子 | [G-01](../foundations.md#g-01) |
 | 指数阶乘判别 | $\lvert G\rvert\nmid n!$ | [G-02](hw05-diff.md#g-02) |
-| N/C 定理 | $C_G(A)\trianglelefteq N_G(A)$ | [G-05](../lemma-library.md#g-05) 补丁 |
+| N/C 定理 | $C_G(A)\trianglelefteq N_G(A)$ | [G-05](#patch-g-05) 补丁 |
 
 - **正规子群的常用推论：** 与 $[G:N]$ 互素的有限阶元素落入 $N$；$g^{[G:N]}\in N$（[G-20](hw06-diff.md#g-20) 及其补丁）。
 - **易错点：**
   - 正规性可以向下遗传到中间子群（[G-38](#g-38) 推论），但不能跨层传递（[G-03](../foundations.md#g-03) 的 $D_4$ 反例）。
   - $AB$ 未必是子群；它是子群当且仅当 $AB=BA$。
   - 证"非单"时，找到的正规子群要同时非平凡、且是真子群（C.4）。
-- **例题：** [题 (6)](hw02-stepwise.md#p-6)[(7)](hw02-stepwise.md#p-7)[(8)](hw02-stepwise.md#p-8)[(9)](hw02-stepwise.md#p-9)[(11)](hw02-stepwise.md#p-11)；[补充题 S5](hw02-stepwise.md#p-s5)；[hw04 (S2)](hw04-stepwise.md#p-s2)（$S_4$ 的正规子群）；[hw06 (1)](hw06-stepwise.md#p-1)（$2n$ 阶群有指数 2 的正规子群）、[hw06 (7)](hw06-stepwise.md#p-7)（$N_G(P)\trianglelefteq G\Rightarrow P\trianglelefteq G$）。
+- **例题：** [题 (6)](hw02-stepwise.md#p-6)[(7)](hw02-stepwise.md#p-7)[(8)](hw02-stepwise.md#p-8)[(9)](hw02-stepwise.md#p-9)[(11)](hw02-stepwise.md#p-11)；[补充题 S5](hw02-stepwise.md#p-s5)；[hw04 (S2)](hw04-stepwise.md#p-s2)（$S_4$ 的正规子群）；[hw06 (1)](hw06-stepwise.md#p-1)（$n$ 为奇数时，$2n$ 阶群有指数 2 的正规子群；删去"$n$ 奇"看 $A_4$：12 阶，没有指数 2 的子群）、[hw06 (7)](hw06-stepwise.md#p-7)（$N_G(P)\trianglelefteq G\Rightarrow P\trianglelefteq G$）。
 
 ---
 
@@ -637,9 +637,9 @@
 
 <a id="app-7"></a>**(7)** 对 $g\in G$，$g(A\cap B)g^{-1}\subseteq gAg^{-1}\cap gBg^{-1}=A\cap B$。由[题 (6)](hw02-stepwise.md#p-6)，$AB\le G$；又 $g(ab)g^{-1}=(gag^{-1})(gbg^{-1})\in AB$。所以二者都是正规子群。∎（[G-38](#g-38)）
 
-<a id="app-8"></a>**(8)** (a) $C_G(A)$ 是子群，且含于 $N_G(A)$。对 $n\in N_G(A)$、$c\in C_G(A)$、$a\in A$，记 $a'=n^{-1}an\in A$，则 $(ncn^{-1})a(ncn^{-1})^{-1}=nca'c^{-1}n^{-1}=na'n^{-1}=a$，所以 $ncn^{-1}\in C_G(A)$。（另证：$g\mapsto c_g\vert_A$ 是 $N_G(A)\to\operatorname{Aut}(A)$ 的同态，核为 $C_G(A)$。）(b) 由定义，$A\trianglelefteq G\iff$ 一切 $g$ 都满足 $gAg^{-1}=A\iff N_G(A)=G$。∎（[G-05](../lemma-library.md#g-05) 补丁）
+<a id="app-8"></a>**(8)** (a) $C_G(A)$ 是子群，且含于 $N_G(A)$。对 $n\in N_G(A)$、$c\in C_G(A)$、$a\in A$，记 $a'=n^{-1}an\in A$，则 $(ncn^{-1})a(ncn^{-1})^{-1}=nca'c^{-1}n^{-1}=na'n^{-1}=a$，所以 $ncn^{-1}\in C_G(A)$。（另证：$g\mapsto c_g\vert_A$ 是 $N_G(A)\to\operatorname{Aut}(A)$ 的同态，核为 $C_G(A)$。）(b) 由定义，$A\trianglelefteq G\iff$ 一切 $g$ 都满足 $gAg^{-1}=A\iff N_G(A)=G$。∎（[G-05](#patch-g-05) 补丁）
 
-<a id="app-9"></a>**(9)** 对任意 $g\in G$，$gNg^{-1}$ 是 $r$ 阶子群（共轭是自同构）；由唯一性 $gNg^{-1}=N$。∎（[G-03](../foundations.md#g-03) 补丁）
+<a id="app-9"></a>**(9)** 对任意 $g\in G$，$gNg^{-1}$ 是 $r$ 阶子群（共轭是自同构）；由唯一性 $gNg^{-1}=N$。∎（[G-03](#patch-g-03) 补丁）
 
 <a id="app-10"></a>**(10)** 设 $\operatorname{ord}a=n$，则 $f(a)^n=f(a^n)=f(e)=e'$，所以 $f(a)$ 的阶有限且整除 $n$。∎（[G-35](#g-35)）
 
@@ -647,10 +647,10 @@
 
 <a id="app-s1"></a>**(S1)** 记 $X=\{x:\operatorname{ord}x>2\}$。由[题 (1)](hw02-stepwise.md#p-1)，$x\in X\Rightarrow x^{-1}\in X$，且 $x^{-1}\neq x$（否则 $x^2=e$）。所以 $X$ 分成若干对 $\{x,x^{-1}\}$，$\lvert X\rvert$ 是偶数。若 $\lvert G\rvert$ 为偶数，则 $G\setminus X=\{x:x^2=e\}$ 也有偶数个元素；它含 $e$，所以还含某个 $x\neq e$，这就是 2 阶元。∎（[G-35](#g-35)）
 
-<a id="app-s2"></a>**(S2)** 取 $um+vn=1$，令 $b=a^{vn}$、$c=a^{um}$，则 $bc=cb=a$。由 $\gcd(m,v)=\gcd(n,u)=1$，$\operatorname{ord}b=mn/\gcd(vn,mn)=m$，$\operatorname{ord}c=n$。若另有 $a=b'c'=c'b'$，$\operatorname{ord}b'=m$，$\operatorname{ord}c'=n$，则 $a^{vn}=b'^{vn}c'^{vn}=b'^{1-um}=b'$，所以 $b'=b$；同理 $c'=c$。∎（[G-09](../foundations.md#g-09) 补丁）
+<a id="app-s2"></a>**(S2)** 取 $um+vn=1$，令 $b=a^{vn}$、$c=a^{um}$，则 $bc=cb=a$。由 $\gcd(m,v)=\gcd(n,u)=1$，$\operatorname{ord}b=mn/\gcd(vn,mn)=m$，$\operatorname{ord}c=n$。若另有 $a=b'c'=c'b'$，$\operatorname{ord}b'=m$，$\operatorname{ord}c'=n$，则 $a^{vn}=b'^{vn}c'^{vn}=b'^{1-um}=b'$，所以 $b'=b$；同理 $c'=c$。∎（[G-09](#patch-g-09) 补丁）
 
-<a id="app-s3"></a>**(S3)** 记 $\psi(d)$ 为 $d$ 阶元个数。若 $\psi(d)>0$，则所有 $d$ 阶元都生成同一个 $d$ 阶子群，且是它的生成元，所以 $\psi(d)=\varphi(d)$；故总有 $\psi(d)\le\varphi(d)$。而 $\sum_{d\mid n}\psi(d)=n=\sum_{d\mid n}\varphi(d)$，所以 $\psi(n)=\varphi(n)\ge1$，$G$ 有 $n$ 阶元，是循环群。∎（[G-12](../lemma-library.md#g-12) 补丁）
+<a id="app-s3"></a>**(S3)** 记 $\psi(d)$ 为 $d$ 阶元个数。若 $\psi(d)>0$，则所有 $d$ 阶元都生成同一个 $d$ 阶子群，且是它的生成元，所以 $\psi(d)=\varphi(d)$；故总有 $\psi(d)\le\varphi(d)$。而 $\sum_{d\mid n}\psi(d)=n=\sum_{d\mid n}\varphi(d)$，所以 $\psi(n)=\varphi(n)\ge1$，$G$ 有 $n$ 阶元，是循环群。∎（[G-12](#patch-g-12) 补丁）
 
-<a id="app-s4"></a>**(S4)** 设 $G=H\cup K$，$H,K$ 为真子群。不能有 $H\subseteq K$（否则 $G=K$），所以有 $h\in H\setminus K$；同理有 $k\in K\setminus H$。若 $hk\in H$，则 $k\in H$；若 $hk\in K$，则 $h\in K$，都矛盾。三个子群的例子：$V_4=\mathbb Z_2\times\mathbb Z_2$ 是三个 2 阶子群 $\langle(1,0)\rangle$、$\langle(0,1)\rangle$、$\langle(1,1)\rangle$ 之并。∎（[G-30](hw04-diff.md#g-30) 补丁）
+<a id="app-s4"></a>**(S4)** 设 $G=H\cup K$，$H,K$ 为真子群。不能有 $H\subseteq K$（否则 $G=K$），所以有 $h\in H\setminus K$；同理有 $k\in K\setminus H$。若 $hk\in H$，则 $k\in H$；若 $hk\in K$，则 $h\in K$，都矛盾。三个子群的例子：$V_4=\mathbb Z_2\times\mathbb Z_2$ 是三个 2 阶子群 $\langle(1,0)\rangle$、$\langle(0,1)\rangle$、$\langle(1,1)\rangle$ 之并。∎（[G-30](#patch-g-30) 补丁）
 
-<a id="app-s5"></a>**(S5)** $G/N$ 是 $n$ 阶群，所以 $(gN)^n=N$，即 $g^n\in N$。$N$ 不正规时结论不成立：$S_3$ 中 $H=\langle(12)\rangle$ 的指数为 3，而 $(13)^3=(13)\notin H$。∎（[G-20](hw06-diff.md#g-20) 补丁）
+<a id="app-s5"></a>**(S5)** $G/N$ 是 $n$ 阶群，所以 $(gN)^n=N$，即 $g^n\in N$。$N$ 不正规时结论不成立：$S_3$ 中 $H=\langle(12)\rangle$ 的指数为 3，而 $(13)^3=(13)\notin H$。∎（[G-20](#patch-g-20) 补丁）

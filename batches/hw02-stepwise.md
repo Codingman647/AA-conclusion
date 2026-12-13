@@ -210,7 +210,7 @@
 7. <a id="p-8-7"></a>$A\trianglelefteq G\iff$ 对一切 $g\in G$ 有 $gAg^{-1}=A\iff N_G(A)=G$。
     - 【依据】[F-09(ii)](../foundations.md#f-09)（$H\trianglelefteq G\iff N_G(H)=G$）。
 
-∎ 参见 [G-05](../lemma-library.md#g-05)（v0.5 补丁：$C_G(A)$ 是 $N_G(A)\to\operatorname{Aut}(A)$ 的核）。
+∎ 参见 [G-05](hw02-diff.md#patch-g-05)（v0.5 补丁：$C_G(A)$ 是 $N_G(A)\to\operatorname{Aut}(A)$ 的核）。
 
 ---
 
@@ -224,7 +224,7 @@
 3. $N\trianglelefteq G$。
     - 【依据】第 2 步（$g$ 任意）；正规子群的定义。
 
-∎ 参见 [G-03](../foundations.md#g-03)（v0.5 补丁：唯一性 ⇒ 特征 ⇒ 正规）。
+∎ 参见 [G-03](hw02-diff.md#patch-g-03)（v0.5 补丁：唯一性 ⇒ 特征 ⇒ 正规）。
 
 ---
 
@@ -290,7 +290,7 @@
 5. $b'^{vn}=b'^{1-um}=b'(b'^m)^{-u}=b'$，所以 $b'=a^{vn}=b$；同理 $c'=a^{um}=c$。
     - 【依据】第 1 步（$vn=1-um$）；指数律；$b'^m=e$。
 
-∎ 参见 [G-09](../foundations.md#g-09)（v0.5 补丁）。
+∎ 参见 [G-09](hw02-diff.md#patch-g-09)（v0.5 补丁）。
 
 ---
 
@@ -310,7 +310,7 @@
 5. <a id="p-s3-5"></a>对每个 $d\mid n$ 有 $\psi(d)=\varphi(d)$。特别地 $\psi(n)=\varphi(n)\ge1$，$G$ 有 $n$ 阶元 $x$，$G=\langle x\rangle$ 是循环群。
     - 【依据】第 2–4 步（每一项 $\psi(d)\le\varphi(d)$，而两个总和相等）；$\gcd(1,n)=1$；[F-01(ii)](../foundations.md#f-01)。
 
-∎ 参见 [G-12](../lemma-library.md#g-12)（v0.5 补丁）、[G-36](hw02-diff.md#g-36)。
+∎ 参见 [G-12](hw02-diff.md#patch-g-12)（v0.5 补丁）、[G-36](hw02-diff.md#g-36)。
 
 ---
 
@@ -324,7 +324,7 @@
 3. <a id="p-s4-3"></a>例：$V_4=\mathbb Z_2\times\mathbb Z_2$ 的三个非零元 $(1,0)$、$(0,1)$、$(1,1)$ 的阶都是 2。它们生成的三个 2 阶子群都是真子群，并起来是整个 $V_4$。
     - 【依据】外直积的定义（逐分量运算，$2(x,y)=(0,0)$）；[F-01(ii)](../foundations.md#f-01)（$\lvert\langle x\rangle\rvert=\operatorname{ord}x$）；每个元素属于它生成的子群。
 
-∎ 参见 [G-30](hw04-diff.md#g-30)（v0.5 补丁）。
+∎ 参见 [G-30](hw02-diff.md#patch-g-30)（v0.5 补丁）。
 
 ---
 
@@ -338,4 +338,4 @@
 3. 反例：$G=S_3$，$H=\langle(12)\rangle=\{e,(12)\}$，$[G:H]=3$；取 $g=(13)$，则 $g^3=g\notin H$。
     - 【依据】Lagrange（$6/2=3$）；$(13)^2=e$；$(13)\neq e,(12)$。
 
-∎ 参见 [G-20](hw06-diff.md#g-20)（v0.5 补丁）。
+∎ 参见 [G-20](hw02-diff.md#patch-g-20)（v0.5 补丁）。
