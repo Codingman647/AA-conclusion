@@ -124,10 +124,10 @@
   - ④ (ii) 中 $u\notin K$ 是为了排除 $[K(u):K]=1$；漏掉这一句，结论不成立（$u\in K$ 时 $K(u)=K$）。
   - ⑤ (i) 要求 $F/K$ 有限，对无限扩张谈"整除"没有意义。[题 (1)](hw08-stepwise.md#p-1) 中 $u$ 是代数元这一点也来自有限性（[F-33(iv)](../foundations.md#f-33)），不必另设。
 - **条件边界与典型反例：**
-  - (iii) 删"互素"：$\mathbb Q(\sqrt2,\sqrt8)=\mathbb Q(\sqrt2)$，$m=n=2$，次数为 $2<4$；$\mathbb Q(\sqrt[3]2,\omega\sqrt[3]2)$（$\omega=e^{2\pi i/3}$），$m=n=3$，次数为 $6<9$。
+  - (iii) 删"互素"：$\mathbb Q(\sqrt2,\sqrt8)=\mathbb Q(\sqrt2)$，$m=n=2$，次数为 $2<4$；$\mathbb Q(\sqrt[3]2,\omega\sqrt[3]2)$（$\omega=e^{2\pi i/3}$），$m=n=3$，次数为 $6<9$。但删去"互素"后只是**未必**取到 $mn$，不是一定取不到：$\mathbb Q(\sqrt2,\sqrt3)$ 中 $m=n=2$，$\gcd=2$，次数仍为 $4=mn$（[补充题 S4](hw08-stepwise.md#p-s4)）。
   - (ii) 删"素数"：$[\mathbb Q(\sqrt2,\sqrt3):\mathbb Q]=4$，有真中间域 $\mathbb Q(\sqrt2)$，而 $\sqrt2\notin\mathbb Q$ 不生成全域。
   - (iv) 删"互素"：$x^2-2$ 在二次扩张 $\mathbb Q(\sqrt2)$ 中有根。
-  - (v) 删"奇数"：$u=\sqrt2$，$\mathbb Q(u^2)=\mathbb Q\neq\mathbb Q(\sqrt2)$。
+  - (v) 删"奇数"：$u=\sqrt2$，$\mathbb Q(u^2)=\mathbb Q\neq\mathbb Q(\sqrt2)$。但偶数次时 $K(u)=K(u^2)$ 只是**未必**成立：$u=1+\sqrt2$ 在 $\mathbb Q$ 上是 2 次的，而 $u^2=3+2\sqrt2$，$u=(u^2-1)/2$，所以 $\mathbb Q(u)=\mathbb Q(u^2)$。
 - **来源溯源：** [题 (1)](hw08-stepwise.md#p-1)[(3)](hw08-stepwise.md#p-3)；[补充题 S1](hw08-stepwise.md#p-s1)、[S2](hw08-stepwise.md#p-s2)、[S3](hw08-stepwise.md#p-s3)。
 
 ### <a id="g-45"></a>[ADD] G-45 [单扩张] 生成元的操作：上移到中间域、逐个添加、化成多项式、找本原元
@@ -284,7 +284,7 @@
   - (iii) 例（[题 (4)](hw08-stepwise.md#p-4)）：$K=\mathbb Q$，$\theta=\sqrt[3]2-i$，$g=x^6+3x^4-4x^3+3x^2+12x+5$，$n=6$，$(-1)^6g(0)=5$ 不是有理数的平方。所以 $\sqrt{\sqrt[3]2-i}$ 是代数数，极小多项式为 $x^{12}+3x^8-4x^6+3x^4+12x^2+5$，次数 12。
   - (iv)（另证 (ii) 的判别，线性代数路线）对 $\beta\in K(\theta)$，记 $M_\beta$ 为 $K$-线性映射 $y\mapsto\beta y$（$K(\theta)\to K(\theta)$）在基 $1,\theta,\dots,\theta^{n-1}$ 下的矩阵。则 $\det M_\theta=(-1)^ng(0)$；若 $\alpha\in K(\theta)$，则 $\det M_\theta=(\det M_\alpha)^2$ 是 $K$ 中的平方。
 - **考场触发信号：** "$\sqrt{\text{某代数数}}$ 是不是代数数？求极小多项式"；"证明 $g(x^2)$ 不可约"；"$\theta$ 在 $K(\theta)$ 中是不是平方"；"$[K(\sqrt\theta):K]$ 是 $n$ 还是 $2n$"。实例：[题 (4)](hw08-stepwise.md#p-4)；[补充题 S8](hw08-stepwise.md#p-s8) 说明判别法只是充分条件。
-- **一句话复现锚点：** $[K(\alpha):K]$ 只能是 $n$ 或 $2n$。若是 $n$，则 $\alpha$ 与 $-\alpha$ 的极小多项式 $m(x)$、$(-1)^nm(-x)$ 不同，乘起来恰为 $g(x^2)$；比较常数项，$(-1)^ng(0)$ 必须是平方。
+- **一句话复现锚点：** $[K(\alpha):K]$ 只能是 $n$ 或 $2n$。若是 $n$（且 $\theta\neq0$、$1+1\neq0$），则 $\alpha$ 与 $-\alpha$ 的极小多项式 $m(x)$、$(-1)^nm(-x)$ 不同，乘起来恰为 $g(x^2)$；比较常数项，$(-1)^ng(0)$ 必须是平方。
 
 - **详细证明：**
 
@@ -480,7 +480,7 @@
 ### <a id="patch-pool"></a>[PATCH] 常驻反例池
 - $\mathbb Q(\sqrt2,\sqrt8)=\mathbb Q(\sqrt2)$；$\mathbb Q(\sqrt[3]2,\omega\sqrt[3]2)$ 的次数为 $6<9$：次数不互素时 $mn$ 只是上界（[G-44(iii)](#g-44)）。
 - $\mathbb Q\subsetneq\mathbb Q(\sqrt2)\subsetneq\mathbb Q(\sqrt2,\sqrt3)$：4 次扩张有真中间域，"素数次"不能删（[G-44(ii)](#g-44)）。
-- $\mathbb Q\big((\sqrt2)^2\big)=\mathbb Q\neq\mathbb Q(\sqrt2)$：次数为偶数时 $K(u)=K(u^2)$ 不成立（[G-44(v)](#g-44)）。
+- $\mathbb Q\big((\sqrt2)^2\big)=\mathbb Q\neq\mathbb Q(\sqrt2)$：次数为偶数时 $K(u)=K(u^2)$ 未必成立（[G-44(v)](#g-44)；$u=1+\sqrt2$ 时仍有 $\mathbb Q(u)=\mathbb Q(u^2)$）。
 - $\sqrt6=\sqrt2\sqrt3$ 不是 $\mathbb Q(\sqrt2,\sqrt3)$ 的本原元，而 $\sqrt2+\sqrt3$ 是（[G-45(iv)](#g-45)）。
 - $u$ 超越时 $K[u]\subsetneq K(u)$（$u^{-1}\notin K[u]$，[G-45(iii)](#g-45)）。
 - $\sqrt2+\sqrt8$：消去根号得 $x^4-20x^2+36=(x^2-2)(x^2-18)$，不是极小多项式（[G-46](#g-46)）。

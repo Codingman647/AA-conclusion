@@ -129,7 +129,7 @@
 6. （⇒）设 $I\cup J$ 是理想，但 $I\not\subseteq J$ 且 $J\not\subseteq I$。取 $x\in I\setminus J$，$y\in J\setminus I$，则 $x+y\in I\cup J$。
     - 【依据】理想对加法封闭。
 7. <a id="p-4-7"></a>若 $x+y\in I$，则 $y=(x+y)-x\in I$；若 $x+y\in J$，则 $x=(x+y)-y\in J$。两者都与 $x,y$ 的取法矛盾，所以 $I\subseteq J$ 或 $J\subseteq I$。
-    - 【依据】$I$、$J$ 对减法封闭；第 6 步。这正是 [G-30](hw04-diff.md#g-30) 的 v0.5 补丁（$H\cup K$ 是子群 $\iff$ 一个包含另一个）用于加法群 $(R,+)$。
+    - 【依据】$I$、$J$ 对减法封闭；第 6 步。这正是 [G-30](hw02-diff.md#patch-g-30) 的 v0.5 补丁（$H\cup K$ 是子群 $\iff$ 一个包含另一个）用于加法群 $(R,+)$。
 
 **(c)** 设 $U=\bigcup_{k\ge1}I_k$。
 
@@ -325,7 +325,7 @@
     - 【依据】[F-26(i)](../foundations.md#f-26)；[G-41(ii)](hw03-diff.md#g-41)（$\mathbb Z_n\to G$ 的同态与满足 $nx=0$ 的 $x$ 一一对应；在 $\mathbb Z_n$ 中 $nb=0$ 对一切 $b$ 成立）。
 3. <a id="p-s1-3"></a>$\Phi:f\mapsto f(1)$ 是 $\operatorname{End}(\mathbb Z_n)\to\mathbb Z_n$ 的双射；$\Phi(f+g)=\Phi(f)+\Phi(g)$；$\Phi(f\circ g)=f\big(g(1)\big)=g(1)f(1)=\Phi(f)\Phi(g)$；$\Phi(\mathrm{id})=1$。所以 $\Phi$ 是保幺的环同构。
     - 【依据】第 2 步（取 $k=g(1)$；$\mathbb Z_n$ 中 $b$ 的 $c$ 倍就是乘积 $c\cdot b$，见 [F-41](../foundations.md#f-41) 第 4 步）；$\mathbb Z_n$ 交换。
-4. <a id="p-s1-4"></a>环同构把单位一一映成单位，所以 $\Phi$ 限制为单位群的同构 $U\big(\operatorname{End}(\mathbb Z_n)\big)=\operatorname{Aut}(\mathbb Z_n)\cong U(\mathbb Z_n)=\{a:\gcd(a,n)=1\}=U(n)$。
+4. <a id="p-s1-4"></a>设 $n\ge2$（$n=1$ 时 $\mathbb Z_1$ 是零环，按 C.11 不讨论单位，而 $\operatorname{Aut}(\mathbb Z_1)$ 平凡）。环同构把单位一一映成单位，所以 $\Phi$ 限制为单位群的同构 $U\big(\operatorname{End}(\mathbb Z_n)\big)=\operatorname{Aut}(\mathbb Z_n)\cong U(\mathbb Z_n)=\{a:\gcd(a,n)=1\}=U(n)$。
     - 【依据】[F-42(ii)](../foundations.md#f-42)；[F-40(vii)](../foundations.md#f-40)（对 $\Phi$、$\Phi^{-1}$ 使用）；$\Phi$ 保持乘法；[补充题 S7](#p-s7)(c)（$a$ 是单位 $\iff\gcd(a,n)=1$），也见 [G-41(iv)](hw03-diff.md#g-41)。
 
 **(b)** 把 $\mathbb Z\oplus\mathbb Z$ 的元素写成列向量，$e_1=(1,0)^T$，$e_2=(0,1)^T$。

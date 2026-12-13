@@ -67,8 +67,8 @@
 
 
 - **精确命题：**
-  - (i) 设 $A$ 是交换群。$\operatorname{End}(A)$ 在逐点加法与复合下是含幺环，单位群为 $\operatorname{Aut}(A)$。
-  - (ii)（循环群）$A=\mathbb Z$ 或 $\mathbb Z_n$ 时，每个自同态都是"乘以 $f(1)$"：$f(k)=kf(1)$；$\Phi:f\mapsto f(1)$ 是保幺的环同构 $\operatorname{End}(\mathbb Z)\cong\mathbb Z$、$\operatorname{End}(\mathbb Z_n)\cong\mathbb Z_n$。推论：$\operatorname{Aut}(\mathbb Z)=\{\pm\mathrm{id}\}$，$\operatorname{Aut}(\mathbb Z_n)\cong U(\mathbb Z_n)=U(n)$。
+  - (i) 设 $A$ 是交换群。$\operatorname{End}(A)$ 在逐点加法与复合下是含幺环；$A\neq\{0\}$ 时单位群为 $\operatorname{Aut}(A)$（$A=\{0\}$ 时 $\operatorname{End}(A)$ 是零环，按 C.11 不讨论单位）。
+  - (ii)（循环群）$A=\mathbb Z$ 或 $\mathbb Z_n$ 时，每个自同态都是"乘以 $f(1)$"：$f(k)=kf(1)$；$\Phi:f\mapsto f(1)$ 是保幺的环同构 $\operatorname{End}(\mathbb Z)\cong\mathbb Z$、$\operatorname{End}(\mathbb Z_n)\cong\mathbb Z_n$。推论：$\operatorname{Aut}(\mathbb Z)=\{\pm\mathrm{id}\}$；$n\ge2$ 时 $\operatorname{Aut}(\mathbb Z_n)\cong U(\mathbb Z_n)=U(n)$（$n=1$ 时 $\mathbb Z_1$ 是零环，$\operatorname{Aut}(\mathbb Z_1)$ 平凡，按 C.11 不写 $U(\mathbb Z_1)$）。
   - (iii)（$\mathbb Z^r$，$r\ge1$）$f\mapsto$ 以 $f(e_1),\dots,f(e_r)$ 为各列的矩阵，是环同构 $\operatorname{End}(\mathbb Z^r)\cong M_r(\mathbb Z)$；$r\ge2$ 时不交换。推论：$\operatorname{Aut}(\mathbb Z^r)$ 对应 $M_r(\mathbb Z)$ 的单位，它们的行列式为 $\pm1$。
 - **考场触发信号：** "计算 $\mathbb Z$、$\mathbb Z_n$、$\mathbb Z^r$ 的（全部群同态构成的）自同态环"；"证明 $\operatorname{End}(A)$ 是环，求它的单位"；"自同态环是否交换"。
 - **一句话复现锚点：** 自同态由生成元的像决定（[G-41](hw03-diff.md#g-41)）；$f\mapsto f(1)$ 把逐点加法变成加法、把复合变成乘法，关键一行是 $f(g(1))=g(1)f(1)$。
@@ -86,7 +86,7 @@
         - 【依据】[F-26(i)](../foundations.md#f-26)；[G-41(i)(ii)](hw03-diff.md#g-41)。
     3. <a id="g-50-3"></a>$\Phi:f\mapsto f(1)$ 是双射；$\Phi(f+g)=\Phi(f)+\Phi(g)$，$\Phi(f\circ g)=f(g(1))=g(1)f(1)=\Phi(f)\Phi(g)$，$\Phi(\mathrm{id})=1$。
         - 【依据】第 2 步（取 $k=g(1)$；$\mathbb Z_n$ 中 $b$ 的 $c$ 倍等于乘积 $cb$，见 [F-41](../foundations.md#f-41) 第 4 步）；$A$ 的乘法交换。
-    4. <a id="g-50-4"></a>环同构把单位一一映成单位，并在单位群上是群同构：$\operatorname{Aut}(\mathbb Z)\leftrightarrow U(\mathbb Z)=\{\pm1\}$，$\operatorname{Aut}(\mathbb Z_n)\leftrightarrow U(\mathbb Z_n)=\{a:\gcd(a,n)=1\}=U(n)$。
+    4. <a id="g-50-4"></a>环同构把单位一一映成单位，并在单位群上是群同构：$\operatorname{Aut}(\mathbb Z)\leftrightarrow U(\mathbb Z)=\{\pm1\}$，$\operatorname{Aut}(\mathbb Z_n)\leftrightarrow U(\mathbb Z_n)=\{a:\gcd(a,n)=1\}=U(n)$（$n\ge2$，保证 $\mathbb Z_n$ 不是零环）。
         - 【依据】第 1、3 步；[F-40(vii)](../foundations.md#f-40)（对 $\Phi$、$\Phi^{-1}$ 使用）；§0（$\mathbb Z$ 的单位只有 $\pm1$）；[G-57(i)](#g-57)（$\mathbb Z_n$ 的单位）。
 
     **(iii)**
@@ -320,13 +320,13 @@
 
 - **隐藏胶水与易错点：**
   - ① (iii) 的关键是"链"：任意两个理想含于链中同一个理想。两个任意理想之并一般不是理想（(ii)）。
-  - ② (ii) 就是 [G-30](hw04-diff.md#g-30) 的 v0.5 补丁"$H\cup K$ 是子群 $\iff$ 一个包含另一个"用于加法群 $(R,+)$：理想首先是加法子群（本批 [G-30](hw04-diff.md#g-30) 补丁）。
+  - ② (ii) 就是 [G-30](hw02-diff.md#patch-g-30) 的 v0.5 补丁"$H\cup K$ 是子群 $\iff$ 一个包含另一个"用于加法群 $(R,+)$：理想首先是加法子群（本批 [G-30](#patch-g-30) 补丁）。
   - ③ $IJ$ 是有限和之集，不只是乘积 $xy$ 之集；只取乘积，一般对加法不封闭。
   - ④ $IJ\subseteq I\cap J$ 用到 $I$ 是右理想、$J$ 是左理想；非交换环中 $IJ$ 与 $JI$ 可以不同。
-  - ⑤ (v) 需要含幺（写出 $1=x_0+y_0$）与交换（$zx_0=x_0z$）。
+  - ⑤ (v) 需要含幺（写出 $1=x_0+y_0$）与交换（$zx_0=x_0z$）。(v) 只是充分条件，逆命题不成立：$\mathbb Z_6$ 中 $I=J=(3)$，$IJ=(9)=(3)=I\cap J$，但 $I+J=(3)\neq\mathbb Z_6$。
 - **条件边界与典型反例：**
   - $2\mathbb Z\cup3\mathbb Z$ 不是 $\mathbb Z$ 的理想（$2+3=5$）。
-  - $IJ\neq I\cap J$：$I=J=(2)\subseteq\mathbb Z$，$IJ=(4)$。
+  - $IJ\neq I\cap J$：$I=J=(2)\subseteq\mathbb Z$，$IJ=(4)$。删去 $I+J=R$ 后只是**未必**相等：$\mathbb Z_6$ 中 $(3)(3)=(3)=(3)\cap(3)$，而 $(3)+(3)\neq\mathbb Z_6$。
   - 只取乘积不封闭：$\mathbb Z[x]$ 中 $I=J=(2,x)$，$4=2\cdot2$ 与 $x^2=x\cdot x$ 都是乘积，而 $4+x^2$ 不能写成 $I$ 中两个元素之积。
 - **来源溯源：** [题 (4)](hw07-stepwise.md#p-4)；[补充题 S3](hw07-stepwise.md#p-s3)。
 
@@ -427,7 +427,7 @@
   - (iv) $n\ge2$ 恰有 $r$ 个不同素因子时，$\mathbb Z_n$ 恰有 $2^r$ 个幂等元（$e$ 模每个 $p_i^{a_i}$ 为 0 或 1）。
   - (v) 例：$\mathbb Z_{12}\to\mathbb Z_{18}$：$e\in\{0,9\}$，核为 $\mathbb Z_{12}$、$\langle2\rangle$；$\mathbb Z_6\to\mathbb Z_6$：$e\in\{0,1,3,4\}$；$\mathbb Z[i]\to\mathbb Z_5$：零同态与 $a+bi\mapsto a+bt$（$t=2,3$）。
 - **考场触发信号：** "求 $\mathbb Z_m$ 到 $\mathbb Z_n$ 的所有环同态，并确定每个环同态的核"；"求 $\mathbb Z$（$\mathbb Z[i]$）到某个环的全部环同态"；"环同态是否把 1 映到 1"。
-- **一句话复现锚点：** 先按群同态写出 $k\mapsto kb$（$n\mid mb$，[G-41](hw03-diff.md#g-41)），再加一个条件 $b^2=b$；出发环由 1 生成，所以环同态完全由幂等元 $f(1)$ 决定。
+- **一句话复现锚点：** 先按群同态写出 $k\mapsto kb$（$n\mid mb$，[G-41](hw03-diff.md#g-41)），再加一个条件 $b^2=b$。出发环为 $\mathbb Z$、$\mathbb Z_m$（加法群由 1 生成）时，环同态完全由幂等元 $f(1)$ 决定；出发环还有别的生成元时（如 $\mathbb Z[i]$），还要定出其他生成元的像并验证生成关系（$f(i)^2=f(-1)=-f(1)$）：$\mathbb Z[i]\to\mathbb Z_5$ 的 $a+bi\mapsto a+2b$ 与 $a+bi\mapsto a+3b$ 是两个不同的环同态，而 $f(1)$ 都等于 1。
 
 - **详细证明：**
 
@@ -488,11 +488,11 @@
 
 - **精确命题：** 设 $f:R\to S$ 是环的满同态，$K=\ker f$。
   - (i)（对应定理）$J\mapsto f(J)$ 是"$R$ 中含 $K$ 的理想"到"$S$ 的理想"的双射，逆为 $L\mapsto f^{-1}(L)$，两个方向都保持包含关系。
-  - (ii) $R,S$ 交换含幺时：$f\big((a_1,\dots,a_n)\big)=\big(f(a_1),\dots,f(a_n)\big)$；特别地主理想的像是主理想（不需要 $J\supseteq K$）。逆命题不成立。
+  - (ii) $R,S$ 交换含幺时：$f\big((a_1,\dots,a_n)\big)=\big(f(a_1),\dots,f(a_n)\big)$；特别地主理想的像是主理想（不需要 $J\supseteq K$）。逆命题不成立，即使 $J\supseteq K$ 也不成立：这是单向传递，与 (iii) 中素、极大理想的双向对应不同。
   - (iii) $R,S$ 交换（含幺），$J\supseteq K$：$J$ 是素理想 $\iff f(J)$ 是素理想；$J$ 是极大理想 $\iff f(J)$ 是极大理想。
   - (iv)（商环判别）$R$ 交换含幺，$I$ 是理想：$R/I$ 是整环 $\iff I$ 是素理想；$R/I$ 是域 $\iff I$ 是极大理想。所以极大理想都是素理想。
   - (v)（$\mathbb Z$ 与 $\mathbb Z_n$）$\mathbb Z$ 的素理想为 $(0)$ 与 $(p)$，极大理想为 $(p)$（$p$ 为素数）；$\mathbb Z_n$ 的素理想 = 极大理想 = $\langle p\rangle$（$p$ 取遍 $n$ 的素因子）。
-- **考场触发信号：** "满同态 $f$，$J\supseteq\ker f$，证明 $J$ 与 $f(J)$ 同为素（极大、主）理想"；"$R/I$ 是整环（域）当且仅当……"；"求商环、$\mathbb Z_n$ 的素理想与极大理想"；"给出主理想的原像不是主理想的例子"。
+- **考场触发信号：** "满同态 $f$，$J\supseteq\ker f$，证明 $J$ 与 $f(J)$ 同为素（极大）理想"（双向）；"证明主理想的像是主理想"（单向）；"$R/I$ 是整环（域）当且仅当……"；"求商环、$\mathbb Z_n$ 的素理想与极大理想"；"给出主理想的原像不是主理想的例子"。
 - **一句话复现锚点：** $J\supseteq\ker f$ 保证 $f^{-1}(f(J))=J$，再用满射把 $S$ 中的元素提升到 $R$；商环判别就是对 $\pi:R\to R/I$ 用对应定理，看 $\{0\}$ 是否素（极大）。
 
 - **详细证明：**
@@ -589,7 +589,7 @@
 
 - **隐藏胶水与易错点：**
   - ① 本库约定 0 不是零因子：$\mathbb Z_{36}$ 的零因子是 23 个；若教材把 0 也算作零因子，则是 24 个。
-  - ② 理想 $\langle d\rangle$ 只需取 $d\mid n$：一般的 $\langle c\rangle=\langle\gcd(c,n)\rangle$（本批 [G-36](hw02-diff.md#g-36) 补丁）。
+  - ② 理想 $\langle d\rangle$ 只需取 $d\mid n$：一般的 $\langle c\rangle=\langle\gcd(c,n)\rangle$（本批 [G-36](#patch-g-36) 补丁）。
   - ③ $\langle n\rangle=\langle0\rangle=\{0\}$ 也是理想；它是素理想 $\iff n$ 是素数。
   - ④ 幂零元都是 0 或零因子，反之不然：$\mathbb Z_6$ 中 $2$ 是零因子但不幂零。
   - ⑤ 求素理想有两条路：直接用定义（[题 (8)](hw07-stepwise.md#p-8)），或用 $\pi:\mathbb Z\to\mathbb Z_n$ 与对应定理（[G-56](#g-56)）。
@@ -668,10 +668,10 @@
 
 - **详细证明：**
 
-    1. <a id="patch-g-30-1"></a>若 $I\cup J$ 是理想（子环），则它是加法子群，由 [G-30](hw04-diff.md#g-30) 的 v0.5 补丁，$I\subseteq J$ 或 $J\subseteq I$；反之并为较大者，是理想（子环）。
-        - 【依据】§0（理想、子环都是加法子群）；[G-30](hw04-diff.md#g-30)（v0.5 补丁：$H\cup K$ 是子群 $\iff$ 一个包含另一个）。
+    1. <a id="patch-g-30-1"></a>若 $I\cup J$ 是理想（子环），则它是加法子群，由 [G-30](hw02-diff.md#patch-g-30) 的 v0.5 补丁，$I\subseteq J$ 或 $J\subseteq I$；反之并为较大者，是理想（子环）。
+        - 【依据】§0（理想、子环都是加法子群）；[G-30](hw02-diff.md#patch-g-30)（v0.5 补丁：$H\cup K$ 是子群 $\iff$ 一个包含另一个）。
     2. <a id="patch-g-30-2"></a>若 $R=I\cup J$，$I,J$ 是真理想（真子环），则 $(R,+)$ 是两个真子群之并，与"任何群都不是两个真子群之并"矛盾。
-        - 【依据】[G-30](hw04-diff.md#g-30)（v0.5 补丁）。
+        - 【依据】[G-30](hw02-diff.md#patch-g-30)（v0.5 补丁）。
 
 - **来源：** [题 (4)(b)](hw07-stepwise.md#p-4)。
 
@@ -722,7 +722,7 @@
 - $M_2(\mathbb R)$：单环但不是除环，$E_{11}E_{22}=0$，有非平凡左理想（[G-54](#g-54)）。
 - $M_n(\mathbb Z)$：理想为 $M_n(m\mathbb Z)$，不是单环（[G-54](#g-54)）。
 - $2\mathbb Z\cup3\mathbb Z$：两个理想之并不是理想；$(2)(2)=(4)\neq(2)=(2)\cap(2)$（[G-53](#g-53)）。
-- 零乘法的 $\mathbb Z_2\times\mathbb Z_2$：三个真理想之并是全环（[G-30](hw04-diff.md#g-30) 补丁）。
+- 零乘法的 $\mathbb Z_2\times\mathbb Z_2$：三个真理想之并是全环（[G-30](#patch-g-30) 补丁）。
 - $\mathbb Z[x]\supseteq(2,x)$：不是主理想，但在 $\varepsilon:p\mapsto p(0)$ 下的像 $(2)$ 是主理想；$(x)$ 是素理想而不是极大理想（[G-56](#g-56)）。
 - $\pi:\mathbb Z\to\mathbb Z_6$ 与 $J=5\mathbb Z$、$J=(0)$：$J\not\supseteq\ker\pi$ 时极大性、素性都不传递（[G-56](#g-56)）。
 - $\mathbb Z_{12}\to\mathbb Z_{18}$，$k\mapsto3k$：群同态但不是环同态；这一方向没有保幺的环同态（[G-55](#g-55)）。
@@ -756,7 +756,7 @@
 | $\mathbb C$ | $\begin{pmatrix}a&b\\-b&a\end{pmatrix}\subseteq M_2(\mathbb R)$ | $\lvert z\rvert^2=\det$，$\bar z$ 对应转置 |
 | $\mathbb H$ | $\begin{pmatrix}z&w\\-\bar w&\bar z\end{pmatrix}\subseteq M_2(\mathbb C)$ | $N(a)=\det$；非交换除环 |
 | $\operatorname{End}(\mathbb Z)$ | $\mathbb Z$ | $f\mapsto f(1)$；单位群 $\{\pm\mathrm{id}\}$ |
-| $\operatorname{End}(\mathbb Z_n)$ | $\mathbb Z_n$ | 单位群 $\operatorname{Aut}(\mathbb Z_n)\cong U(n)$ |
+| $\operatorname{End}(\mathbb Z_n)$ | $\mathbb Z_n$ | 单位群 $\operatorname{Aut}(\mathbb Z_n)\cong U(n)$（$n\ge2$） |
 | $\operatorname{End}(\mathbb Z^2)$ | $M_2(\mathbb Z)$ | 不交换 |
 
 - **易错点：** 只验证保加法与双射不够；结合律不能跳过；子环不必含原环的 1；形状相似的矩阵环不一定同构（$\begin{pmatrix}a&b\\b&a\end{pmatrix}$ 有零因子）。
@@ -770,17 +770,17 @@
   2. 并：取 $x\in I\setminus J$、$y\in J\setminus I$，看 $x+y$；结论是"一个包含另一个"。
   3. 在 $\mathbb Z$ 中：和对应 $\gcd$，交对应 $\operatorname{lcm}$，积对应乘积。
   4. $IJ\subseteq I\cap J$；交换含幺环中 $I+J=R$ 时取等号。
-- **易错点：** 链条件不能删；$IJ$ 是有限和之集；$IJ=I\cap J$ 要求互素（$I+J=R$）且交换含幺。
-- **对应卡片：** [G-53](#g-53)、[G-30](hw04-diff.md#g-30)（补丁）、[F-39](../foundations.md#f-39)。
+- **易错点：** 链条件不能删；$IJ$ 是有限和之集；"$R$ 交换含幺且 $I+J=R$" 是 $IJ=I\cap J$ 的充分条件，逆命题一般不成立（$\mathbb Z_6$ 中 $I=J=(3)$：$IJ=(3)=I\cap J$，但 $I+J=(3)\neq\mathbb Z_6$）。
+- **对应卡片：** [G-53](#g-53)、[G-30](#patch-g-30)（补丁）、[F-39](../foundations.md#f-39)。
 - **例题：** [题 (4)](hw07-stepwise.md#p-4)；[补充题 S3](hw07-stepwise.md#p-s3)；[hw02 (S4)](hw02-stepwise.md#p-s4)（两个子群之并）。
 
 ### <a id="topic-p"></a>专题 P：单环
 
 - **方法模板：**
-  1. 取理想中的非零元，设法"放大"成单位：域中它本身就是单位；矩阵环中用 $E_{pi}AE_{jq}=a_{ij}E_{pq}$ 把一个非零元素搬到任意位置，乘 $a_{ij}^{-1}$，再求和得 $I_n$。
+  1. 取理想中的非零元，设法"放大"成单位：域中它本身就是单位；矩阵环（系数环 $R$ 含幺）中用 $E_{pi}AE_{jq}=a_{ij}E_{pq}$ 把一个非零元素搬到任意位置，乘 $a_{ij}^{-1}$，再求和得 $I_n$。
   2. 含单位的理想是全环。
-  3. 系数环不是除环时，$M_n(R)$ 的理想是 $M_n(I)$：先求 $R$ 的理想。
-- **易错点：** 单环只管双边理想；非交换时单环不一定是除环（$M_2(\mathbb R)$）；单环要求 $R\neq\{0\}$。
+  3. 系数环 $R$ 含幺但不是除环时，$M_n(R)$ 的理想是 $M_n(I)$：先求 $R$ 的理想（[G-54(iii)](#g-54)）。
+- **易错点：** 单环只管双边理想；非交换时单环不一定是除环（$M_2(\mathbb R)$）；单环要求 $R\neq\{0\}$；矩阵单位法与"理想为 $M_n(I)$"都要求系数环含幺（本库的环不要求含幺）：加法群为 $\mathbb Z_2$、乘法恒为零的环 $R$ 上，$M_2(R)$ 的乘法也恒为零，任意加法子群都是理想，例如 $\Big\{\begin{pmatrix}a&0\\0&0\end{pmatrix}:a\in R\Big\}$ 是理想，但它有 2 个元素，不等于 $M_2(\{0\})$（1 个元素）或 $M_2(R)$（16 个元素）。
 - **对应卡片：** [G-54](#g-54)、[F-38](../foundations.md#f-38)、[F-39](../foundations.md#f-39)。
 - **例题：** [题 (5)](hw07-stepwise.md#p-5)；[补充题 S4](hw07-stepwise.md#p-s4)。
 
@@ -790,7 +790,7 @@
   1. 出发环由 1 生成（$\mathbb Z$、$\mathbb Z_m$）：环同态由 $e=f(1)$ 决定。
   2. 先列群同态的条件（$\mathbb Z_m$ 出发：$me=0$），再加环的条件 $e^2=e$。
   3. 出发环还有别的生成元（如 $\mathbb Z[i]$）：再看生成元满足的关系（$i^2=-1$ ⇒ $f(i)^2=-e$）。
-  4. 核在出发环中：$\ker f_e=\langle n/\gcd(n,e)\rangle$；检验 $\lvert\ker\rvert\cdot\lvert\operatorname{im}\rvert=\lvert R\rvert$。
+  4. 核在出发环中：$\ker f_e=\langle n/\gcd(n,e)\rangle$；出发环有限时检验 $\lvert\ker\rvert\cdot\lvert\operatorname{im}\rvert=\lvert R\rvert$。
 - **结果表：**
 
 | 问题 | 幂等元 $e$ | 环同态 |
@@ -801,24 +801,25 @@
 | $\mathbb Z[i]\to\mathbb Z_5$ | $0,1$ | $0$；$a+bi\mapsto a+2b$；$a+bi\mapsto a+3b$ |
 
 - **易错点：** 先说明是否要求保幺；群同态个数 $\gcd(m,n)$ 不是环同态个数；目标为整环时 $e\in\{0,1\}$。
-- **对应卡片：** [G-55](#g-55)、[G-41](hw03-diff.md#g-41)（补丁）、[F-40](../foundations.md#f-40)。
+- **对应卡片：** [G-55](#g-55)、[G-41](#patch-g-41)（补丁）、[F-40](../foundations.md#f-40)。
 - **例题：** [题 (6)](hw07-stepwise.md#p-6)；[补充题 S5](hw07-stepwise.md#p-s5)；[hw03 (3)](hw03-stepwise.md#p-3)（同一对 $\mathbb Z_{12}\to\mathbb Z_{18}$ 的群同态）。
 
 ### <a id="topic-r"></a>专题 R：理想对应、素理想与极大理想
 
+- **适用范围：** 下面的判别（素 ⇔ 商环为整环，极大 ⇔ 商环为域，极大 ⇒ 素）都在交换含幺环中使用，与 [G-56(iii)(iv)](#g-56) 一致。
 - **方法模板：**
   1. 满同态 $f$、$J\supseteq\ker f$：用 $f^{-1}(f(J))=J$ 与满射提升元素，逐条搬运定义（真理想、素、极大）。
   2. 判别 $I$ 素（极大）：看 $R/I$ 是不是整环（域）；先找一个核恰为 $I$ 的满同态，确定 $R/I$。
   3. 求 $\mathbb Z_n$（或其他商环）的素理想、极大理想：对 $\pi:\mathbb Z\to\mathbb Z_n$ 用对应定理，转到 $\mathbb Z$ 中含 $n\mathbb Z$ 的素（极大）理想 $p\mathbb Z$。
   4. 证明不是主理想：假设等于 $(g)$，用次数、整除、常数项导出矛盾。
-- **易错点：** "满"与"含核"缺一不可；极大 ⇒ 素，反之不然；主理想的原像不一定是主理想。
+- **易错点：** "满"与"含核"缺一不可；交换含幺环中极大 ⇒ 素，反之不然；主理想的像是主理想，原像不一定是（即使含核）；去掉"含幺"后商环判别与"极大 ⇒ 素"都会失效：加法群为 $\mathbb Z_2$、乘法恒为零的交换环 $R$ 只有 $\{0\}$、$R$ 两个理想，所以 $\{0\}$ 是极大理想，但非零元 $a$ 满足 $a^2=0\in\{0\}$，$\{0\}$ 不是素理想，$R/\{0\}\cong R$ 也不是域。
 - **对应卡片：** [G-56](#g-56)、[G-54(i)](#g-54)、[F-40](../foundations.md#f-40)、[F-41](../foundations.md#f-41)、[F-43](../foundations.md#f-43)。
 - **例题：** [题 (7)](hw07-stepwise.md#p-7)[(8)](hw07-stepwise.md#p-8)；[补充题 S6](hw07-stepwise.md#p-s6)。
 
 ### <a id="topic-s"></a>专题 S：零因子、单位与有限环
 
 - **方法模板：**
-  1. 有限环：看乘法映射 $\lambda_a:x\mapsto ax$，单 ⇒ 满 ⇒ 可逆，不单 ⇒ 零因子。
+  1. 有限交换含幺环（$1\neq0$）中的非零元 $a$：看乘法映射 $\lambda_a:x\mapsto ax$，单 ⇒ 满 ⇒ 可逆，不单 ⇒ 零因子（[G-58](#g-58)）。
   2. $\mathbb Z_n$：按 $\gcd(a,n)$ 分出单位与零因子，按"$n$ 的每个素因子整除 $a$"判幂零。
   3. 有限整环是域；有限交换含幺环的素理想都极大。
 - **$\mathbb Z_{36}$ 一览：**
@@ -853,15 +854,15 @@
 
 <a id="app-3"></a>**(3)** $M(a,b)-M(c,d)=M(a-c,b-d)$，$M(a,b)M(c,d)=M(ac-bd,ad+bc)$，$I_2=M(1,0)\in R$，所以 $R$ 是 $M_2(\mathbb R)$ 的交换含幺子环，在矩阵的加法和乘法下构成环。$\varphi(a+bi)=M(a,b)$ 是双射、保持加法；由 $(a+bi)(c+di)=(ac-bd)+(ad+bc)i$，它也保持乘法，且 $\varphi(1)=I_2$。所以 $\mathbb C\cong R$。∎（[G-51](#g-51)）
 
-<a id="app-4"></a>**(4)** (a) 交集含 0、对减法封闭；若 $x$ 在每个 $I_\lambda$ 中，则 $rx,xr$ 也在每个 $I_\lambda$ 中。所以交是理想。(b) 一个包含另一个时，并就是较大的那个。反之若 $I\cup J$ 是理想而两者互不包含，取 $x\in I\setminus J$、$y\in J\setminus I$：$x+y\in I$ 推出 $y\in I$，$x+y\in J$ 推出 $x\in J$，矛盾。(c) $x\in I_a$、$y\in I_b$ 时二者都在 $I_{\max(a,b)}$ 中，所以 $x-y$ 在并中；$rx,xr\in I_a$。所以升链之并是理想。∎（[G-53](#g-53)、[G-30](hw04-diff.md#g-30) 补丁）
+<a id="app-4"></a>**(4)** (a) 交集含 0、对减法封闭；若 $x$ 在每个 $I_\lambda$ 中，则 $rx,xr$ 也在每个 $I_\lambda$ 中。所以交是理想。(b) 一个包含另一个时，并就是较大的那个。反之若 $I\cup J$ 是理想而两者互不包含，取 $x\in I\setminus J$、$y\in J\setminus I$：$x+y\in I$ 推出 $y\in I$，$x+y\in J$ 推出 $x\in J$，矛盾。(c) $x\in I_a$、$y\in I_b$ 时二者都在 $I_{\max(a,b)}$ 中，所以 $x-y$ 在并中；$rx,xr\in I_a$。所以升链之并是理想。∎（[G-53](#g-53)、[G-30](#patch-g-30) 补丁）
 
 <a id="app-5"></a>**(5)** (a) $\mathbb R$ 是域，非零理想含非零元，即含单位，所以等于 $\mathbb R$；$\mathbb R$ 只有平凡理想，是单环。(b) 设理想 $\mathcal I$ 含非零矩阵 $A$，$a_{ij}\neq0$。则 $E_{pi}AE_{jq}=a_{ij}E_{pq}\in\mathcal I$，左乘标量矩阵 $a_{ij}^{-1}I_n$ 得一切 $E_{pq}\in\mathcal I$，于是 $I_n=\sum_pE_{pp}\in\mathcal I$，$\mathcal I=M_n(\mathbb R)$。所以 $M_n(\mathbb R)$ 是单环。∎（[G-54](#g-54)）
 
-<a id="app-6"></a>**(6)** 环同态首先是群同态，形如 $k\mapsto kb$，且 $18\mid12b$，即 $b\in\{0,3,6,9,12,15\}$；又要 $b=f(1)=f(1)^2=b^2$。在 $\mathbb Z_{18}$ 中这 6 个数的平方依次为 $0,9,0,9,0,9$，所以 $b=0$ 或 $9$，而这两个确实给出环同态（$klb=klb^2$）。结果：零同态，核为 $\mathbb Z_{12}$；$k\mapsto9k$，核为 $\{k:18\mid9k\}=\{0,2,4,6,8,10\}=\langle2\rangle$，像为 $\{0,9\}$。两者都不保幺；保幺的环同态不存在，因为 $\mathbb Z_{18}$ 中 $12\cdot1\neq0$。∎（[G-55](#g-55)、[G-41](hw03-diff.md#g-41) 补丁）
+<a id="app-6"></a>**(6)** 环同态首先是群同态，形如 $k\mapsto kb$，且 $18\mid12b$，即 $b\in\{0,3,6,9,12,15\}$；又要 $b=f(1)=f(1)^2=b^2$。在 $\mathbb Z_{18}$ 中这 6 个数的平方依次为 $0,9,0,9,0,9$，所以 $b=0$ 或 $9$，而这两个确实给出环同态（$klb=klb^2$）。结果：零同态，核为 $\mathbb Z_{12}$；$k\mapsto9k$，核为 $\{k:18\mid9k\}=\{0,2,4,6,8,10\}=\langle2\rangle$，像为 $\{0,9\}$。两者都不保幺；保幺的环同态不存在，因为 $\mathbb Z_{18}$ 中 $12\cdot1\neq0$。∎（[G-55](#g-55)、[G-41](#patch-g-41) 补丁）
 
 <a id="app-7"></a>**(7)** 记 $K=\ker f\subseteq J$。$f(J)$ 是理想，$f^{-1}(f(J))=J+K=J$，从而 $J=R\iff f(J)=S$。(a) $J=aR$ 时 $f(J)=f(a)f(R)=f(a)S$。(b) 若 $J$ 素，$uv\in f(J)$，取原像 $x,y$，则 $xy\in f^{-1}(f(J))=J$，所以 $x$ 或 $y$ 在 $J$ 中，$u$ 或 $v$ 在 $f(J)$ 中；反之若 $f(J)$ 素，$xy\in J$ 时 $f(x)f(y)\in f(J)$，所以 $f(x)$ 或 $f(y)$ 在 $f(J)$ 中，$x$ 或 $y$ 在 $f^{-1}(f(J))=J$ 中。(c) $J'\mapsto f(J')$ 是 $R$ 中含 $K$ 的理想到 $S$ 的理想的保序双射（逆为 $f^{-1}$），所以 $J$ 与 $R$ 之间没有别的理想 $\iff$ $f(J)$ 与 $S$ 之间没有别的理想。反例：$\varepsilon:\mathbb Z[x]\to\mathbb Z$，$p\mapsto p(0)$ 是满同态，核为 $(x)$；$J=(2,x)\supseteq(x)$，$\varepsilon(J)=2\mathbb Z$ 是主理想。但若 $(2,x)=(g)$，由 $g\mid2$ 知 $g$ 是常数，由 $g\mid x$ 知 $g=\pm1$，于是 $1\in(2,x)$，而 $(2,x)$ 中元素的常数项都是偶数，矛盾。所以 $J$ 不是主理想，(a) 的逆命题不成立。∎（[G-56](#g-56)）
 
-<a id="app-8"></a>**(8)** $\gcd(a,36)=1$ 时由 Bézout 得逆元；$a\neq0$、$g=\gcd(a,36)>1$ 时 $a\cdot\frac{36}g=0$，$a$ 是零因子；单位不是零因子。所以单位为 $1,5,7,11,13,17,19,23,25,29,31,35$（12 个），零因子为 $2,3,4,6,8,9,10,12,14,15,16,18,20,21,22,24,26,27,28,30,32,33,34$（23 个）。$\mathbb Z_{36}$ 的理想就是加法子群 $\langle d\rangle$（$d\mid36$）。$\langle2\rangle$、$\langle3\rangle$ 是素理想（$p\mid ab\Rightarrow p\mid a$ 或 $p\mid b$），且含它们的理想只有自己和全环，所以也是极大理想；$d=4,6,9,12,18,36$ 时写 $d=pt$（$p$ 素，$1<t<d$），则 $pt\in\langle d\rangle$、$p,t\notin\langle d\rangle$，且 $\langle d\rangle\subsetneq\langle p\rangle$，既不素也不极大；$\langle1\rangle$ 不是真理想。所以素理想 = 极大理想 = $\langle2\rangle,\langle3\rangle$。另证：对 $\pi:\mathbb Z\to\mathbb Z_{36}$ 用[题 (7)](hw07-stepwise.md#p-7)，转到 $\mathbb Z$ 中含 $36\mathbb Z$ 的素理想 $2\mathbb Z$、$3\mathbb Z$。∎（[G-57](#g-57)、[G-56](#g-56)、[G-36](hw02-diff.md#g-36) 补丁）
+<a id="app-8"></a>**(8)** $\gcd(a,36)=1$ 时由 Bézout 得逆元；$a\neq0$、$g=\gcd(a,36)>1$ 时 $a\cdot\frac{36}g=0$，$a$ 是零因子；单位不是零因子。所以单位为 $1,5,7,11,13,17,19,23,25,29,31,35$（12 个），零因子为 $2,3,4,6,8,9,10,12,14,15,16,18,20,21,22,24,26,27,28,30,32,33,34$（23 个）。$\mathbb Z_{36}$ 的理想就是加法子群 $\langle d\rangle$（$d\mid36$）。$\langle2\rangle$、$\langle3\rangle$ 是素理想（$p\mid ab\Rightarrow p\mid a$ 或 $p\mid b$），且含它们的理想只有自己和全环，所以也是极大理想；$d=4,6,9,12,18,36$ 时写 $d=pt$（$p$ 素，$1<t<d$），则 $pt\in\langle d\rangle$、$p,t\notin\langle d\rangle$，且 $\langle d\rangle\subsetneq\langle p\rangle$，既不素也不极大；$\langle1\rangle$ 不是真理想。所以素理想 = 极大理想 = $\langle2\rangle,\langle3\rangle$。另证：对 $\pi:\mathbb Z\to\mathbb Z_{36}$ 用[题 (7)](hw07-stepwise.md#p-7)，转到 $\mathbb Z$ 中含 $36\mathbb Z$ 的素理想 $2\mathbb Z$、$3\mathbb Z$。∎（[G-57](#g-57)、[G-56](#g-56)、[G-36](#patch-g-36) 补丁）
 
 <a id="app-9"></a>**(9)** 设 $a\neq0$。若 $x\mapsto ax$ 是单射，则因 $R$ 有限它也是满射，有 $b$ 使 $ab=1$，$a$ 是单位；否则有 $x\neq y$ 使 $ax=ay$，$a(x-y)=0$，$a$ 是零因子。单位不是零因子，所以恰居其一。有限性不能删：$\mathbb Z$ 中的 $2$。∎（[G-58](#g-58)）
 

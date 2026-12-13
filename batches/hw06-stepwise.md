@@ -335,7 +335,7 @@
 14. $G/G_2\cong G_1$。
     - 【依据】第一同构定理，用于 $\pi_1$。
 
-∎ 参见 [G-08](../foundations.md#g-08)（v0.2 补丁）。
+∎ 参见 [G-08](hw06-diff.md#patch-g-08)（v0.2 补丁）。
 
 ---
 
@@ -411,7 +411,7 @@
 5. <a id="p-14-5"></a>$\mathbb R^*$ 是 $\mathbb R^+$ 与 $U_2$ 的内直积，且 $\Phi:\mathbb R^+\times U_2\to\mathbb R^*$，$\Phi(r,u)=ru$ 是同构，逆映射为 $x\mapsto(\lvert x\rvert,\operatorname{sgn}x)$。
     - 【依据】第 2–4 步；内直积的定义；[G-08(a)](../foundations.md#g-08)（交平凡、乘积为全群的两个正规子群 $H,K$ 给出同构 $H\times K\cong G$）。
 
-∎ 参见 [G-08](../foundations.md#g-08)（v0.2 补丁）。
+∎ 参见 [G-08](hw06-diff.md#patch-g-08)（v0.2 补丁）。
 
 ---
 

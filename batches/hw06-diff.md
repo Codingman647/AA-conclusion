@@ -24,7 +24,7 @@
 | <a id="tbl-11"></a>(11) | $\operatorname{ord}(a,b)=9\iff\operatorname{ord}b=9$ 且 $\operatorname{ord}a\in\{1,3\}$，共 $3\times6=18$ 个 | 解数相乘再做差分 | ADD [G-24](#g-24) |
 | <a id="tbl-12"></a>(12) | $\mathbb Z\times0$ 与 $0\times\mathbb Z$ 交平凡，但 $\mathbb Z$ 中任两个非零子群交非零 | 循环群的商仍循环 | UPGRADE [G-10](#g-10) |
 | <a id="tbl-13"></a>(13) | $\varphi\times\psi$ | — | SKIP |
-| <a id="tbl-14"></a>(14) | 交换群中 $\mathbb R^+\cap U_2=\{1\}$，$\mathbb R^+U_2=\mathbb R^*$ | 交换群中正规性自动成立 | SKIP（并入 [G-08](../foundations.md#g-08) 补丁） |
+| <a id="tbl-14"></a>(14) | 交换群中 $\mathbb R^+\cap U_2=\{1\}$，$\mathbb R^+U_2=\mathbb R^*$ | 交换群中正规性自动成立 | SKIP（并入 [G-08](#patch-g-08) 补丁） |
 | <a id="tbl-15"></a>(15) | $a+bi\mapsto(a,b)$ | — | SKIP |
 
 ---
@@ -531,7 +531,7 @@
 - **精确命题：** 记 $S_G(m)=\#\{x\in G:x^m=e\}$，则：
   1. $S_{\mathbb Z_n}(m)=\gcd(m,n)$；
   2. $S_{G_1\times G_2}(m)=S_{G_1}(m)\,S_{G_2}(m)$（对任意群成立）；
-  3. 对素数幂 $p^k$（$k\ge1$），任意有限群中 $p^k$ 阶元的个数为 $S_G(p^k)-S_G(p^{k-1})$。
+  3. 对素数幂 $p^k$（$k\ge1$），若 $S_G(p^k)$ 有限（例如 $G$ 有限；$G$ 本身可以无限），则 $p^k$ 阶元的个数为 $S_G(p^k)-S_G(p^{k-1})$。
 
   合并得：$\mathbb Z_{n_1}\times\cdots\times\mathbb Z_{n_r}$ 中 $p^k$ 阶元的个数为 $\prod_i\gcd(p^k,n_i)-\prod_i\gcd(p^{k-1},n_i)$。
 - **考场触发信号：** "求 $\mathbb Z_m\oplus\mathbb Z_n$ 中所有 $d$ 阶元 / 它们的个数"；"有多少个 $d$ 阶循环子群"（再除以 $\varphi(d)$）。
@@ -558,7 +558,7 @@
     5. <a id="g-24-5"></a>$x^{p^k}=e\iff\operatorname{ord}x\mid p^k\iff\operatorname{ord}x\in\{1,p,\dots,p^k\}$。
         - 【依据】[F-01](../foundations.md#f-01)（$x^m=e\iff\operatorname{ord}x\mid m$）；算术基本定理。
     6. 阶恰为 $p^k$ 的元素，就是满足 $x^{p^k}=e$ 而不满足 $x^{p^{k-1}}=e$ 的元素，个数为 $S_G(p^k)-S_G(p^{k-1})$。
-        - 【依据】第 5 步分别用于 $k$ 与 $k-1$；后一个解集含于前一个（$x^{p^{k-1}}=e\Rightarrow x^{p^k}=e$）。
+        - 【依据】第 5 步分别用于 $k$ 与 $k-1$；后一个解集含于前一个（$x^{p^{k-1}}=e\Rightarrow x^{p^k}=e$），所以 $S_G(p^k)$ 有限时 $S_G(p^{k-1})$ 也有限，有限集的差集元素个数等于个数之差。
 
     **合并公式**
 
@@ -569,7 +569,7 @@
   - ① 列举时用 [G-10](#g-10)：$\operatorname{ord}(a,b)=\operatorname{lcm}$。它等于 $p^k$ ⟺ 至少一个分量的阶恰为 $p^k$，其余分量的阶整除 $p^k$；并不是"每个分量的阶都是 $p^k$"。
   - ② 一般的 $d$ 不能只做一次差分，需要对 $d$ 的因子做容斥（Möbius 反演）。
   - ③ 求 $d$ 阶**循环子群**的个数时，要除以 $\varphi(d)$。
-  - ④ 公式 3 的数值相减只对有限群有意义。无限群中改用集合差：$\{x:\operatorname{ord}x=p^k\}=\{x:x^{p^k}=e\}\setminus\{x:x^{p^{k-1}}=e\}$。例：$\bigoplus_{\mathbb N}\mathbb Z_p$ 中 $S(p)=S(p^2)=\aleph_0$，但 $p^2$ 阶元个数为 0，不能写成 $\aleph_0-\aleph_0$。
+  - ④ 公式 3 的数值相减只需要解集 $\{x:x^{p^k}=e\}$ 有限（较小的解集随之有限），不需要 $G$ 有限：无限群 $\mathbb Z\times\mathbb Z_p$ 中 $S(p)=p$、$S(1)=1$，恰有 $p-1$ 个 $p$ 阶元。解集无限时改用集合差：$\{x:\operatorname{ord}x=p^k\}=\{x:x^{p^k}=e\}\setminus\{x:x^{p^{k-1}}=e\}$。例：$\bigoplus_{\mathbb N}\mathbb Z_p$ 中 $S(p)=S(p^2)=\aleph_0$，但 $p^2$ 阶元个数为 0，不能写成 $\aleph_0-\aleph_0$。
 - **条件边界与典型反例：**
   - 删"素数幂" → $\mathbb Z_6$ 中取 $d=6$：$S(6)-S(3)=6-3=3$，但 6 阶元只有 $\varphi(6)=2$ 个（多算了 2 阶元 $3$）；正确算法是 $S(6)-S(3)-S(2)+S(1)=2$。
   - 公式 1 删"循环" → $V_4$ 中 $S(2)=4\neq\gcd(2,4)=2$。
@@ -717,7 +717,7 @@
 
 - **隐藏胶水与易错点：**
   - ① 若干正规子群之积仍是正规子群；阶互素的子群交平凡（Lagrange）。
-  - ② 列 $n_p$ 候选时必须穷举 $m$ 的**所有**因子。$p^2q$ 型中 $n_q=p^2$ 这一支最容易漏。$n_q=p$ 只在 $q\mid p-1$ 时可能；$n_q=p^2$ 只要求 $q\mid p^2-1=(p-1)(p+1)$，即 $q\mid p-1$ **或** $q\mid p+1$。其中 $q\mid p+1$ 是只有 $n_q=p^2$ 这一支才可能出现的情形（例如 $A_4$ 有 $n_3=4$，$3\mid2+1$；75 阶非交换群 $(\mathbb Z_5\times\mathbb Z_5)\rtimes\mathbb Z_3$ 有 $n_3=25$，$3\mid5+1$），但 $n_q=p^2$ 并不推出 $q\mid p+1$：147 阶群 $\mathbb F_7^2\rtimes C_3$（生成元作用为数乘 $2$，$2^3\equiv1\pmod7$）有 $n_3=49$，而 $3\mid7-1$、$3\nmid7+1$。所以这里应检查的是 $q\nmid p^2-1$ 整体。
+  - ② 列 $n_p$ 候选时必须穷举 $m$ 的**所有**因子。$p^2q$ 型中 $n_q=p^2$ 这一支最容易漏。$n_q=p$ 只在 $q\mid p-1$ 时可能；$n_q=p^2$ 只要求 $q\mid p^2-1=(p-1)(p+1)$，即 $q\mid p-1$ **或** $q\mid p+1$。其中 $q\mid p+1$ 且 $q\nmid p-1$ 是只有 $n_q=p^2$ 这一支才可能出现的情形（$q=2$、$p$ 为奇素数时 $q$ 同时整除 $p\pm1$，$n_q=p$ 仍然可能：$S_3\times C_3$（18 阶，$p=3$，$q=2$）有 $n_2=3=p$。$q\mid p+1$、$q\nmid p-1$ 的例子： $A_4$ 有 $n_3=4$，$3\mid2+1$；75 阶非交换群 $(\mathbb Z_5\times\mathbb Z_5)\rtimes\mathbb Z_3$ 有 $n_3=25$，$3\mid5+1$），但 $n_q=p^2$ 并不推出 $q\mid p+1$：147 阶群 $\mathbb F_7^2\rtimes C_3$（生成元作用为数乘 $2$，$2^3\equiv1\pmod7$）有 $n_3=49$，而 $3\mid7-1$、$3\nmid7+1$。所以这里应检查的是 $q\nmid p^2-1$ 整体。
   - ③ 阶型 2 只能推出交换，推不出循环。
 - **条件边界与典型反例：**
   - 删"Sylow 全正规" → $S_3$：Sylow 子群 $\mathbb Z_2$、$\mathbb Z_3$ 都循环，但 $n_2=3$，$S_3$ 非交换。
@@ -738,8 +738,8 @@
 - **新触发信号（Sylow 版）：** 若 $n_p>1$ 且 $\lvert G\rvert\nmid n_p!$，则 $G$ 非单。取 $H=N_G(P)$，则 $[G:H]=n_p$，[G-02](hw05-diff.md#g-02) 给出的非平凡正规子群 $K$ 满足 $K\le H\subsetneq G$。等价写法：$G$ 共轭作用于 $\mathrm{Syl}_p(G)$，得 $G\to S_{n_p}$；作用传递 ⇒ 像非平凡 ⇒ 核是真子群；$\lvert G\rvert\nmid n_p!$ ⇒ 核非平凡。适用的阶：$24$（$n_2\in\{1,3\}$）、$36$（$n_3\in\{1,4\}$）、$48$（$n_2\in\{1,3\}$）。
 - **易漏细节：** 证"非单"要同时验证核**非平凡**（来自 $\lvert G\rvert\nmid n!$）和核是**真子群**（来自 $K\le H\neq G$，即 $n_p>1$）。$n_p=1$ 的分支要另外说明 $P$ 是真的非平凡正规子群，这需要 $p\mid\lvert G\rvert$（否则 $P=\{e\}$）且 $\lvert G\rvert$ 不是 $p$ 的方幂。完整分支（设 $p\mid\lvert G\rvert$）：
   - $n_p=1$，$\lvert G\rvert$ 不是 $p$ 的方幂 ⇒ $P$ 是非平凡真正规子群；
-  - $\lvert G\rvert=p^a$，$a\ge2$ ⇒ 由 [G-16](../lemma-library.md#g-16) 取 $p$ 阶正规子群；
-  - $\lvert G\rvert=p$ ⇒ $G\cong\mathbb Z_p$ 是单群（[G-16](../lemma-library.md#g-16) 只给出 $\{e\}$ 与 $G$），不能断言非单；
+  - $\lvert G\rvert=p^a$，$a\ge2$ ⇒ 由 [G-16](../foundations.md#g-16) 取 $p$ 阶正规子群；
+  - $\lvert G\rvert=p$ ⇒ $G\cong\mathbb Z_p$ 是单群（[G-16](../foundations.md#g-16) 只给出 $\{e\}$ 与 $G$），不能断言非单；
   - $n_p>1$ 且 $\lvert G\rvert\nmid n_p!$ ⇒ 用下面的 Sylow 版。
 - **更锐利反例：** 条件 $\lvert G\rvert\nmid n_p!$ 不能删 → $A_5$：$n_5=6$，$60\mid720$，而 $A_5$ 是单群。
 
@@ -826,7 +826,7 @@
 [↑ 索引](../lemma-library.md#g-14)
 <!-- gen:end -->
 
-- **更短锚点（免归纳，不用 [G-15](../lemma-library.md#g-15)）：** 由 [G-18](#g-18) 取法 3，$[N_G(H):H]\equiv[G:H]\equiv0\pmod p$（$H\subsetneq G$ ⇒ $[G:H]$ 是 $p$ 的正幂）。又 $[N_G(H):H]\ge1$，所以它 $\ge p$，即 $H\subsetneq N_G(H)$。同一个同余还给出：有限群中不是 Sylow 子群的 $p$-子群 $H$ 满足 $p\mid[N_G(H):H]$。
+- **更短锚点（免归纳，不用 [G-15](../foundations.md#g-15)）：** 由 [G-18](#g-18) 取法 3，$[N_G(H):H]\equiv[G:H]\equiv0\pmod p$（$H\subsetneq G$ ⇒ $[G:H]$ 是 $p$ 的正幂）。又 $[N_G(H):H]\ge1$，所以它 $\ge p$，即 $H\subsetneq N_G(H)$。同一个同余还给出：有限群中不是 Sylow 子群的 $p$-子群 $H$ 满足 $p\mid[N_G(H):H]$。
 
 - **详细证明：**
 
@@ -861,7 +861,7 @@
 - (4)：已由 [G-11](#g-11)（升级版）阶型 1 覆盖，作为实例写进触发信号。
 - (10)(a)(b)：定义直接验证（交换坐标 / 重组坐标）；删任何条件都配不出有信息量的反例，无独立价值。
 - (13)：$\varphi\times\psi$ 的定义验证，无独立价值。
-- (14)：已由 [G-08](../foundations.md#g-08) 覆盖，触发信号并入 [G-08](../foundations.md#g-08) 补丁。
+- (14)：已由 [G-08](../foundations.md#g-08) 覆盖，触发信号并入 [G-08](#patch-g-08) 补丁。
 - (15)：$a+bi\mapsto(a,b)$ 的定义验证，无独立价值。
 
 ---
@@ -880,7 +880,7 @@
 
 <a id="app-5"></a>**(5)** $175=5^2\cdot7$。$n_7\mid25$ 且 $n_7\equiv1\pmod7$：候选 $1,5,25$ 中 $5\equiv5$、$25\equiv4\pmod7$，故 $n_7=1$。$n_5\mid7$ 且 $n_5\equiv1\pmod5$：$7\equiv2\pmod5$，故 $n_5=1$。Sylow 5-子群 $P$（25 阶）与 Sylow 7-子群 $Q$（7 阶）都正规，$P\cap Q=\{e\}$，$\lvert PQ\rvert=175$，所以 $G\cong P\times Q$。$\lvert P\rvert=5^2$ ⇒ $P$ 交换（[G-04](../foundations.md#g-04) 特例），$Q$ 循环，故 $G$ 交换。∎（[G-11](#g-11)）
 
-<a id="app-6"></a>**(6)** $24=2^3\cdot3$，$n_2\mid3$ 且 $n_2$ 为奇数，故 $n_2\in\{1,3\}$。若 $n_2=1$，Sylow 2-子群（8 阶）就是真的非平凡正规子群。若 $n_2=3$，取 $P\in\mathrm{Syl}_2(G)$，$H=N_G(P)$，则 $[G:H]=n_2=3$。$G$ 左乘作用于 $G/H$，得同态 $\rho:G\to S_3$，其核 $K=\bigcap_g gHg^{-1}\le H\subsetneq G$；又 $\lvert G/K\rvert$ 整除 $\lvert S_3\rvert=6<24$，故 $K\neq\{e\}$。于是 $K$ 是真的非平凡正规子群。两种情形下 $G$ 都不是单群。∎（[G-02](hw05-diff.md#g-02) 补丁）
+<a id="app-6"></a>**(6)** $24=2^3\cdot3$，$n_2\mid3$ 且 $n_2$ 为奇数，故 $n_2\in\{1,3\}$。若 $n_2=1$，Sylow 2-子群（8 阶）就是真的非平凡正规子群。若 $n_2=3$，取 $P\in\mathrm{Syl}_2(G)$，$H=N_G(P)$，则 $[G:H]=n_2=3$。$G$ 左乘作用于 $G/H$，得同态 $\rho:G\to S_3$，其核 $K=\bigcap_g gHg^{-1}\le H\subsetneq G$；又 $\lvert G/K\rvert$ 整除 $\lvert S_3\rvert=6<24$，故 $K\neq\{e\}$。于是 $K$ 是真的非平凡正规子群。两种情形下 $G$ 都不是单群。∎（[G-02](#patch-g-02) 补丁）
 
 <a id="app-7"></a>**(7)** 记 $M=N_G(P)\trianglelefteq G$。任取 $g\in G$：$gPg^{-1}\le gMg^{-1}=M$，且 $\lvert gPg^{-1}\rvert=\lvert P\rvert$。$P$ 是 $G$ 的 Sylow 子群，自然也是 $M$ 的 Sylow 子群，所以 $gPg^{-1}$ 与 $P$ 都是 $M$ 的 Sylow $p$-子群。由 Sylow 第二定理，它们在 $M$ 中共轭；而 $P\trianglelefteq M$，$P$ 在 $M$ 中的共轭只有它自己，故 $gPg^{-1}=P$。由 $g$ 的任意性，$P\trianglelefteq G$。∎（[G-22](#g-22)）
 
@@ -901,7 +901,7 @@
 
 (b) 令 $\sigma((g_1,g_2),g_3)=(g_1,(g_2,g_3))$。两边的乘法都是逐坐标进行，所以 $\sigma$ 保持乘法；它显然是双射。
 
-(c) 内直积 $G=G_1\times G_2$ 意味着 $G_1,G_2\trianglelefteq G$，$G_1\cap G_2=\{e\}$，$G=G_1G_2$。于是每个 $g$ 唯一地写成 $g=g_1g_2$，且 $G_1$ 与 $G_2$ 的元素彼此交换（[G-06](../foundations.md#g-06)）。定义 $\pi_2(g_1g_2)=g_2$：由唯一性良定；由 $g_1g_2h_1h_2=(g_1h_1)(g_2h_2)$ 知是同态；满射；$\ker\pi_2=G_1$。由第一同构定理 $G/G_1\cong G_2$；对称地 $G/G_2\cong G_1$。∎（[G-08](../foundations.md#g-08) 补丁）
+(c) 内直积 $G=G_1\times G_2$ 意味着 $G_1,G_2\trianglelefteq G$，$G_1\cap G_2=\{e\}$，$G=G_1G_2$。于是每个 $g$ 唯一地写成 $g=g_1g_2$，且 $G_1$ 与 $G_2$ 的元素彼此交换（[G-06](../foundations.md#g-06)）。定义 $\pi_2(g_1g_2)=g_2$：由唯一性良定；由 $g_1g_2h_1h_2=(g_1h_1)(g_2h_2)$ 知是同态；满射；$\ker\pi_2=G_1$。由第一同构定理 $G/G_1\cong G_2$；对称地 $G/G_2\cong G_1$。∎（[G-08](#patch-g-08) 补丁）
 
 <a id="app-11"></a>**(11)** 由 [G-10](#g-10)，$\operatorname{ord}(a,b)=\operatorname{lcm}(\operatorname{ord}a,\operatorname{ord}b)$，其中 $\operatorname{ord}a\mid6$，$\operatorname{ord}b\mid9$。$\operatorname{lcm}=9$ ⟺ $9\mid\operatorname{lcm}$ 且 $\operatorname{lcm}\mid9$ ⟺ $\operatorname{ord}b=9$ 且 $\operatorname{ord}a\in\{1,3\}$（$\operatorname{ord}a$ 提供不了因子 9，又必须整除 9）。$\mathbb Z_6$ 中阶整除 3 的元素是 $0,2,4$；$\mathbb Z_9$ 中 9 阶元是满足 $\gcd(b,9)=1$ 的 $b$，即 $1,2,4,5,7,8$。所以 9 阶元恰为
 

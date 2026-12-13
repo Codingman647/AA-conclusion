@@ -453,7 +453,7 @@
 - $(1\,2)(2\,3)=(1\,2\,3)$：不交才能用 lcm 求阶（[G-42](#g-42)）。
 - $(1\,4)(2\,3\,4)$：从右往左是 $(1\,4\,2\,3)$，从左往右是 $(1\,2\,3\,4)$，乘法约定会改变结果（[G-42](#g-42)）。
 - $\langle(1\,3),(1\,2\,3\,4)\rangle\cong D_4$：对换与 $n$-轮换不一定生成 $S_n$（[G-43](#g-43)）。
-- $S_4$ 的全部 2 阶元生成 $S_4$：由一类元素生成的正规子群可能是全群（[G-27](hw04-diff.md#g-27) 补丁）。
+- $S_4$ 的全部 2 阶元生成 $S_4$：由一类元素生成的正规子群可能是全群（[G-27](#patch-g-27) 补丁）。
 
 ---
 
@@ -482,7 +482,7 @@
 | $\mathbb C^*/\mathbb R_{>0}$ | $z\mapsto z/\lvert z\rvert$ | $S^1$ |
 | $\mathbb R^*/\{\pm1\}$ | $x\mapsto\lvert x\rvert$ | $\mathbb R_{>0}$ |
 | $GL_n(\mathbb R)/SL_n(\mathbb R)$ | $\det$ | $\mathbb R^*$ |
-| $S_n/A_n$ | $\mathrm{sgn}$ | $\{\pm1\}$ |
+| $S_n/A_n$（$n\ge2$） | $\mathrm{sgn}$ | $\{\pm1\}$ |
 | $\mathbb C^*/\mu_n$ | $z\mapsto z^n$ | $\mathbb C^*$ |
 | $\mathbb Q/\mathbb Z$ | $x\mapsto e^{2\pi ix}$ | $\mu_\infty$ |
 | $G/Z(G)$ | $a\mapsto f_a$ | $\operatorname{Inn}(G)$ |
@@ -506,9 +506,17 @@
 ### <a id="topic-g"></a>专题 G：求全部同态
 
 - **方法模板（两条路线）：**
-  1. 出发群循环（$\mathbb Z_m$ 或 $\mathbb Z$）：同态对应生成元的像 $x$，条件为 $x^m=e$；核为 $\langle\operatorname{ord}x\rangle$，像为 $\langle x\rangle$。$\mathbb Z_m\to\mathbb Z_n$ 共 $\gcd(m,n)$ 个。
+  1. 出发群循环：同态对应生成元 $1$ 的像 $x$，像都是 $\langle x\rangle$；有限与无限两种出发群要分开写（[G-41](#g-41)）：
+
+     | 出发群 | 生成元的像 $x$ 的条件 | 核 |
+     |---|---|---|
+     | $\mathbb Z_m$ | $x^m=e$ | $\mathbb Z_m$ 中由 $\operatorname{ord}x$ 生成的子群 $\langle\operatorname{ord}x\rangle$ |
+     | $\mathbb Z$，$x$ 有限阶 | 任意 $x$ | $\operatorname{ord}(x)\mathbb Z$ |
+     | $\mathbb Z$，$x$ 无限阶 | 任意 $x$ | $\{0\}$ |
+
+     $\mathbb Z_m\to\mathbb Z_n$ 共 $\gcd(m,n)$ 个；$\operatorname{Hom}(\mathbb Z,G)$ 与 $G$ 一一对应。
   2. 出发群不循环：列出正规子群（核的候选）→ 对每个核 $N$，在目标群中找同构于 $G/N$ 的子群 → 数同构的个数。
-  3. 检验：$\lvert\ker\varphi\rvert\cdot\lvert\operatorname{im}\varphi\rvert=\lvert G\rvert$。
+  3. 检验（$G$ 有限）：$\lvert\ker\varphi\rvert\cdot\lvert\operatorname{im}\varphi\rvert=\lvert G\rvert$。
 - **易错点：** 先验证良定；核在出发群里、像在目标群里；只配生成元的阶是不够的。
 - **对应卡片：** [G-41](#g-41)、[G-39](#g-39)、[G-35(ii)](hw02-diff.md#g-35)、[G-24](hw06-diff.md#g-24)、[G-36](hw02-diff.md#g-36)。
 - **例题：** [题 (3)](hw03-stepwise.md#p-3)；[补充题 S6](hw03-stepwise.md#p-s6)；[hw02 (10)](hw02-stepwise.md#p-10)。
@@ -551,7 +559,7 @@
   4. 由一类元素生成的子群：生成集共轭封闭 ⇒ 生成的子群正规；再验证它非平凡且是真子群，得到"非单"。
 - **易错点：** 共轭公式依赖乘法约定；生成的子群可能是全群；3-轮换生成不了 $S_n$。
 - **对应卡片：** [G-43](#g-43)、[G-27](hw04-diff.md#g-27)、[G-25](hw04-diff.md#g-25)、[G-32](hw05-diff.md#g-32)、[F-29](../foundations.md#f-29)。
-- **例题：** [题 (5)](hw03-stepwise.md#p-5)[(6)](hw03-stepwise.md#p-6)[(7)](hw03-stepwise.md#p-7)；[补充题 S8](hw03-stepwise.md#p-s8)、[S9](hw03-stepwise.md#p-s9)；[hw04 (S2)](hw04-stepwise.md#p-s2)（$S_4$ 的正规子群）；[hw05 (S5)](hw05-stepwise.md#p-s5)（素数次传递置换群的正规子群传递）。
+- **例题：** [题 (5)](hw03-stepwise.md#p-5)[(6)](hw03-stepwise.md#p-6)[(7)](hw03-stepwise.md#p-7)；[补充题 S8](hw03-stepwise.md#p-s8)、[S9](hw03-stepwise.md#p-s9)；[hw04 (S2)](hw04-stepwise.md#p-s2)（$S_4$ 的正规子群）；[hw05 (S5)](hw05-stepwise.md#p-s5)（素数次传递置换群的非平凡正规子群传递；平凡子群 $\{e\}$ 显然不传递）。
 
 ---
 
@@ -586,7 +594,7 @@
 
 <a id="app-6"></a>**(6)** 记 $c=(1\,2\,\cdots\,n)$。$c^k(1\,2)c^{-k}=(1{+}k\ \ 2{+}k)$，所以 $\langle(12),c\rangle$ 含全部相邻对换，等于 $S_n$。$S_3$ 中：$e=(12)^2$，$(132)=(123)^2$，$(13)=(123)(12)$，$(23)=(12)(123)$。∎（[G-43](#g-43)）
 
-<a id="app-7"></a>**(7)** $A_4=\{e,(12)(34),(13)(24),(14)(23),(123),(132),(124),(142),(134),(143),(234),(243)\}$，其中 2 阶元恰为 3 个双对换。它们连同 $e$ 组成 $V_4$，$V_4$ 是子群，所以它们生成 $V_4$。共轭保持轮换型，所以这 3 个元素组成的集合在 $A_4$ 的共轭下封闭，$V_4\trianglelefteq A_4$。$V_4$ 既不是 $\{e\}$ 也不是 $A_4$，所以 $A_4$ 不是单群。∎（[G-27](hw04-diff.md#g-27) 补丁）
+<a id="app-7"></a>**(7)** $A_4=\{e,(12)(34),(13)(24),(14)(23),(123),(132),(124),(142),(134),(143),(234),(243)\}$，其中 2 阶元恰为 3 个双对换。它们连同 $e$ 组成 $V_4$，$V_4$ 是子群，所以它们生成 $V_4$。共轭保持轮换型，所以这 3 个元素组成的集合在 $A_4$ 的共轭下封闭，$V_4\trianglelefteq A_4$。$V_4$ 既不是 $\{e\}$ 也不是 $A_4$，所以 $A_4$ 不是单群。∎（[G-27](#patch-g-27) 补丁）
 
 <a id="app-s1"></a>**(S1)** $z\mapsto\lvert z\rvert$、$z\mapsto z/\lvert z\rvert$、$x\mapsto\lvert x\rvert$、$\det$ 都是满同态，核分别为 $S^1$、$\mathbb R_{>0}$、$\{\pm1\}$、$SL_n(\mathbb R)$。由第一同构定理得四个同构。∎（[G-39](#g-39)）
 
