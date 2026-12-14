@@ -11,6 +11,7 @@
   明确指向补丁的引用（"G-30 的 v0.5 补丁""G-05（v0.5 补丁…）""本批 G-30 补丁"，或该引理只有一个补丁时的
   "G-xx 补丁"）链接到对应的补丁卡 patch-g-xx。
 - 编号位数不限（G-100、F-100 也能识别），编号右侧必须是非数字。
+- 批次编号为 hwNN，参考题批次在后面加一个小写字母（hw06r）；专题字母为 A~Z，之后接两个字母（AA、AB）。
 
 只有生成器自己的锚点命名空间（f-/g-/patch-g-/p-/app-/tbl-/topic(s)/breakdown/skip/appendix/
 supplement/pool/patch-pool）会被剥离；其他手写的 <a id="..."></a> 原样保留。
@@ -25,6 +26,8 @@ from collections import OrderedDict, defaultdict
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FOUND = 'foundations.md'
 LIB = 'lemma-library.md'
+# 批次编号：hw06、hw12；作业之间只给了参考题的批次在前一次作业的编号后加一个小写字母（hw06r）
+BATCH = r'hw\d{2,}[a-z]?'
 
 # ---------------------------------------------------------------- 文件与批次
 
@@ -44,11 +47,11 @@ def batch_order():
     lib = strip(read(LIB))
     lib = lib[lib.find('## 版本记录'):]
     order = []
-    for m in re.finditer(r'batches/(hw\d{2,})-diff\.md', lib):
+    for m in re.finditer(r'batches/(' + BATCH + r')-diff\.md', lib):
         if m.group(1) not in order:
             order.append(m.group(1))
     for name in sorted(os.listdir(os.path.join(ROOT, 'batches'))):
-        m = re.match(r'(hw\d{2,})-diff\.md$', name)
+        m = re.match(r'(' + BATCH + r')-diff\.md$', name)
         if m and m.group(1) not in order:
             order.append(m.group(1))
     return order
@@ -77,9 +80,9 @@ GEN_BLOCK = re.compile(r'<!-- gen:start -->\n.*?<!-- gen:end -->\n\n', re.S)
 LIB_SUB = re.compile(r'^  - \*(?:位置|被引用于)\*.*\n', re.M)
 # 只剥离生成器自己的锚点命名空间（E.4），手写的其他锚点原样保留
 GEN_ID = (r'(?:(?:patch-)?[fg]-\d+(?:-\d+)?|p-[a-z0-9]+(?:-\d+)?|app-[a-z0-9]+|tbl-[a-z0-9]+'
-          r'|topics|topic-[a-z]|breakdown|skip|appendix|supplement|pool|patch-pool)')
+          r'|topics|topic-[a-z]{1,2}|breakdown|skip|appendix|supplement|pool|patch-pool)')
 ANCHOR = re.compile(r'<a id="' + GEN_ID + r'"></a>')
-REF_TEXT = r'(?:[FG]-\d{2,}(?:\([0-9a-z]+\))*|题 \((?:S?\d+|[a-z])\)(?:\([a-z]\))*|\((?:S?\d+)\)(?:\([a-z]\))*|补充题 S\d+|S\d+|hw\d{2,} \(S?\d+\)|附录题 \d+)'
+REF_TEXT = r'(?:[FG]-\d{2,}(?:\([0-9a-z]+\))*|题 \((?:S?\d+|[a-z])\)(?:\([a-z]\))*|\((?:S?\d+)\)(?:\([a-z]\))*|补充题 S\d+|S\d+|' + BATCH + r' \(S?\d+\)|附录题 \d+)'
 GEN_LINK = re.compile(r'\[(' + REF_TEXT + r')\]\(([\w./-]*\.md)?#[a-z0-9-]+\)')
 
 
@@ -123,7 +126,7 @@ RE_FG = re.compile(r'(?<![\w-])([FG])-(\d{2,})(?!\d)((?:\([0-9a-z]+\))*)')
 RE_PATCH_AFTER = re.compile(r'\s*(?:的\s*(v0\.\d+(?:\.\d+)?)\s*补丁|（(v0\.\d+(?:\.\d+)?)\s*补丁|（?(补丁))')
 RE_PROB = re.compile(r'题 ((?:\((?:S?\d+|[a-z])\))+)')
 RE_SUPP = re.compile(r'补充题 (S\d+)((?:、S\d+)*)')
-RE_HW = re.compile(r'(hw\d{2,}) \((S?\d+)\)')
+RE_HW = re.compile(r'(' + BATCH + r') \((S?\d+)\)')
 RE_APP = re.compile(r'附录题 (\d+)')
 
 
@@ -198,7 +201,7 @@ def file_tag(path, order):
         return '基础事实'
     if path == LIB:
         return '索引'
-    m = re.match(r'batches/(hw\d{2,})-(diff|stepwise)\.md', path)
+    m = re.match(r'batches/(' + BATCH + r')-(diff|stepwise)\.md', path)
     return '%s %s' % (m.group(1), 'Diff' if m.group(2) == 'diff' else '逐步')
 
 
@@ -270,8 +273,9 @@ def scan(path, text):
                 elif '专题小结' in h:
                     hid = 'topics'
                     ctx = Ctx(hid, '专题小结')
-                elif re.match(r'专题\s*([A-Z])', h):
-                    x = re.match(r'专题\s*([A-Z])', h).group(1)
+                elif re.match(r'专题\s*([A-Z]{1,2})(?![A-Za-z])', h):
+                    # 专题字母跨批次续编：A~Z 之后接 AA、AB……
+                    x = re.match(r'专题\s*([A-Z]{1,2})(?![A-Za-z])', h).group(1)
                     hid = 'topic-' + x.lower()
                     ctx = Ctx(hid, '专题 ' + x)
                 elif line.startswith('# '):
@@ -376,7 +380,7 @@ def version_batches():
     lib = strip(read(LIB))
     lib = lib[lib.find('## 版本记录'):]
     out = {}
-    for m in re.finditer(r'^- \*\*(v\d+(?:\.\d+)+)\*\*.*?batches/(hw\d{2,})-diff\.md', lib, re.M):
+    for m in re.finditer(r'^- \*\*(v\d+(?:\.\d+)+)\*\*.*?batches/(' + BATCH + r')-diff\.md', lib, re.M):
         out.setdefault(m.group(1), m.group(2))
     return out
 
@@ -392,7 +396,7 @@ def build(order):
     vbatch = version_batches()
 
     def batch_of(path):
-        m = re.match(r'batches/(hw\d{2,})-', path)
+        m = re.match(r'batches/(' + BATCH + r')-', path)
         return m.group(1) if m else None
 
     def patch_target(src, n, patch):

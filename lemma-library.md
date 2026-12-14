@@ -1,7 +1,7 @@
-# 抽象代数中层引理库（v0.9 映射与群论基础 + 环论 + 域扩张初步）
+# 抽象代数中层引理库（v0.11 映射与群论基础 + 有限交换群 + 环论 + 域扩张初步）
 
 > 使用说明：每条包含精确条件、核心复现锚点及已有反例备注。后续做 Diff 时：若发现更一般形式请 `[UPGRADE]`；若补全缺失的边界反例、隐藏验证细节或新触发场景请 `[PATCH]`；若已覆盖请 `[SKIP]`。
-> 本文件即下一批作业的【现有引理库索引】。每批的完整卡片与证明在 `batches/` 目录。标记 *（v0.2 补丁）* 的子条目来自第六次作业，*（v0.3 补丁）* 来自第四次作业，*（v0.4 补丁）* 来自第五次作业，*（v0.5 补丁）* 来自第二次作业，*（v0.6 补丁）* 来自第三次作业，*（v0.7 补丁）* 来自第八次作业，*（v0.8 补丁）* 来自第七次作业（它在第八次作业之后并入），*（v0.9 补丁）* 来自第一次作业（它在第七次作业之后并入），*（v0.8.1 修订）* 来自外部审查后的修订。生成规范见 `conventions.md`。
+> 本文件即下一批作业的【现有引理库索引】。每批的完整卡片与证明在 `batches/` 目录。标记 *（v0.2 补丁）* 的子条目来自第六次作业，*（v0.3 补丁）* 来自第四次作业，*（v0.4 补丁）* 来自第五次作业，*（v0.5 补丁）* 来自第二次作业，*（v0.6 补丁）* 来自第三次作业，*（v0.7 补丁）* 来自第八次作业，*（v0.8 补丁）* 来自第七次作业（它在第八次作业之后并入），*（v0.9 补丁）* 来自第一次作业（它在第七次作业之后并入），*（v0.10 补丁）* 来自第六、七次作业之间的参考题（hw06r），*（v0.11 补丁）* 来自第七、八次作业之间的参考题（hw07r），*（v0.8.1 修订）* 来自外部审查后的修订。生成规范见 `conventions.md`。
 > 约定：①"$p$-群"默认指有限 $p$-群（阶为 $p^n$），涉及无限群时另行注明。②反例标为"反例"或"典型反例"时只表示足以否定删条件后的命题，不声称最小。③压缩索引时必须保留有限性、非平凡性、素数互异等全部条件。④（域论）代数元、超越元、不可约、极小多项式、扩张次数都相对于写明的基域；$\sqrt[3]2$ 指实立方根。⑤环论（自 v0.8 起）：环不要求含幺，环同态不要求保幺，零因子指非零元，"理想"指双边理想，素理想与极大理想都是真理想（`conventions.md` C.11）。⑥幺半群语境（自 v0.9 起）：$(\mathbb Z_n,\cdot)$ 等作为幺半群时，可逆元群对一切 $n\ge1$ 有定义，$U(\mathbb Z_1)$ 是平凡群；按环论谈"单位"时仍要求 $1\neq0$（`conventions.md` C.12）。
 
 ## [映射 / 单满射 / 单位群]
@@ -16,7 +16,8 @@
 - <a id="g-61"></a>**G-61 幺半群的可逆元群**：幺半群 $M$ 中，同时有左逆 $y$ 与右逆 $z$ 的元素满足 $y=z$，逆唯一；全体可逆元 $U(M)$ 在 $M$ 的运算下是群，$(xy)^{-1}=y^{-1}x^{-1}$，$M$ 交换时 $U(M)$ 交换。实例：$U(\operatorname{Map}(X,X))=\operatorname{Sym}(X)$；$U(M_n(k))=GL_n(k)$（$k$ 为域）；$U(\operatorname{End}A)=\operatorname{Aut}A$（$A$ 为交换群）；$(\mathbb Z_n,\cdot)$（$n\ge1$）是交换幺半群，乘法良定，$[a]$ 可逆 $\iff\gcd(a,n)=1$，$U(\mathbb Z_n)=\{[a]:1\le a\le n,\ \gcd(a,n)=1\}$，$\lvert U(\mathbb Z_n)\rvert=\varphi(n)$（$n\ge2$ 时代表可取 $1\le a<n$；$U(\mathbb Z_1)=\{[0]\}$，C.12）。
   - *锚点*：$y=y(xz)=(yx)z=z$；$(xy)(y^{-1}x^{-1})=x(yy^{-1})x^{-1}=e$（先穿的后脱）；结合律从 $M$ 继承。
   - *反例*：只有单侧逆的元素不在 $U(M)$ 中（$\operatorname{Map}(\mathbb N,\mathbb N)$ 中的 $s$）；非交换时 $(xy)^{-1}\neq x^{-1}y^{-1}$（$GL_2(\mathbb R)$ 中 $I+E_{12}$ 与 $I+E_{21}$）；没有单位元的半群（$(2\mathbb Z,\cdot)$）谈不上可逆元。
-  - *位置*：[卡片（hw01 ADD）](batches/hw01-diff.md#g-61)
+  - *（v0.10 补丁）$U(\mathbb Z_n)$ 的类型*：$n\ge2$ 时 $U(\mathbb Z_n)$ 是 $\varphi(n)$ 阶交换群，数出 $x^p=1$ 的解得 $r_p$，再取分拆（**[G-65](#g-65)**）：$U(\mathbb Z_9)\cong\mathbb Z_6$，$U(\mathbb Z_8)\cong\mathbb Z_2\times\mathbb Z_2$，$U(\mathbb Z_{15})\cong\mathbb Z_2\times\mathbb Z_4$；$p$ 为素数时 $U(\mathbb Z_p)\cong\mathbb Z_{p-1}$（**[G-67](#g-67)**）。
+  - *位置*：[卡片（hw01 ADD）](batches/hw01-diff.md#g-61) · [补丁（hw06r）](batches/hw06r-diff.md#patch-g-61)
 
 ## [证正规 / 群作用]
 - <a id="g-01"></a>**G-01 最小素因子指标必正规**：有限群 $G$ 中，若 $[G:H]=p$ 且 $p$ 是整除 $|G|$ 的最小素数，则 $H \trianglelefteq G$。
@@ -101,8 +102,9 @@
 - <a id="g-12"></a>**G-12 方程根数循环判据**：$|G|=n$ 循环 $\iff$ 对每个 $d \mid n$，$x^d=e$ 在 $G$ 中至多有 $d$ 个解。
   - *锚点*：记 $d$ 阶元个数为 $\psi(d)$，若 $\psi(d) \neq 0$ 则单个 $d$ 阶循环子群占满 $d$ 个解，故 $\psi(d)=\varphi(d)$；对比 $\sum_{d \mid n} \psi(d) = n = \sum_{d \mid n} \varphi(d)$ 迫使 $\psi(n)=\varphi(n) \ge 1$。
   - *（v0.5 补丁）子群版*：$\lvert G\rvert=n$ 时，$G$ 循环 $\iff$ 对每个 $d\mid n$，$G$ 至多有一个 $d$ 阶子群 $\iff$ 恰有一个。只对素数 $d$ 要求唯一不够：$Q_8$ 只有一个 2 阶子群，但不循环。
-  - *位置*：[补丁（hw02）](batches/hw02-diff.md#patch-g-12)
-  - *被引用于*（7 处）：**索引** [反例池](#pool)；**hw02 Diff** [拆解表 (S3)](batches/hw02-diff.md#tbl-s3) · [G-36 卡](batches/hw02-diff.md#g-36) · [反例池补丁](batches/hw02-diff.md#patch-pool) · [专题 B](batches/hw02-diff.md#topic-b) · [附录 (S3)](batches/hw02-diff.md#app-s3)；**hw02 逐步** [(S3)](batches/hw02-stepwise.md#p-s3)
+  - *（v0.10 补丁）交换群只需检验素数*：有限**交换**群中，对每个素数 $p$ 至多一个 $p$ 阶子群（或 $x^p=e$ 至多 $p$ 个解）就推出循环（**[G-67](#g-67)**）；非交换时不够（$Q_8$）。新触发：域 $F$ 的乘法群的有限子群循环（$x^d=1$ 在域中至多 $d$ 个根）。
+  - *位置*：[补丁（hw02）](batches/hw02-diff.md#patch-g-12) · [补丁（hw06r）](batches/hw06r-diff.md#patch-g-12)
+  - *被引用于*（20 处）：**索引** [反例池](#pool)；**hw02 Diff** [拆解表 (S3)](batches/hw02-diff.md#tbl-s3) · [G-36 卡](batches/hw02-diff.md#g-36) · [反例池补丁](batches/hw02-diff.md#patch-pool) · [专题 B](batches/hw02-diff.md#topic-b) · [附录 (S3)](batches/hw02-diff.md#app-s3)；**hw02 逐步** [(S3)](batches/hw02-stepwise.md#p-s3)；**hw06r Diff** [拆解表 (S3)](batches/hw06r-diff.md#tbl-s3) · [拆解表 (S4)](batches/hw06r-diff.md#tbl-s4) · [G-66 卡](batches/hw06r-diff.md#g-66) · [G-67 卡 第 15 步](batches/hw06r-diff.md#g-67-15) · [G-12 补丁](batches/hw06r-diff.md#patch-g-12) · [G-12 补丁 第 1 步](batches/hw06r-diff.md#patch-g-12-1) · [反例池补丁](batches/hw06r-diff.md#patch-pool) · [专题 AA](batches/hw06r-diff.md#topic-aa) · [附录 (S3)](batches/hw06r-diff.md#app-s3) · [附录 (S4)](batches/hw06r-diff.md#app-s4)；**hw06r 逐步** [(S3)](batches/hw06r-stepwise.md#p-s3) · [(S4) 第 4 步](batches/hw06r-stepwise.md#p-s4-4) · [(S4)](batches/hw06r-stepwise.md#p-s4)
 - <a id="g-24"></a>**G-24 直积中 $p^k$ 阶元计数**：记 $S_G(m)=\#\{x:x^m=e\}$，则 $S_{\mathbb Z_n}(m)=\gcd(m,n)$，$S_{G_1\times G_2}=S_{G_1}S_{G_2}$；$p$ 为素数、$k\ge1$、$S_G(p^k)$ 有限（例如 $G$ 有限；$G$ 可以无限，如 $\mathbb Z\times\mathbb Z_p$）时，$p^k$ 阶元个数为 $S_G(p^k)-S_G(p^{k-1})$（解集无限时改用集合差，见卡片）。合并得 $\mathbb Z_{n_1}\times\cdots\times\mathbb Z_{n_r}$ 中 $p^k$ 阶元个数为 $\prod\gcd(p^k,n_i)-\prod\gcd(p^{k-1},n_i)$。
   - *锚点*：$mx\equiv0\pmod n$ 的解集为 $\langle n/\gcd(m,n)\rangle$；直积逐分量计数；阶整除 $p^k$ 的元素减去阶整除 $p^{k-1}$ 的元素。
   - *反例*：$d$ 不是素数幂看 $\mathbb Z_6$、$d=6$（$6-3=3\neq\varphi(6)=2$，需要容斥）。
@@ -116,6 +118,20 @@
   - *反例*：删"循环"看 $V_4$（3 个 2 阶子群、3 个 2 阶元）；删"有限"看 $\mathbb Z$（没有 $d\ge2$ 阶子群）。
   - *（v0.8 补丁）理想格*：$\mathbb Z_n$（以及 $\mathbb Z$）的加法子群都是理想，所以 $\mathbb Z_n$ 的理想恰为 $\langle d\rangle$（$d\mid n$，$\lvert\langle d\rangle\rvert=n/d$），$\langle c\rangle=\langle\gcd(c,n)\rangle$，$\langle d\rangle\subseteq\langle d'\rangle\iff d'\mid d$。一般环中加法子群不必是理想（$\mathbb Z\subseteq\mathbb Q$）。
   - *位置*：[卡片（hw02 ADD）](batches/hw02-diff.md#g-36) · [补丁（hw07）](batches/hw07-diff.md#patch-g-36)
+
+## [有限交换群]
+- <a id="g-65"></a>**G-65 有限交换群的两种标准形与同构类计数**：有限交换群 $G$（$\lvert G\rvert=n$）的初等因子（由基本定理唯一确定的素数幂阶循环因子的阶）中，素数 $p$ 的方幂有 $r_p$ 个，指数从大到小为 $e_{p,1}\ge e_{p,2}\ge\cdots$（不足补 0）。$n>1$ 时令 $t=\max_pr_p$、$d_i=\prod_pp^{e_{p,t+1-i}}$，则 $1<d_1\mid d_2\mid\cdots\mid d_t$，$G\cong\mathbb Z_{d_1}\times\cdots\times\mathbb Z_{d_t}$，满足这两条的整数列唯一（不变因子）。两个有限交换群同构 $\iff$ 初等因子相同 $\iff$ 不变因子相同。$n=p_1^{a_1}\cdots p_s^{a_s}$（$p_i$ 为互异素数，$a_i\ge1$）阶交换群恰有 $P(a_1)\cdots P(a_s)$ 个同构类（$P$ 为分拆数）；$n$ 阶交换群都循环 $\iff$ $n$ 无平方因子。不变量：$x^p=e$ 的解数为 $p^{r_p}$；$n>1$ 时元素阶的最大值为 $d_t$，且每个元素的阶整除 $d_t$。例：72 阶交换群 6 类，不变因子形式为 $\mathbb Z_{72}$、$\mathbb Z_3\times\mathbb Z_{24}$、$\mathbb Z_2\times\mathbb Z_{36}$、$\mathbb Z_6\times\mathbb Z_{12}$、$\mathbb Z_2\times\mathbb Z_2\times\mathbb Z_{18}$、$\mathbb Z_2\times\mathbb Z_6\times\mathbb Z_6$。
+  - *锚点*：初等因子 = 每个素数的指数各取一个分拆；不变因子 = 各素数的指数从大到小排好、同一名次相乘；互化只用 $\mathbb Z_{ab}\cong\mathbb Z_a\times\mathbb Z_b$（$\gcd(a,b)=1$，**[G-10](#g-10)**）。
+  - *反例*：$\mathbb Z_4\times\mathbb Z_{18}\cong\mathbb Z_2\times\mathbb Z_{36}$（前者不是不变因子形式）；$\mathbb Z_6\times\mathbb Z_{12}\not\cong\mathbb Z_2\times\mathbb Z_{36}$；$\mathbb Z_4\times\mathbb Z_4$ 与 $\mathbb Z_2\times\mathbb Z_8$ 的 $x^2=e$ 解数相同而不同构；$D_4$、$Q_8$ 非交换，不在计数之内。
+  - *位置*：[卡片（hw06r ADD）](batches/hw06r-diff.md#g-65)
+- <a id="g-66"></a>**G-66 有限交换群满足 Lagrange 逆命题**：$G$ 是有限交换群，$d$ 是 $\lvert G\rvert$ 的正因子 ⇒ $G$ 有 $d$ 阶子群，从而有指数为 $d$ 的子群与 $d$ 阶商群。（任意有限群对素数幂 $p^k\mid\lvert G\rvert$ 都有 $p^k$ 阶子群：Sylow 第一定理 + **[G-16](#g-16)**。）
+  - *锚点*：对 $\lvert G\rvert$ 归纳：取素数 $p\mid d$，Cauchy 给出 $p$ 阶子群 $N$，在交换群 $G/N$ 中取 $d/p$ 阶子群，用对应定理拉回；另法：Sylow 分解后在各 Sylow 子群中用 **[G-16](#g-16)**。
+  - *反例*：删"交换"看 $A_4$（12 阶，没有 6 阶子群）；交换只是充分条件（$S_3$ 对 6 的每个正因子都有子群）；子群不唯一（$V_4$ 有 3 个 2 阶子群）。
+  - *位置*：[卡片（hw06r ADD）](batches/hw06r-diff.md#g-66)
+- <a id="g-67"></a>**G-67 有限交换群的方次数与循环判据**：$G$ 是有限交换群，$m$ 为元素阶的最大值 ⇒ 每个元素的阶整除 $m$；$G$ 循环 $\iff m=\lvert G\rvert\iff$ 对每个素数 $p$，$x^p=e$ 至多 $p$ 个解 $\iff$ 对每个素数 $p$ 至多一个 $p$ 阶子群。推论：域 $F$ 的乘法群 $F^*$ 的有限子群循环（有限域的乘法群、$p$ 为素数时的 $U(\mathbb Z_p)$ 都循环）。
+  - *锚点*：若 $\operatorname{ord}x\nmid m$，取素数 $p$ 使 $v_p(\operatorname{ord}x)>v_p(m)$，把 $x$ 的阶削成 $p^s$、把最大阶元的阶中的 $p$ 削掉，二者交换且阶互素，乘积的阶 $p^sm'>m$（**[G-09](#g-09)**）；域中 $x^m-1$ 至多 $m$ 个根，所以 $\lvert G\rvert\le m$。
+  - *反例*：删"交换"看 $S_3$（最大阶 3，而 $2\nmid3$）与 $Q_8$（每个素数阶的子群唯一而不循环）；删"有限"看 $\mathbb Q/\mathbb Z$（没有最大阶）与 $\mathbb Q^*$（不循环）；把域换成除环看 $Q_8\le\mathbb H^*$。
+  - *位置*：[卡片（hw06r ADD）](batches/hw06r-diff.md#g-67)
 
 ## [p-群刚性 / 商群拉回]
 - <a id="g-13"></a>**G-13 有限 $p$-群非平凡正规子群必撞中心**：有限 $p$-群中，$\{e\} \neq N \trianglelefteq G \implies N \cap Z(G) \neq \{e\}$。（特例：$N=G$ 得非平凡有限 $p$-群 $Z(G) \neq \{e\}$。）
@@ -270,6 +286,16 @@
   - *反例*：$\varepsilon:\mathbb Z[x]\to\mathbb Z$（$p\mapsto p(0)$）下 $(2,x)$ 不是主理想而像 $(2)$ 是；删"$J\supseteq\ker f$"看 $\mathbb Z\to\mathbb Z_6$ 与 $5\mathbb Z$、$(0)$；删"满"看 $\mathbb Z\hookrightarrow\mathbb Q$；$(x)\subseteq\mathbb Z[x]$ 素而不极大；商环判别删"含幺"看零乘法环 $R$（加法群 $\mathbb Z_2$）：$\{0\}$ 极大而不素，$R/\{0\}$ 不是域。
   - *位置*：[卡片（hw07 ADD）](batches/hw07-diff.md#g-56)
 
+## [有限生成理想 / 满自同态]
+- <a id="g-68"></a>**G-68 理想有限生成 ⇔ 理想升链稳定**：$R$ 为任意环（不要求交换、含幺），$(S)$ 为含 $S$ 的最小理想。理想升链 $I_1\subseteq I_2\subseteq\cdots$ 之并若有限生成，则等于某个 $I_N$；$R$ 的理想都有限生成 $\iff$ $R$ 的理想升链都在有限步后稳定（"⇐"用选择公理）。$\mathbb Z$ 与域 $K$ 上的 $K[x]$ 的理想都是主理想（带余除法），域、有限环的理想都有限生成。
+  - *锚点*：链之并是理想；有限个生成元各在链的某一项，取下标最大的那一项，它包含全部生成元，从而包含整个并集。
+  - *反例*：$F^{\mathbb N}$（$F$ 为域，逐分量运算）中有限支撑序列组成的理想不是有限生成的；$\mathbb Q[x_1,x_2,\dots]$ 中 $(x_1)\subsetneq(x_1,x_2)\subsetneq\cdots$ 不稳定（只举不证）；两个理想之并一般不是理想（$2\mathbb Z\cup3\mathbb Z$），升链之并才是。
+  - *位置*：[卡片（hw07r ADD）](batches/hw07r-diff.md#g-68)
+- <a id="g-69"></a>**G-69 理想都有限生成的环，其满自同态是同构**：$R$ 为任意环（不要求交换、含幺），$f:R\to R$ 是满的环同态，则 $\ker f\subseteq\ker f^2\subseteq\cdots$，若某个 $\ker f^N=\ker f^{N+1}$，则 $f$ 单。所以 $R$ 的理想都有限生成时，$R$ 到自身的满的环同态都是环同构（第十四届全国大学生数学竞赛决赛题）。只能"满 ⇒ 单"：$K[x]$（$K$ 为域）的理想都有限生成，而 $f(x)\mapsto f(x^2)$ 单而不满。
+  - *锚点*：核链在第 $N$ 步停住；$a\in\ker f$ 用 $f^N$ 满写成 $f^N(b)$，则 $f^{N+1}(b)=0$，$b\in\ker f^{N+1}=\ker f^N$，$a=0$。
+  - *反例*：删"理想都有限生成"看 $F^{\mathbb N}$ 上的左移 $\sigma$（满而不单，$\ker\sigma^n$ 严格递增）；单 ⇏ 满看 $K[x]$ 上 $f(x)\mapsto f(x^2)$。
+  - *位置*：[卡片（hw07r ADD）](batches/hw07r-diff.md#g-69)
+
 ## [零因子 / 单位 / 有限环]
 - <a id="g-57"></a>**G-57 $\mathbb Z_n$ 的元素与理想**（$n\ge2$）：$a$ 是单位 $\iff\gcd(a,n)=1$（$\varphi(n)$ 个）；非零的 $a$ 是零因子 $\iff\gcd(a,n)>1$（$n-1-\varphi(n)$ 个）；$a$ 幂零 $\iff n$ 的每个素因子整除 $a$（$n/\operatorname{rad}(n)$ 个）；理想 = 加法子群 = $\langle d\rangle$（$d\mid n$，共 $\tau(n)$ 个，$\lvert\langle d\rangle\rvert=n/d$）；素理想 = 极大理想 = $\langle p\rangle$（$p$ 为 $n$ 的素因子）；$\mathbb Z_n$ 是整环 $\iff$ 是域 $\iff n$ 是素数。例：$\mathbb Z_{36}$ 有 12 个单位、23 个零因子、6 个幂零元、9 个理想，素（极大）理想为 $\langle2\rangle,\langle3\rangle$。
   - *锚点*：一切看 $g=\gcd(a,n)$：$g=1$ 用 Bézout 求逆，$g>1$ 时 $a\cdot\frac ng=0$。
@@ -280,6 +306,11 @@
   - *锚点*：$x\mapsto ax$ 单 ⇒ 满 ⇒ $ab=1$；不单 ⇒ $a(x-y)=0$。
   - *反例*：删"有限"看 $\mathbb Z$（$2$ 既不是单位也不是零因子；整环而非域）与 $(x)\subseteq\mathbb Z[x]$（素而不极大）。
   - *位置*：[卡片（hw07 ADD）](batches/hw07-diff.md#g-58)
+
+- <a id="g-70"></a>**G-70 整环何时是域；有限维无零因子环是除环**：$R$ 是整环，$F\subseteq R$ 是子环且是域 ⇒ $1_F=1_R$；若 $\dim_FR<\infty$，则 $R$ 是域。$D$ 是含幺环，$1\neq0$，没有零因子，$F\subseteq D$ 是子环且是域，$D$ 是有限维左 $F$-线性空间 ⇒ $D$ 是除环（如 $\mathbb H$）。只有有限个理想的整环是域（特别地，有限整环是域）。推论：$E/F$ 是有限扩张，$R$ 是 $E$ 的子环且 $F\subseteq R$ ⇒ $R$ 是域。
+  - *锚点*：消去律 ⇒ $x\mapsto ax$（非交换时用 $x\mapsto xa$）单 ⇒（有限维）满 ⇒ $ab=1$（**[G-60](#g-60)**）；理想有限 ⇒ $(a^m)=(a^n)$（$m<n$）⇒ $a^m=a^nr$ ⇒ 消去 $a^m$ 得 $1=a\cdot a^{n-m-1}r$。
+  - *反例*：删"有限维"看 $\mathbb Q[x]$（$\mathbb Q\subseteq\mathbb Q[x]\subseteq\mathbb Q(x)$）；删"无零因子"看 $F\times F$、$M_2(\mathbb R)$；"有限个理想"一条删"整环"看 $\mathbb Z_4$，删"有限个"看 $\mathbb Z$。
+  - *位置*：[卡片（hw07r ADD）](batches/hw07r-diff.md#g-70)
 
 ## [域扩张次数 / 塔定律]
 - <a id="g-44"></a>**G-44 塔定律的整除推论**：$F/K$ 是有限扩张，$E$ 是中间域 ⇒ $[E:K]$ 与 $[F:E]$ 都整除 $[F:K]$；特别地，每个 $u\in F$ 都代数，且 $[K(u):K]\mid[F:K]$。$[F:K]=p$ 为素数 ⇒ 中间域只有 $K$ 与 $F$，每个 $u\in F\setminus K$ 都满足 $F=K(u)$。$\alpha,\beta$ 在 $K$ 上代数，$[K(\alpha):K]=m$，$[K(\beta):K]=n$ ⇒ $[K(\alpha,\beta):K]\le mn$ 且被 $\operatorname{lcm}(m,n)$ 整除；$\gcd(m,n)=1$ ⇒ $[K(\alpha,\beta):K]=mn$。$F/K$ 有限，$f\in K[x]$ 不可约，$\deg f=d>1$，$\gcd(d,[F:K])=1$ ⇒ $f$ 在 $F$ 中无根。$u$ 在 $K$ 上代数且 $[K(u):K]$ 为奇数 ⇒ $K(u)=K(u^2)$。
@@ -314,11 +345,11 @@
   - *位置*：[卡片（hw08 ADD）](batches/hw08-diff.md#g-49)
 
 ## <a id="pool"></a>[常驻反例池（已登记）]
-- $S_3$（最小非交换群；$pq$ 阶在 $p \mid q-1$ 时不循环；$\langle(12)\rangle$ 不正规时 [G-20](#g-20)、[G-21](#g-21) 失效；*（v0.3 补丁）* 自然作用的三个稳定化子共轭但互不相同（[G-28](#g-28)），单个元素的不动点数未必等于轨道数（对换的 1 个不动点恰好等于轨道数，$e$ 与 3-轮换不等），平均值一定等于轨道数（[G-29](#g-29)）；*（v0.4 补丁）* $\langle(12)\rangle$ 与 $\langle(13)\rangle$ 使 Poincaré 不等式取严格不等号（[G-34](#g-34)），$N=\langle(12)\rangle$ 不正规时 $N$-轨道不等长（[G-32](#g-32)）；*（v0.5 补丁）* $\langle(12)\rangle\langle(13)\rangle$ 不是子群（[G-38](#g-38)）；$C_{S_3}(\langle(12)\rangle)$ 不正规，$A_3$ 正规而不在中心（[G-05](#g-05)）；三个 2 阶子群彼此共轭但都不正规（[G-03](#g-03)）；$(13)^3\notin\langle(12)\rangle$（[G-20](#g-20)）；$a=(12)$、$b=(23)$、$c=(123)$ 时 $abc=(132)$ 而 $acb=e$（[G-35](#g-35)）；*（v0.6 补丁）* $S_3\to\mathbb Z_6$ 只有 2 个同态，$r\mapsto2$、$s\mapsto3$ 不是同态（[G-41](#g-41)））
-- $A_4$（$12$ 阶无 $6$ 阶子群，拉格朗日逆命题反例；$n_3=4$；无指数 2 子群（[G-17](#g-17)）；$N=V_4$、$P=\langle(12)(34)\rangle$ 时 Frattini 失效（[G-21](#g-21)）；*（v0.3 补丁）* 类长 $1,3,4,4$，3-轮换分裂成 $(123)$、$(132)$ 两类（[G-26](#g-26)）；没有 6 阶子群由 [G-27](#g-27) 证明；$V_4$ 是指数 3 的正规子群，$(12)(34)$ 的类在 $V_4$ 中分成 3 类（[G-26](#g-26) 删"指数 2"）；*（v0.6 补丁）* 3 个 2 阶元生成 $V_4$，$A_4$ 非单（[G-27](#g-27)））
+- $S_3$（最小非交换群；$pq$ 阶在 $p \mid q-1$ 时不循环；$\langle(12)\rangle$ 不正规时 [G-20](#g-20)、[G-21](#g-21) 失效；*（v0.3 补丁）* 自然作用的三个稳定化子共轭但互不相同（[G-28](#g-28)），单个元素的不动点数未必等于轨道数（对换的 1 个不动点恰好等于轨道数，$e$ 与 3-轮换不等），平均值一定等于轨道数（[G-29](#g-29)）；*（v0.4 补丁）* $\langle(12)\rangle$ 与 $\langle(13)\rangle$ 使 Poincaré 不等式取严格不等号（[G-34](#g-34)），$N=\langle(12)\rangle$ 不正规时 $N$-轨道不等长（[G-32](#g-32)）；*（v0.5 补丁）* $\langle(12)\rangle\langle(13)\rangle$ 不是子群（[G-38](#g-38)）；$C_{S_3}(\langle(12)\rangle)$ 不正规，$A_3$ 正规而不在中心（[G-05](#g-05)）；三个 2 阶子群彼此共轭但都不正规（[G-03](#g-03)）；$(13)^3\notin\langle(12)\rangle$（[G-20](#g-20)）；$a=(12)$、$b=(23)$、$c=(123)$ 时 $abc=(132)$ 而 $acb=e$（[G-35](#g-35)）；*（v0.6 补丁）* $S_3\to\mathbb Z_6$ 只有 2 个同态，$r\mapsto2$、$s\mapsto3$ 不是同态（[G-41](#g-41)）；*（v0.10 补丁）* 元素阶的最大值为 3 而 $2\nmid3$（[G-67](#g-67) 需要交换）；非交换而对 6 的每个正因子都有子群（[G-66](#g-66) 的"交换"只是充分条件））
+- $A_4$（$12$ 阶无 $6$ 阶子群，拉格朗日逆命题反例；$n_3=4$；无指数 2 子群（[G-17](#g-17)）；$N=V_4$、$P=\langle(12)(34)\rangle$ 时 Frattini 失效（[G-21](#g-21)）；*（v0.3 补丁）* 类长 $1,3,4,4$，3-轮换分裂成 $(123)$、$(132)$ 两类（[G-26](#g-26)）；没有 6 阶子群由 [G-27](#g-27) 证明；$V_4$ 是指数 3 的正规子群，$(12)(34)$ 的类在 $V_4$ 中分成 3 类（[G-26](#g-26) 删"指数 2"）；*（v0.6 补丁）* 3 个 2 阶元生成 $V_4$，$A_4$ 非单（[G-27](#g-27)）；*（v0.10 补丁）* 有限交换群满足 Lagrange 逆命题，$A_4$ 说明 [G-66](#g-66) 的"交换"不能删）
 - $D_4$（$8$ 阶非交换 $2$-群；正规性不传递；$\langle s\rangle$ 非 Sylow，自正规化失效（[G-22](#g-22)））；$N=\langle r^2,s\rangle$、$P=\langle s\rangle$ 时 Frattini 失效（[G-21](#g-21)）；$p=q=2$ 时说明 [G-11](#g-11) 的 $p^2q$ 型必须要求 $p\neq q$；*（v0.4 补丁）* $D_4\hookrightarrow S_4$，说明 [G-33](#g-33) 的唯一极小子群条件不能删；交换概率 $5/8$（[G-29](#g-29)）；*（v0.6 补丁）* $D_4/Z(D_4)\cong V_4$（[G-40](#g-40)）；$\langle(13),(1234)\rangle\cong D_4$（[G-43](#g-43)））
-- $Q_8$（所有子群正规但非交换；非平凡子群全交于中心；*（v0.4 补丁）* 忠实置换作用至少需要 8 个点（[G-33](#g-33)）；类长 $1,1,2,2,2$，交换概率 $5/8$（[G-29](#g-29)）；*（v0.5 补丁）* 只有一个 2 阶子群却不循环（[G-12](#g-12)））
-- $V_4$（互素条件失效时乘积阶反例；非循环交换群最小例；*（v0.3 补丁）* 作用于 $V_4/\langle a\rangle\sqcup V_4/\langle b\rangle$ 时轨道等长而稳定化子不共轭（[G-28](#g-28)）；*（v0.5 补丁）* 3 个 2 阶子群，循环群"每个阶恰一个子群"失效（[G-36](#g-36)）；是三个真子群之并（[G-30](#g-30)））
+- $Q_8$（所有子群正规但非交换；非平凡子群全交于中心；*（v0.4 补丁）* 忠实置换作用至少需要 8 个点（[G-33](#g-33)）；类长 $1,1,2,2,2$，交换概率 $5/8$（[G-29](#g-29)）；*（v0.5 补丁）* 只有一个 2 阶子群却不循环（[G-12](#g-12)）；*（v0.10 补丁）* 对每个素数 $p$ 至多一个 $p$ 阶子群而不循环，说明 [G-67](#g-67) 的"交换"不能删；$Q_8\le\mathbb H^*$ 是除环乘法群中不循环的有限子群（[G-67](#g-67)））
+- $V_4$（互素条件失效时乘积阶反例；非循环交换群最小例；*（v0.3 补丁）* 作用于 $V_4/\langle a\rangle\sqcup V_4/\langle b\rangle$ 时轨道等长而稳定化子不共轭（[G-28](#g-28)）；*（v0.5 补丁）* 3 个 2 阶子群，循环群"每个阶恰一个子群"失效（[G-36](#g-36)）；是三个真子群之并（[G-30](#g-30)）；*（v0.10 补丁）* 交换群的 $d$ 阶子群存在但可以不唯一（[G-66](#g-66)））
 - $A_5$（$n_5=6$ 且 $60\mid6!$：[G-02](#g-02) 的 Sylow 版失效时的单群；*（v0.3 补丁）* 类长 $1,15,20,12,12$，由 [G-27](#g-27) 证明是单群；3-轮换型 $(3,1,1)$ 不分裂（[G-26](#g-26)）；*（v0.4 补丁）* $A_4\le A_5$ 指数为 5，$60\mid5!$，核平凡（[G-02](#g-02) 删 $\lvert G\rvert\nmid n!$）；没有指数 2、3、4 的子群（[G-02](#g-02)））
 - $D_9$（18 阶，$n_2=9$）、$D_{10}$（20 阶，$n_2=5$）：$p^2q$ 型两个算术条件各自不可删（[G-11](#g-11)）
 - $\mathbb Z_3\times\mathbb Z_3\times\mathbb Z_5$（45 阶：$p^2q$ 型只能推出交换）
@@ -366,6 +397,11 @@
 - *（v0.9 补丁）* $(\mathbb Q,+)$ 与 $(\mathbb Q_{>0},\cdot)$（都是可数交换群、都没有非单位元的有限阶元，仍不同构）；$(\mathbb R,+)$ 与 $(\mathbb R^*,\cdot)$（$-1$ 是 2 阶元）；$\operatorname{Hom}(\mathbb Q,\mathbb Z)=0$（[G-62](#g-62)、[G-50](#g-50)）
 - *（v0.9 补丁）* $S_3$ 中 $A_3\langle(12)\rangle=\langle(12)\rangle A_3=S_3$，而 $(123)(12)\neq(12)(123)$（$AB=BA$ 不是逐元交换，[G-38](#g-38)）；$S_3$ 上 $x\mapsto x^{-1}$ 不是同态（[G-63](#g-63)）；指数为 3 的 27 阶非交换群（$(ab)^k=a^kb^k$ 对 $k=3,4$ 成立而不交换，只举不证，[G-63](#g-63)）
 - *（v0.9 补丁）* $GL_2(\mathbb R)$ 中 $x=I+E_{12}$、$y=I+E_{21}$（$(xy)^{-1}\neq x^{-1}y^{-1}$，[G-61](#g-61)）；$\operatorname{diag}(1,2)$（中心化子是全体可逆对角矩阵，比中心大）与 $-I_2\in Z(SL_2(\mathbb R))$（[G-64](#g-64)）
+- *（v0.10 补丁）* $\mathbb Z_4\times\mathbb Z_{18}\cong\mathbb Z_2\times\mathbb Z_{36}$（形式不同而同构，前者不是不变因子形式）；$\mathbb Z_6\times\mathbb Z_{12}\not\cong\mathbb Z_2\times\mathbb Z_{36}$（同为 72 阶，最大元素阶为 12 与 36）；$\mathbb Z_4\times\mathbb Z_4$ 与 $\mathbb Z_2\times\mathbb Z_8$（$x^2=e$ 的解数都是 4，最大元素阶不同）（[G-65](#g-65)）
+- *（v0.10 补丁）* $\mathbb Q/\mathbb Z$（元素的阶都有限但没有最大值）；$\mathbb Q^*$（域的乘法群的无限子群，不循环）（[G-67](#g-67)）
+- *（v0.10 补丁）* $U(\mathbb Z_8)\cong\mathbb Z_2\times\mathbb Z_2$、$U(\mathbb Z_{15})\cong\mathbb Z_2\times\mathbb Z_4$（不循环的 $U(\mathbb Z_n)$，[G-61](#g-61)）
+- *（v0.11 补丁）* $F^{\mathbb N}$（$F$ 为域，逐分量运算：左移满而不单，$\ker\sigma^n$ 严格递增；有限支撑序列组成的理想不是有限生成的，[G-68](#g-68)、[G-69](#g-69)）；$K[x]$（$K$ 为域）上的 $f(x)\mapsto f(x^2)$（理想都有限生成的环上单而不满的环自同态，[G-69](#g-69)）；$\mathbb Q[x_1,x_2,\dots]$（理想升链不稳定；它是域 $\mathbb Q(x_1,x_2,\dots)$ 的子环，有限生成性不传给子环，只举不证，[G-68](#g-68)）
+- *（v0.11 补丁）* $\mathbb Q[x]\subseteq\mathbb Q(x)$（含域 $\mathbb Q$ 的无限维整环，不是域）；$F\times F$、$M_2(\mathbb R)$（有限维而有零因子）；$\mathbb Z_4$（只有 3 个理想而不是域）；$\mathbb Z$（理想无限多的整环）（[G-70](#g-70)）
 
 ## 版本记录
 - **v0.1**：G-01~G-16 + 反例池（初始群论基础版）。
@@ -383,3 +419,5 @@
   - 补全证明位置：`foundations.md` 第二部分新增 G-01、G-15、G-16 的逐步版；新增 F-45（群的对应定理）。
   - 常驻反例池登记 9 条 *（v0.8.1 修订）*；`conventions.md` 扩充 C.3、C.5 与 E.3~E.5；`tools/linkify.py` 只剥离自己的锚点命名空间、支持三位及以上编号、补丁引用跳转到补丁卡，并新增回归测试 `tools/test_linkify.py`。
 - **v0.9**（第一次作业 + 补充题 S1~S7，详见 `batches/hw01-diff.md`；在第八次、第七次作业之后并入，所以编号接在 v0.8.1 之后）：新增 6 条（G-59~G-64）：新开【映射 / 单满射 / 单位群】（G-59~G-61，排在最前）与【中心 / 矩阵群】（G-64）两节，G-62 入【同态 / 商群 / 自同构】，G-63 入【证交换】；补丁 4 处（G-38、G-50、G-57、常驻反例池）。本批输入带有详细解答：证明以解答为底稿改写成逐步有据的格式并核对（未发现数学错误），题面据解答还原。`foundations.md` 不新增 F；§0 新增"集合、映射与幺半群"一项（映射、有限集计数、选择公理、半群与幺半群），初等数论补剩余类与扩展 Euclid 算法，线性代数补秩–零度定理、线性延拓、$GL_n$ 与 $SL_n$、三角矩阵的行列式，数系补 $\exp$ 与 $\ln$、$\sqrt2\notin\mathbb Q$；正规化子、中心化子的定义推广到任意子集。`conventions.md` 新增 C.12（幺半群语境与 $\mathbb Z_1$），A.3 补充输入带解答时的处理；diff 的"专题小结"为专题 T~Y。
+- **v0.10**（第六、七次作业之间的参考题 + 补充题 S1~S6，详见 `batches/hw06r-diff.md`）：这次作业没有硬性要求提交，只给了 2 道参考题（有限交换群），按内容排在第六次作业之后，批次记为 hw06r，在第一次作业之后并入。新增 3 条（G-65~G-67，新开【有限交换群】一节）；补丁 3 处（G-12、G-61、常驻反例池）。`foundations.md` 不新增 F；§0 具名定理增加有限交换群基本定理（初等因子形式），初等数论补充 $v_p(m)$ 与分拆数。`tools/linkify.py` 识别参考题批次的编号（hwNN 后加一个小写字母）与两个字母的专题（AA、AB……），回归测试相应增补；`conventions.md` 修订 A.1、D.3、E.3、E.4 并新增 D.4（参考题批次）；diff 的"专题小结"为专题 Z、AA。
+- **v0.11**（第七、八次作业之间的参考题 + 补充题 S1~S6，详见 `batches/hw07r-diff.md`）：同样没有硬性要求提交，只给了 2 道参考题（环论：理想都有限生成的环的满自同态、含域的有限维整环），按内容排在第七次作业之后，批次记为 hw07r。新增 3 条（G-68~G-70：G-68、G-69 新开【有限生成理想 / 满自同态】一节，G-70 入【零因子 / 单位 / 有限环】）；补丁 1 处（常驻反例池）。`foundations.md` 新增 F-46（任意环中生成的理想与理想升链），§0 环论定义补充子集生成的理想、有限生成理想；diff 的"专题小结"为专题 AB、AC。

@@ -209,7 +209,7 @@
 <!-- gen:start -->
 [↑ 索引](../lemma-library.md#g-27)
 
-<details><summary>被引用于 25 处</summary>
+<details><summary>被引用于 26 处</summary>
 
 **索引**：[反例池](../lemma-library.md#pool)
 
@@ -226,6 +226,8 @@
 **hw03 Diff**：[拆解表 (7)](hw03-diff.md#tbl-7) · [G-41 卡 第 11 步](hw03-diff.md#g-41-11) · [G-27 补丁](hw03-diff.md#patch-g-27) · [反例池补丁](hw03-diff.md#patch-pool) · [专题 I](hw03-diff.md#topic-i) · [附录 (7)](hw03-diff.md#app-7)
 
 **hw03 逐步**：[(7)](hw03-stepwise.md#p-7) · [(S3)](hw03-stepwise.md#p-s3) · [(S6) 第 1 步](hw03-stepwise.md#p-s6-1)
+
+**hw06r Diff**：[G-66 卡](hw06r-diff.md#g-66)
 
 </details>
 <!-- gen:end -->

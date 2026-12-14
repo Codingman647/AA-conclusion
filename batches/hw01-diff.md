@@ -120,13 +120,17 @@
 <!-- gen:start -->
 [↑ 索引](../lemma-library.md#g-60)
 
-<details><summary>被引用于 17 处</summary>
+<details><summary>被引用于 26 处</summary>
 
-**索引**：[反例池](../lemma-library.md#pool)
+**索引**：[G-70 条目](../lemma-library.md#g-70) · [反例池](../lemma-library.md#pool)
 
 **hw01 Diff**：[拆解表 (2)](#tbl-2) · [拆解表 (3)](#tbl-3) · [拆解表 (S2)](#tbl-s2) · [拆解表 (S3)](#tbl-s3) · [G-59 卡](#g-59) · [反例池补丁](#patch-pool) · [专题 U](#topic-u) · [专题 Y](#topic-y) · [附录 (2)](#app-2) · [附录 (3)](#app-3) · [附录 (S2)](#app-s2) · [附录 (S3)](#app-s3)
 
 **hw01 逐步**：[(2)](hw01-stepwise.md#p-2) · [(3)](hw01-stepwise.md#p-3) · [(S2)](hw01-stepwise.md#p-s2) · [(S3)](hw01-stepwise.md#p-s3)
+
+**hw07r Diff**：[G-69 卡](hw07r-diff.md#g-69) · [G-70 卡 第 4 步](hw07r-diff.md#g-70-4) · [G-70 卡 第 6 步](hw07r-diff.md#g-70-6) · [G-70 卡](hw07r-diff.md#g-70) · [专题 AB](hw07r-diff.md#topic-ab) · [专题 AC](hw07r-diff.md#topic-ac)
+
+**hw07r 逐步**：[(2) 第 6 步](hw07r-stepwise.md#p-2-6) · [(S6) 第 5 步](hw07r-stepwise.md#p-s6-5)
 
 </details>
 <!-- gen:end -->
@@ -182,13 +186,17 @@
 <!-- gen:start -->
 [↑ 索引](../lemma-library.md#g-61)
 
-<details><summary>被引用于 14 处</summary>
+<details><summary>被引用于 21 处</summary>
 
 **索引**：[G-57 条目](../lemma-library.md#g-57) · [反例池](../lemma-library.md#pool)
 
 **hw01 Diff**：[拆解表 (4)](#tbl-4) · [G-63 卡 第 1 步](#g-63-1) · [G-57 补丁](#patch-g-57) · [反例池补丁](#patch-pool) · [专题 T](#topic-t) · [专题 V](#topic-v) · [附录 (4)](#app-4) · [附录 (S1)](#app-s1) · [附录 (S4)](#app-s4)
 
 **hw01 逐步**：[(4)](hw01-stepwise.md#p-4) · [(S1)](hw01-stepwise.md#p-s1) · [(S4)](hw01-stepwise.md#p-s4)
+
+**hw06r Diff**：[拆解表 (S6)](hw06r-diff.md#tbl-s6) · [G-61 补丁 第 1 步](hw06r-diff.md#patch-g-61-1) · [反例池补丁](hw06r-diff.md#patch-pool) · [专题 Z](hw06r-diff.md#topic-z) · [附录 (S6)](hw06r-diff.md#app-s6)
+
+**hw06r 逐步**：[(S6) 第 1 步](hw06r-stepwise.md#p-s6-1) · [(S6)](hw06r-stepwise.md#p-s6)
 
 </details>
 <!-- gen:end -->

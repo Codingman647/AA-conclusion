@@ -511,7 +511,7 @@
 <!-- gen:start -->
 [↑ 索引](../lemma-library.md#g-24)
 
-<details><summary>被引用于 11 处</summary>
+<details><summary>被引用于 17 处</summary>
 
 **索引**：[G-41 条目](../lemma-library.md#g-41) · [反例池](../lemma-library.md#pool)
 
@@ -524,6 +524,10 @@
 **hw02 Diff**：[专题 B](hw02-diff.md#topic-b)
 
 **hw03 Diff**：[G-41 卡](hw03-diff.md#g-41) · [G-41 卡 第 5 步](hw03-diff.md#g-41-5) · [专题 G](hw03-diff.md#topic-g)
+
+**hw06r Diff**：[G-65 卡 第 14 步](hw06r-diff.md#g-65-14) · [专题 Z](hw06r-diff.md#topic-z)
+
+**hw06r 逐步**：[(1) 第 7 步](hw06r-stepwise.md#p-1-7) · [(S3) 第 5 步](hw06r-stepwise.md#p-s3-5) · [(S6) 第 3 步](hw06r-stepwise.md#p-s6-3) · [(S6) 第 5 步](hw06r-stepwise.md#p-s6-5)
 
 </details>
 <!-- gen:end -->
@@ -583,11 +587,17 @@
 <!-- gen:start -->
 [↑ 索引](../lemma-library.md#g-10)
 
-<details><summary>被引用于 9 处</summary>
+<details><summary>被引用于 24 处</summary>
+
+**索引**：[G-65 条目](../lemma-library.md#g-65)
 
 **hw06 Diff**：[拆解表 (12)](#tbl-12) · [G-24 卡](#g-24) · [G-11 卡 第 8 步](#g-11-8) · [G-11 卡 第 17 步](#g-11-17) · [附录 (4)](#app-4) · [附录 (11)](#app-11) · [附录 (12)](#app-12)
 
 **hw06 逐步**：[(11) 第 1 步](hw06-stepwise.md#p-11-1) · [(12)](hw06-stepwise.md#p-12)
+
+**hw06r Diff**：[G-65 卡 第 3 步](hw06r-diff.md#g-65-3) · [G-65 卡 第 13 步](hw06r-diff.md#g-65-13) · [G-65 卡 第 15 步](hw06r-diff.md#g-65-15) · [专题 Z](hw06r-diff.md#topic-z)
+
+**hw06r 逐步**：[(1) 第 5 步](hw06r-stepwise.md#p-1-5) · [(S1) 第 6 步](hw06r-stepwise.md#p-s1-6) · [(S1) 第 7 步](hw06r-stepwise.md#p-s1-7) · [(S2) 第 1 步](hw06r-stepwise.md#p-s2-1) · [(S2) 第 2 步](hw06r-stepwise.md#p-s2-2) · [(S2) 第 3 步](hw06r-stepwise.md#p-s2-3) · [(S2) 第 4 步](hw06r-stepwise.md#p-s2-4) · [(S2) 第 6 步](hw06r-stepwise.md#p-s2-6) · [(S3) 第 7 步](hw06r-stepwise.md#p-s3-7) · [(S6) 第 2 步](hw06r-stepwise.md#p-s6-2)
 
 </details>
 <!-- gen:end -->
@@ -650,13 +660,17 @@
 <!-- gen:start -->
 [↑ 索引](../lemma-library.md#g-11)
 
-<details><summary>被引用于 9 处</summary>
+<details><summary>被引用于 11 处</summary>
 
 **索引**：[反例池](../lemma-library.md#pool)
 
 **hw06 Diff**：[拆解表 (4)](#tbl-4) · [拆解表 (5)](#tbl-5) · [反例池补丁](#patch-pool) · [SKIP](#skip) · [附录 (4)](#app-4) · [附录 (5)](#app-5)
 
 **hw06 逐步**：[(4)](hw06-stepwise.md#p-4) · [(5)](hw06-stepwise.md#p-5)
+
+**hw06r Diff**：[G-66 卡 第 9 步](hw06r-diff.md#g-66-9)
+
+**hw06r 逐步**：[(2) 第 7 步](hw06r-stepwise.md#p-2-7)
 
 </details>
 <!-- gen:end -->

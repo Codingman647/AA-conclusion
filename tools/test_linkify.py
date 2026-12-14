@@ -10,6 +10,7 @@
 - 连续运行两次结果一致（幂等）；
 - 手写的锚点不会被剥掉，生成器自己的锚点会被剥掉；
 - 三位及以上的编号（G-100、F-100）能整体识别；
+- 参考题批次的编号（hw06r）与两个字母的专题（专题 AA）能识别；
 - 补丁引用（"G-30 的 v0.5 补丁""G-05（v0.5 补丁…）""G-28 补丁"）链接到对应的补丁卡。
 """
 import contextlib
@@ -91,9 +92,9 @@ class TestAnchors(Sandbox):
     def test_generated_anchor_stripped(self):
         for aid in ('f-22', 'g-25', 'g-25-3', 'f-24-1', 'patch-g-30', 'patch-g-28-4', 'p-1', 'p-s1',
                     'p-s1-2', 'app-3', 'app-s4', 'tbl-1', 'tbl-8ab', 'topics', 'topic-a', 'breakdown',
-                    'skip', 'appendix', 'supplement', 'pool', 'patch-pool', 'g-100', 'f-100-12'):
+                    'skip', 'appendix', 'supplement', 'pool', 'patch-pool', 'g-100', 'f-100-12', 'topic-ab'):
             self.assertEqual(linkify.strip('<a id="%s"></a>x' % aid), 'x', aid)
-        for aid in ('important-example', 'note', 'topic-ab', 'my-g-25'):
+        for aid in ('important-example', 'note', 'topic-abc', 'my-g-25'):
             s = '<a id="%s"></a>x' % aid
             self.assertEqual(linkify.strip(s), s, aid)
 
@@ -110,6 +111,19 @@ class TestReferences(unittest.TestCase):
 
     def test_number_boundaries(self):
         self.assertEqual(self.refs('xG-10 与 G-1'), [])
+
+    def test_reference_batch_ids(self):
+        got = self.refs('见 hw06r (S1)、hw07r (2) 与 hw06 (S5)')
+        self.assertEqual([(t, k, p) for t, k, p, _ in got], [
+            ('hw06r (S1)', 'hw', ('hw06r', 'S1')), ('hw07r (2)', 'hw', ('hw07r', '2')),
+            ('hw06 (S5)', 'hw', ('hw06', 'S5'))])
+        self.assertEqual(linkify.file_tag('batches/hw06r-diff.md', []), 'hw06r Diff')
+        self.assertEqual(linkify.file_tag('batches/hw07r-stepwise.md', []), 'hw07r 逐步')
+
+    def test_two_letter_topics(self):
+        text = '## 4. 专题小结\n\n### 专题 Z：甲\n\n### 专题 AA：乙\n\n### 专题 B：丙\n'
+        hids = [flags.get('hid') for _, _, flags in linkify.scan('batches/hw99-diff.md', text) if flags.get('hid')]
+        self.assertEqual(hids, ['topics', 'topic-z', 'topic-aa', 'topic-b'])
 
     def test_patch_specs(self):
         cases = {
