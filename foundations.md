@@ -7,9 +7,14 @@
 
 **可以直接引用、不再证明的内容**（引用时附一句内容）：
 
-- **定义**：群、子群、陪集、正规子群（对一切 $g$ 有 $gHg^{-1}=H$；只验证 $gHg^{-1}\subseteq H$ 对一切 $g$ 成立也够，因为对 $g^{-1}$ 使用它就得到反包含）、商群（运算 $(xN)(yN)=xyN$）、同态与同构（同构 = 保持乘法的双射）、群作用、轨道与稳定化子、正规化子 $N_G(H)=\{g:gHg^{-1}=H\}$、中心与中心化子、元素的阶（使 $x^n=e$ 的最小正整数 $n$）、Sylow $p$-子群（阶等于 $\lvert G\rvert$ 的 $p$-部分的子群）、外直积（逐分量运算）、内直积（$H,K\trianglelefteq G$，$H\cap K=\{e\}$，$HK=G$）、单群（没有非平凡真正规子群）、特征子群（在 $G$ 的一切自同构下不变的子群，记作 $K\operatorname{char}G$）、交错群 $A_n=\ker\mathrm{sgn}$、二面体群 $D_n$（$n\ge3$，正 $n$ 边形的对称群：由旋转 $r$ 与反射 $s$ 生成，$\operatorname{ord}r=n$，$\operatorname{ord}s=2$，$srs^{-1}=r^{-1}$，$2n$ 个元素 $r^is^j$（$0\le i<n$，$j\in\{0,1\}$）互不相同；$n=p$ 为素数时即 $D_p$）、共轭类 $\operatorname{cl}(a)=\{gag^{-1}:g\in G\}$（也记作 $a^G$；$H\le G$ 时 $a^H=\{hah^{-1}:h\in H\}$）、传递作用（只有一条轨道）、忠实作用（作用的核平凡）、不动点集 $X^g=\{x:g.x=x\}$、$\operatorname{core}_G(H)=\bigcap_{g\in G}gHg^{-1}$、轮换型（置换的不交轮换分解中各轮换长度组成的多重集，计入 1-轮换）、轮换的点集（轮换 $c=(a_1\,\cdots\,a_k)$ 所列的点 $\{a_1,\dots,a_k\}$，也称它的轨道块；$k\ge2$ 时它就是通常的支撑 $\operatorname{supp}c=\{x:c(x)\neq x\}$，而 1-轮换 $(a)$ 的点集为 $\{a\}$、支撑为空集。含 1-轮换的不交轮换分解中，各轮换的点集划分 $\{1,\dots,n\}$）、正则作用（传递且稳定化子平凡）、四元数群 $Q_8=\{\pm1,\pm i,\pm j,\pm k\}$（$-1$ 与一切元素交换，$(-1)^2=1$，$i^2=j^2=k^2=-1$，$ij=k=-ji$，$jk=i=-kj$，$ki=j=-ik$）。
+- **集合、映射与幺半群**（第一次作业起）：
+  - *映射*：映射 $f:A\to B$，像 $f(S)=\{f(s):s\in S\}$；单射（$f(a_1)=f(a_2)\Rightarrow a_1=a_2$）、满射（$f(A)=B$）、双射（既单又满）；复合 $(g\circ f)(a)=g(f(a))$ 满足结合律；恒等映射 $\mathrm{id}_A$，$f\circ\mathrm{id}_A=f=\mathrm{id}_B\circ f$；双射 $f$ 有逆映射 $f^{-1}$（$f^{-1}(b)$ 是 $b$ 的唯一原像），$f^{-1}\circ f=\mathrm{id}_A$，$f\circ f^{-1}=\mathrm{id}_B$；左逆（$g:B\to A$，$g\circ f=\mathrm{id}_A$）、右逆（$h:B\to A$，$f\circ h=\mathrm{id}_B$）；空集到 $B$ 恰有一个映射（空映射，它是单射）。$X$ 到自身的全体映射记作 $\operatorname{Map}(X,X)$，全体双射记作 $\operatorname{Sym}(X)$（在复合下是群）。
+  - *有限集计数*：$f$ 单射时 $\lvert f(S)\rvert=\lvert S\rvert$；一般地 $\lvert f(S)\rvert\le\lvert S\rvert$；有限集的子集元素个数不超过原集，真子集的元素个数严格较少（等价地：有限集的子集若与它元素个数相同，则二者相等）；抽屉原理。
+  - *选择公理*：对一族非空集合 $\{S_b\}_{b\in B}$，可以同时从每个 $S_b$ 中取出一个元素 $s_b$（即存在映射 $b\mapsto s_b\in S_b$）。$B$ 有限时不需要它。
+  - *半群与幺半群*：半群（集合连同一个满足结合律的二元运算）；幺半群（含单位元 $e$ 的半群；单位元唯一：$e=ee'=e'$）。在幺半群中：$x$ 的左逆（$yx=e$）、右逆（$xy=e$）、可逆元（存在 $y$ 使 $xy=yx=e$）；全体可逆元的集合记作 $U(M)$。左消去律（$ax=ay\Rightarrow x=y$）、右消去律（$xa=ya\Rightarrow x=y$）。例：$\operatorname{Map}(X,X)$ 在复合下、$M_n(R)$（$R$ 含幺）在矩阵乘法下、含幺环在乘法下都是幺半群。幺半群语境下的 $U(M)$ 不要求 $e$ 与某个"零元"不同；按环论谈"单位"时仍要求 $1\neq0$（`conventions.md` C.11、C.12）。
+- **定义**：群、子群、陪集、正规子群（对一切 $g$ 有 $gHg^{-1}=H$；只验证 $gHg^{-1}\subseteq H$ 对一切 $g$ 成立也够，因为对 $g^{-1}$ 使用它就得到反包含）、商群（运算 $(xN)(yN)=xyN$）、同态与同构（同构 = 保持乘法的双射）、群作用、轨道与稳定化子、正规化子 $N_G(H)=\{g:gHg^{-1}=H\}$、中心与中心化子（第一次作业起，对任意子集 $X\subseteq G$ 同样定义 $gXg^{-1}=\{gxg^{-1}:x\in X\}$、$N_G(X)=\{g:gXg^{-1}=X\}$、$C_G(X)=\{g:gx=xg,\ \forall x\in X\}$；中心 $Z(G)=C_G(G)$，也记作 $C(G)$）、元素的阶（使 $x^n=e$ 的最小正整数 $n$）、Sylow $p$-子群（阶等于 $\lvert G\rvert$ 的 $p$-部分的子群）、外直积（逐分量运算）、内直积（$H,K\trianglelefteq G$，$H\cap K=\{e\}$，$HK=G$）、单群（没有非平凡真正规子群）、特征子群（在 $G$ 的一切自同构下不变的子群，记作 $K\operatorname{char}G$）、交错群 $A_n=\ker\mathrm{sgn}$、二面体群 $D_n$（$n\ge3$，正 $n$ 边形的对称群：由旋转 $r$ 与反射 $s$ 生成，$\operatorname{ord}r=n$，$\operatorname{ord}s=2$，$srs^{-1}=r^{-1}$，$2n$ 个元素 $r^is^j$（$0\le i<n$，$j\in\{0,1\}$）互不相同；$n=p$ 为素数时即 $D_p$）、共轭类 $\operatorname{cl}(a)=\{gag^{-1}:g\in G\}$（也记作 $a^G$；$H\le G$ 时 $a^H=\{hah^{-1}:h\in H\}$）、传递作用（只有一条轨道）、忠实作用（作用的核平凡）、不动点集 $X^g=\{x:g.x=x\}$、$\operatorname{core}_G(H)=\bigcap_{g\in G}gHg^{-1}$、轮换型（置换的不交轮换分解中各轮换长度组成的多重集，计入 1-轮换）、轮换的点集（轮换 $c=(a_1\,\cdots\,a_k)$ 所列的点 $\{a_1,\dots,a_k\}$，也称它的轨道块；$k\ge2$ 时它就是通常的支撑 $\operatorname{supp}c=\{x:c(x)\neq x\}$，而 1-轮换 $(a)$ 的点集为 $\{a\}$、支撑为空集。含 1-轮换的不交轮换分解中，各轮换的点集划分 $\{1,\dots,n\}$）、正则作用（传递且稳定化子平凡）、四元数群 $Q_8=\{\pm1,\pm i,\pm j,\pm k\}$（$-1$ 与一切元素交换，$(-1)^2=1$，$i^2=j^2=k^2=-1$，$ij=k=-ji$，$jk=i=-kj$，$ki=j=-ik$）。
 - **定义级常用事实**：子群判别法（非空且对 $xy^{-1}$ 封闭）；子群之交是子群；陪集划分（左陪集两两相等或不交、并起来是 $G$，每个陪集含 $\lvert H\rvert$ 个元素；右陪集同样成立）；陪集相等的判别（$aH=bH\iff a^{-1}b\in H$）；同态的核是正规子群、同态像是子群；同态单射 $\iff$ 核平凡；轨道划分（作用的轨道两两不交、并起来是整个集合）；交换群的子群都正规；消去律；指数律（$x^{m+n}=x^mx^n$，$(x^m)^n=x^{mn}$）；置换的不交轮换分解（每个置换都是不交轮换之积，含 1-轮换时在不计顺序的意义下唯一；不交轮换可交换）。
-- **初等数论**：带余除法；Euclid 引理（$a\mid bc$ 且 $\gcd(a,b)=1$ ⇒ $a\mid c$）；算术基本定理（特别地，$p^n$ 的正因子只有 $p^j$，$0\le j\le n$）；$\gcd$、$\operatorname{lcm}$ 的基本性质（公倍数恰为 $\operatorname{lcm}$ 的倍数，$\gcd(m,n)=1\Rightarrow\operatorname{lcm}(m,n)=mn$，$\gcd(cx,cy)=c\gcd(x,y)$（$c\ge1$），$\gcd(k,m)=\gcd(k+qm,m)$）；Bézout（存在整数 $u,v$ 使 $um+vn=\gcd(m,n)$）。
+- **初等数论**：带余除法；Euclid 引理（$a\mid bc$ 且 $\gcd(a,b)=1$ ⇒ $a\mid c$）；算术基本定理（特别地，$p^n$ 的正因子只有 $p^j$，$0\le j\le n$）；$\gcd$、$\operatorname{lcm}$ 的基本性质（公倍数恰为 $\operatorname{lcm}$ 的倍数，$\gcd(m,n)=1\Rightarrow\operatorname{lcm}(m,n)=mn$，$\gcd(cx,cy)=c\gcd(x,y)$（$c\ge1$），$\gcd(k,m)=\gcd(k+qm,m)$）；Bézout（存在整数 $u,v$ 使 $um+vn=\gcd(m,n)$）。（第一次作业起）扩展 Euclid 算法给出 Bézout 系数 $u,v$；$a$ 与 $n$ 的公因数整除 $au+nv$；同余 $a\equiv b\pmod n$（即 $n\mid a-b$）是等价关系，剩余类记作 $[a]=a+n\mathbb Z$，$[a]=[b]\iff n\mid a-b$，每个剩余类恰含 $0,1,\dots,n-1$ 中的一个代表（带余除法）。（剩余类乘法 $[a][b]=[ab]$ 的良定性不在此列，由 [hw01 (4)](batches/hw01-stepwise.md#p-4) 证明。）
 - **环论**（第七次作业起；域、$K[x]$ 的定义与常用事实另见下面"域与多项式"两项）：
   - *定义*：
     - 环 $(R,+,\cdot)$：$(R,+)$ 是交换群，乘法满足结合律，且对加法满足左、右分配律；**不要求**有乘法单位元。含幺环：有乘法单位元 $1$。交换环：乘法可交换。零环 $\{0\}$。
@@ -31,8 +36,8 @@
   - *具名定理*：环的第一同构定理（环的满同态 $f:R\to S$ ⇒ $a+\ker f\mapsto f(a)$ 是环同构 $R/\ker f\cong S$）。
 - **域与多项式的定义**（第八次作业起）：交换环、域、子域（含 $1$、对加减乘及非零元求逆封闭的子集）；域扩张 $F/K$（$K$ 是 $F$ 的子域），$F$ 自然是 $K$ 上的向量空间，扩张次数 $[F:K]=\dim_KF$（可以是 $\infty$），有限扩张（$[F:K]<\infty$）；中间域（满足 $K\subseteq E\subseteq F$ 的子域 $E$）；$K(S)$（$F$ 中包含 $K\cup S$ 的全部子域之交），$K(u_1,\dots,u_n)=K(\{u_1,\dots,u_n\})$，单扩张（$F=K(u)$），本原元（满足 $F=K(u)$ 的 $u$）；$K[u]=\{f(u):f\in K[x]\}$；代数元（存在非零 $f\in K[x]$ 使 $f(u)=0$）与超越元（不是代数元的元素），代数扩张（每个元素都代数），$K=\mathbb Q$ 时称代数数、超越数；多项式环 $K[x]$、次数、首一多项式；不可约多项式（次数 $\ge1$，且不能写成两个次数更低的多项式之积）；有理函数域 $K(x)$（元素为 $f/g$，$f,g\in K[x]$，$g\neq0$）；极小多项式（以 $u$ 为根的首一多项式中次数最小者，存在与唯一见 [F-32](#f-32)），$u$ 在 $K$ 上的次数指 $[K(u):K]$。
 - **域与多项式的常用事实**：子域之交是子域；域中两个非零元之积非零（无零因子），所以 $K[x]$ 中 $\deg(fg)=\deg f+\deg g$（$f,g\neq0$），且 $fg=fh$、$f\neq0$ ⇒ $g=h$；多项式带余除法（$g\neq0$ 时有唯一的 $q,r$ 使 $f=qg+r$，$r=0$ 或 $\deg r<\deg g$）；因式定理（$f(a)=0\iff(x-a)\mid f$）；$n$ 次非零多项式在域中至多有 $n$ 个根；$K[x]$ 中的 $\gcd$ 与 Bézout（存在 $a,b\in K[x]$ 使 $af+bg=\gcd(f,g)$）；不可约多项式的 Euclid 引理（$p$ 不可约，$p\mid fg$ ⇒ $p\mid f$ 或 $p\mid g$）；唯一分解（次数 $\ge1$ 的多项式等于一个非零常数乘若干首一不可约多项式，不计顺序唯一），特别地，两个不同的首一不可约多项式互素，同时整除 $f$ 时它们的乘积也整除 $f$；代入保持运算（对含 $K$ 的交换环 $R$ 中的元素 $r$，$f\mapsto f(r)$ 保持加法与乘法，把 $K$ 中的元素映成自身）；系数比较（两个多项式相等当且仅当各次系数相等）。
-- **线性代数**：有限维向量空间有基；域 $F$ 上的 $n$ 维向量空间同构于 $F^n$；行列式乘法性 $\det(AB)=\det A\det B$，方阵 $A$ 可逆 $\iff\det A\neq0$。（第八次作业起）$n$ 维空间中任意 $n+1$ 个向量线性相关；有限个向量张成的空间是有限维的，维数不超过向量的个数；有限维空间的子空间也有限维，维数不超过全空间的维数，维数相等时子空间等于全空间；线性无关的向量个数不超过维数；线性映射的复合对应矩阵的乘积；Cayley–Hamilton 定理（$\chi_A(t)=\det(tI-A)$ 满足 $\chi_A(A)=0$）。（第七次作业起）矩阵乘法满足结合律，对加法满足左、右分配律；对任意环 $R$，$M_n(R)$ 在矩阵加法与乘法下是环，$R$ 含幺时以单位矩阵 $I_n$ 为单位元。$R$ 含幺时，矩阵单位满足 $(aE_{ij})(bE_{kl})=\delta_{jk}(ab)E_{il}$，每个矩阵可写成 $A=\sum_{i,j}a_{ij}E_{ij}$，标量矩阵满足 $(rI_n)A=(ra_{ij})$、$A(rI_n)=(a_{ij}r)$。整数矩阵 $M\in M_n(\mathbb Z)$ 给出 $\mathbb Z^n$（列向量）的加法自同态 $v\mapsto Mv$。
-- **数系与复数**：$\mathbb Z\subset\mathbb Q\subset\mathbb R\subset\mathbb C$ 在加法下都是群；$\mathbb Q^*,\mathbb R^*,\mathbb C^*$（非零元）在乘法下都是群（域的公理）。复数的模满足 $\lvert zw\rvert=\lvert z\rvert\lvert w\rvert$，$\lvert z\rvert=0\iff z=0$，$z\bar z=\lvert z\rvert^2$。Euler 公式：$e^{i\theta}=\cos\theta+i\sin\theta$（$\theta\in\mathbb R$），$e^{i(\alpha+\beta)}=e^{i\alpha}e^{i\beta}$，$\lvert e^{i\theta}\rvert=1$。极坐标：每个非零复数可写成 $z=\lvert z\rvert e^{i\theta}$（$\theta\in\mathbb R$）。$e^{i\theta}=1\iff\theta\in2\pi\mathbb Z$。每个正实数 $r$ 有正的 $n$ 次方根 $r^{1/n}$。（第八次作业起）$\mathbb Q\subseteq\mathbb R\subseteq\mathbb C$ 都是域，前者是后者的子域；$\mathbb C$ 中每个元素唯一地写成 $a+bi$（$a,b\in\mathbb R$），$i\notin\mathbb R$；实数的平方非负；$\sqrt[3]2$ 指 $2$ 的实立方根，正实数 $r$ 的 $\sqrt r$ 指正平方根。（第七次作业起）$\mathbb Z$ 是整环，单位只有 $\pm1$；复共轭满足 $\overline{z+w}=\bar z+\bar w$，$\overline{zw}=\bar z\bar w$。
+- **线性代数**：有限维向量空间有基；域 $F$ 上的 $n$ 维向量空间同构于 $F^n$；行列式乘法性 $\det(AB)=\det A\det B$，方阵 $A$ 可逆 $\iff\det A\neq0$。（第八次作业起）$n$ 维空间中任意 $n+1$ 个向量线性相关；有限个向量张成的空间是有限维的，维数不超过向量的个数；有限维空间的子空间也有限维，维数不超过全空间的维数，维数相等时子空间等于全空间；线性无关的向量个数不超过维数；线性映射的复合对应矩阵的乘积；Cayley–Hamilton 定理（$\chi_A(t)=\det(tI-A)$ 满足 $\chi_A(A)=0$）。（第七次作业起）矩阵乘法满足结合律，对加法满足左、右分配律；对任意环 $R$，$M_n(R)$ 在矩阵加法与乘法下是环，$R$ 含幺时以单位矩阵 $I_n$ 为单位元。$R$ 含幺时，矩阵单位满足 $(aE_{ij})(bE_{kl})=\delta_{jk}(ab)E_{il}$，每个矩阵可写成 $A=\sum_{i,j}a_{ij}E_{ij}$，标量矩阵满足 $(rI_n)A=(ra_{ij})$、$A(rI_n)=(a_{ij}r)$。整数矩阵 $M\in M_n(\mathbb Z)$ 给出 $\mathbb Z^n$（列向量）的加法自同态 $v\mapsto Mv$。（第一次作业起）数域（含 $\mathbb Q$ 的 $\mathbb C$ 的子域）；线性映射 $\mathcal A:V\to W$ 的核 $\ker\mathcal A$ 与像 $\operatorname{Im}\mathcal A$ 是子空间；线性映射是加法群同态，所以 $\mathcal A$ 单射 $\iff\ker\mathcal A=\{0\}$；秩–零度定理（$V$ 有限维时 $\dim\ker\mathcal A+\dim\operatorname{Im}\mathcal A=\dim V$）；线性映射由基的像唯一决定，且基的像可以任意指定（线性延拓）；$n$ 阶方阵 $A$ 给出 $F^n$ 上的线性变换 $x\mapsto Ax$，$A\mapsto(x\mapsto Ax)$ 是 $M_n(F)$ 到 $F^n$ 上全体线性变换的双射，把乘积变成复合、把 $I_n$ 变成 $\mathrm{id}$；一般线性群 $GL_n(F)$（$F$ 上 $n$ 阶可逆矩阵在乘法下的群）与特殊线性群 $SL_n(F)=\{A:\det A=1\}$（$\det$ 的核，是子群）；数量矩阵 $\lambda I_n$，$\det(\lambda I_n)=\lambda^n$；三角矩阵的行列式等于对角元之积；Kronecker 记号 $\delta_{rs}$（$r=s$ 时为 1，否则为 0），$E_{ij}$ 的 $(k,l)$ 元为 $\delta_{ki}\delta_{lj}$；$F[x]$ 是以 $1,x,x^2,\dots$ 为基的无限维 $F$-向量空间。
+- **数系与复数**：$\mathbb Z\subset\mathbb Q\subset\mathbb R\subset\mathbb C$ 在加法下都是群；$\mathbb Q^*,\mathbb R^*,\mathbb C^*$（非零元）在乘法下都是群（域的公理）。复数的模满足 $\lvert zw\rvert=\lvert z\rvert\lvert w\rvert$，$\lvert z\rvert=0\iff z=0$，$z\bar z=\lvert z\rvert^2$。Euler 公式：$e^{i\theta}=\cos\theta+i\sin\theta$（$\theta\in\mathbb R$），$e^{i(\alpha+\beta)}=e^{i\alpha}e^{i\beta}$，$\lvert e^{i\theta}\rvert=1$。极坐标：每个非零复数可写成 $z=\lvert z\rvert e^{i\theta}$（$\theta\in\mathbb R$）。$e^{i\theta}=1\iff\theta\in2\pi\mathbb Z$。每个正实数 $r$ 有正的 $n$ 次方根 $r^{1/n}$。（第八次作业起）$\mathbb Q\subseteq\mathbb R\subseteq\mathbb C$ 都是域，前者是后者的子域；$\mathbb C$ 中每个元素唯一地写成 $a+bi$（$a,b\in\mathbb R$），$i\notin\mathbb R$；实数的平方非负；$\sqrt[3]2$ 指 $2$ 的实立方根，正实数 $r$ 的 $\sqrt r$ 指正平方根。（第七次作业起）$\mathbb Z$ 是整环，单位只有 $\pm1$；复共轭满足 $\overline{z+w}=\bar z+\bar w$，$\overline{zw}=\bar z\bar w$。（第一次作业起）$\mathbb R^+=\mathbb R_{>0}$、$\mathbb Q_{>0}$ 在乘法下是群；实指数函数 $\exp:\mathbb R\to\mathbb R_{>0}$ 满足 $\exp(x+y)=\exp x\exp y$、$\exp0=1$，严格递增，是到 $\mathbb R_{>0}$ 的双射，逆映射为 $\ln$；$\sqrt2\notin\mathbb Q$；每个有理数可写成 $p/q$（$p\in\mathbb Z$，$q\in\mathbb Z_{>0}$）；$\mathbb Q$、$\mathbb R$ 中 $nx=0$（$n$ 为非零整数）推出 $x=0$。
 - **具名定理**：Lagrange 定理（有限群中 $\lvert G\rvert=\lvert H\rvert[G:H]$）；第一同构定理（满同态 $\varphi:G\to H$ ⇒ $G/\ker\varphi\cong H$）；轨道-稳定化子定理（轨道长 $=[G:\operatorname{Stab}]$）；类方程；Cauchy 定理（素数 $p$ 整除 $\lvert G\rvert$ ⇒ $G$ 有 $p$ 阶元）；Sylow 第一定理（Sylow $p$-子群存在）；Sylow 第二定理（任意两个 Sylow $p$-子群共轭；每个 $p$-子群都含于某个 Sylow $p$-子群）；Sylow 第三定理（$\lvert G\rvert=p^am$，$p\nmid m$ ⇒ $n_p\mid m$ 且 $n_p\equiv1\pmod p$）；置换奇偶性定理（$\mathrm{sgn}$ 是同态，对换的符号为 $-1$）；（第八次作业起）Eisenstein 判别法（$f=a_nx^n+\dots+a_0\in\mathbb Z[x]$，$n\ge1$，若有素数 $p$ 使 $p\nmid a_n$，$p\mid a_i$（$0\le i<n$），$p^2\nmid a_0$，则 $f$ 在 $\mathbb Q$ 上不可约）；有理根定理（$f\in\mathbb Z[x]$ 的首项系数为 $a_n$、常数项为 $a_0$，既约分数 $r/s$ 是 $f$ 的根 ⇒ $r\mid a_0$，$s\mid a_n$）；Lindemann 定理（$\pi$ 在 $\mathbb Q$ 上超越）。
 
 **基础事实 F-xx**：上面没有列出、但证明中要用的小事实，下面逐条给出逐步证明。F-k 的证明只引用上面的内容和编号小于 k 的 F，所以没有循环论证。
@@ -92,7 +97,7 @@
 
 ### <a id="f-02"></a>F-02 共轭是自同构
 <!-- gen:start -->
-<details><summary>被引用于 34 处</summary>
+<details><summary>被引用于 40 处</summary>
 
 **基础事实**：[F-09 第 5 步](#f-09-5) · [F-10 第 5 步](#f-10-5) · [F-24 第 1 步](#f-24-1) · [G-03 逐步版 第 2 步](#g-03-2)
 
@@ -111,6 +116,10 @@
 **hw03 Diff**：[G-40 卡 第 1 步](batches/hw03-diff.md#g-40-1) · [G-42 卡 第 11 步](batches/hw03-diff.md#g-42-11) · [G-43 卡 第 3 步](batches/hw03-diff.md#g-43-3) · [G-43 卡 第 5 步](batches/hw03-diff.md#g-43-5) · [G-27 补丁 第 1 步](batches/hw03-diff.md#patch-g-27-1) · [专题 F](batches/hw03-diff.md#topic-f)
 
 **hw03 逐步**：[(2) 第 1 步](batches/hw03-stepwise.md#p-2-1) · [(S9) 第 3 步](batches/hw03-stepwise.md#p-s9-3)
+
+**hw01 Diff**：[拆解表 (9)](batches/hw01-diff.md#tbl-9) · [SKIP](batches/hw01-diff.md#skip) · [专题 Y](batches/hw01-diff.md#topic-y) · [附录 (9)](batches/hw01-diff.md#app-9)
+
+**hw01 逐步**：[(9) 第 13 步](batches/hw01-stepwise.md#p-9-13) · [(9)](batches/hw01-stepwise.md#p-9)
 
 </details>
 <!-- gen:end -->
@@ -133,7 +142,7 @@
 
 ### <a id="f-03"></a>F-03 指数为 2 的子群必正规
 <!-- gen:start -->
-<details><summary>被引用于 8 处</summary>
+<details><summary>被引用于 9 处</summary>
 
 **hw06 Diff**：[G-23 卡 第 2 步](batches/hw06-diff.md#g-23-2)
 
@@ -144,6 +153,8 @@
 **hw04 逐步**：[(S2) 第 8 步](batches/hw04-stepwise.md#p-s2-8)
 
 **hw02 Diff**：[专题 D](batches/hw02-diff.md#topic-d)
+
+**hw01 Diff**：[G-38 补丁 第 1 步](batches/hw01-diff.md#patch-g-38-1)
 
 </details>
 <!-- gen:end -->
@@ -321,7 +332,7 @@
 
 ### <a id="f-09"></a>F-09 正规化子
 <!-- gen:start -->
-<details><summary>被引用于 33 处</summary>
+<details><summary>被引用于 38 处</summary>
 
 **基础事实**：[G-15 逐步版 第 1 步](#g-15-1)
 
@@ -336,6 +347,10 @@
 **hw02 Diff**：[拆解表 (8)](batches/hw02-diff.md#tbl-8) · [G-05 补丁 第 6 步](batches/hw02-diff.md#patch-g-05-6) · [SKIP](batches/hw02-diff.md#skip) · [专题 D](batches/hw02-diff.md#topic-d)
 
 **hw02 逐步**：[(8) 第 3 步](batches/hw02-stepwise.md#p-8-3) · [(8) 第 4 步](batches/hw02-stepwise.md#p-8-4) · [(8) 第 7 步](batches/hw02-stepwise.md#p-8-7)
+
+**hw01 Diff**：[拆解表 (9)](batches/hw01-diff.md#tbl-9) · [SKIP](batches/hw01-diff.md#skip) · [专题 Y](batches/hw01-diff.md#topic-y) · [附录 (9)](batches/hw01-diff.md#app-9)
+
+**hw01 逐步**：[(9)](batches/hw01-stepwise.md#p-9)
 
 </details>
 <!-- gen:end -->
@@ -483,7 +498,7 @@
 
 ### <a id="f-15"></a>F-15 同构保持元素的阶与子群的阶
 <!-- gen:start -->
-<details><summary>被引用于 11 处</summary>
+<details><summary>被引用于 16 处</summary>
 
 **基础事实**：[F-26](#f-26)
 
@@ -494,6 +509,10 @@
 **hw02 逐步**：[(4) 第 2 步](batches/hw02-stepwise.md#p-4-2)
 
 **hw03 Diff**：[G-27 补丁 第 2 步](batches/hw03-diff.md#patch-g-27-2) · [专题 F](batches/hw03-diff.md#topic-f)
+
+**hw01 Diff**：[G-62 卡](batches/hw01-diff.md#g-62) · [G-62 卡 第 3 步](batches/hw01-diff.md#g-62-3) · [G-62 卡 第 7 步](batches/hw01-diff.md#g-62-7) · [专题 W](batches/hw01-diff.md#topic-w)
+
+**hw01 逐步**：[(S5) 第 6 步](batches/hw01-stepwise.md#p-s5-6)
 
 </details>
 <!-- gen:end -->
@@ -812,7 +831,7 @@
 
 ### <a id="f-26"></a>F-26 同态保持幂；像的阶整除原阶
 <!-- gen:start -->
-<details><summary>被引用于 22 处</summary>
+<details><summary>被引用于 34 处</summary>
 
 **基础事实**：[F-40 第 1 步](#f-40-1)
 
@@ -827,6 +846,10 @@
 **hw07 Diff**：[G-50 卡 第 2 步](batches/hw07-diff.md#g-50-2) · [G-50 卡 第 5 步](batches/hw07-diff.md#g-50-5) · [G-51 卡 第 2 步](batches/hw07-diff.md#g-51-2)
 
 **hw07 逐步**：[(1) 第 2 步](batches/hw07-stepwise.md#p-1-2) · [(S1) 第 2 步](batches/hw07-stepwise.md#p-s1-2) · [(S1) 第 5 步](batches/hw07-stepwise.md#p-s1-5)
+
+**hw01 Diff**：[G-62 卡 第 4 步](batches/hw01-diff.md#g-62-4) · [G-62 卡 第 8 步](batches/hw01-diff.md#g-62-8) · [G-50 补丁 第 1 步](batches/hw01-diff.md#patch-g-50-1) · [G-50 补丁 第 2 步](batches/hw01-diff.md#patch-g-50-2) · [G-50 补丁 第 5 步](batches/hw01-diff.md#patch-g-50-5) · [专题 W](batches/hw01-diff.md#topic-w)
+
+**hw01 逐步**：[(5) 第 5 步](batches/hw01-stepwise.md#p-5-5) · [(7) 第 1 步](batches/hw01-stepwise.md#p-7-1) · [(7) 第 5 步](batches/hw01-stepwise.md#p-7-5) · [(7) 第 6 步](batches/hw01-stepwise.md#p-7-6) · [(7) 第 8 步](batches/hw01-stepwise.md#p-7-8) · [(S5) 第 7 步](batches/hw01-stepwise.md#p-s5-7)
 
 </details>
 <!-- gen:end -->
@@ -850,7 +873,7 @@
 
 ### <a id="f-27"></a>F-27 Euler 函数与因子个数
 <!-- gen:start -->
-<details><summary>被引用于 13 处</summary>
+<details><summary>被引用于 18 处</summary>
 
 **hw02 Diff**：[G-36 卡 第 7 步](batches/hw02-diff.md#g-36-7) · [专题 B](batches/hw02-diff.md#topic-b)
 
@@ -861,6 +884,10 @@
 **hw07 Diff**：[G-55 卡 第 5 步](batches/hw07-diff.md#g-55-5) · [G-57 卡 第 1 步](batches/hw07-diff.md#g-57-1) · [G-57 卡 第 3 步](batches/hw07-diff.md#g-57-3)
 
 **hw07 逐步**：[(8) 第 4 步](batches/hw07-stepwise.md#p-8-4) · [(8) 第 5 步](batches/hw07-stepwise.md#p-8-5) · [(S5) 第 9 步](batches/hw07-stepwise.md#p-s5-9)
+
+**hw01 Diff**：[G-61 卡 第 9 步](batches/hw01-diff.md#g-61-9) · [G-57 补丁 第 4 步](batches/hw01-diff.md#patch-g-57-4) · [专题 V](batches/hw01-diff.md#topic-v)
+
+**hw01 逐步**：[(4) 第 14 步](batches/hw01-stepwise.md#p-4-14) · [(4) 第 15 步](batches/hw01-stepwise.md#p-4-15)
 
 </details>
 <!-- gen:end -->
@@ -1168,11 +1195,15 @@
 
 ### <a id="f-38"></a>F-38 单位、零因子与含单位的理想
 <!-- gen:start -->
-<details><summary>被引用于 20 处</summary>
+<details><summary>被引用于 22 处</summary>
 
 **hw07 Diff**：[G-54 卡 第 1 步](batches/hw07-diff.md#g-54-1) · [G-54 卡 第 7 步](batches/hw07-diff.md#g-54-7) · [G-54 卡 第 8 步](batches/hw07-diff.md#g-54-8) · [G-56 卡 第 5 步](batches/hw07-diff.md#g-56-5) · [G-57 卡 第 1 步](batches/hw07-diff.md#g-57-1) · [G-58 卡 第 1 步](batches/hw07-diff.md#g-58-1) · [G-58 卡](batches/hw07-diff.md#g-58) · [SKIP](batches/hw07-diff.md#skip) · [专题 P](batches/hw07-diff.md#topic-p) · [专题 S](batches/hw07-diff.md#topic-s)
 
 **hw07 逐步**：[(5) 第 2 步](batches/hw07-stepwise.md#p-5-2) · [(5) 第 7 步](batches/hw07-stepwise.md#p-5-7) · [(8) 第 3 步](batches/hw07-stepwise.md#p-8-3) · [(9) 第 5 步](batches/hw07-stepwise.md#p-9-5) · [(S4) 第 1 步](batches/hw07-stepwise.md#p-s4-1) · [(S4) 第 13 步](batches/hw07-stepwise.md#p-s4-13) · [(S5) 第 10 步](batches/hw07-stepwise.md#p-s5-10) · [(S6) 第 5 步](batches/hw07-stepwise.md#p-s6-5) · [(S7) 第 4 步](batches/hw07-stepwise.md#p-s7-4) · [(S7) 第 5 步](batches/hw07-stepwise.md#p-s7-5)
+
+**hw01 Diff**：[G-60 卡 第 7 步](batches/hw01-diff.md#g-60-7)
+
+**hw01 逐步**：[(S3) 第 8 步](batches/hw01-stepwise.md#p-s3-8)
 
 </details>
 <!-- gen:end -->
@@ -1295,11 +1326,13 @@
 
 ### <a id="f-42"></a>F-42 交换群的自同态环
 <!-- gen:start -->
-<details><summary>被引用于 7 处</summary>
+<details><summary>被引用于 8 处</summary>
 
 **hw07 Diff**：[G-50 卡 第 1 步](batches/hw07-diff.md#g-50-1) · [G-50 卡](batches/hw07-diff.md#g-50) · [专题 N](batches/hw07-diff.md#topic-n)
 
 **hw07 逐步**：[(1) 第 1 步](batches/hw07-stepwise.md#p-1-1) · [(1) 第 6 步](batches/hw07-stepwise.md#p-1-6) · [(S1) 第 1 步](batches/hw07-stepwise.md#p-s1-1) · [(S1) 第 4 步](batches/hw07-stepwise.md#p-s1-4)
+
+**hw01 Diff**：[G-50 补丁 第 4 步](batches/hw01-diff.md#patch-g-50-4)
 
 </details>
 <!-- gen:end -->
@@ -1436,7 +1469,7 @@
 <!-- gen:start -->
 [↑ 索引](lemma-library.md#g-08)
 
-<details><summary>被引用于 25 处</summary>
+<details><summary>被引用于 28 处</summary>
 
 **索引**：[G-11 条目](lemma-library.md#g-11) · [G-34 条目](lemma-library.md#g-34) · [反例池](lemma-library.md#pool)
 
@@ -1449,6 +1482,10 @@
 **hw02 Diff**：[G-38 卡](batches/hw02-diff.md#g-38) · [G-38 卡 第 8 步](batches/hw02-diff.md#g-38-8)
 
 **hw03 Diff**：[专题 E](batches/hw03-diff.md#topic-e)
+
+**hw01 Diff**：[G-62 卡](batches/hw01-diff.md#g-62) · [G-38 补丁 第 1 步](batches/hw01-diff.md#patch-g-38-1)
+
+**hw01 逐步**：[(8) 第 10 步](batches/hw01-stepwise.md#p-8-10)
 
 </details>
 <!-- gen:end -->
@@ -1560,7 +1597,7 @@
 <!-- gen:start -->
 [↑ 索引](lemma-library.md#g-04)
 
-<details><summary>被引用于 18 处</summary>
+<details><summary>被引用于 19 处</summary>
 
 **索引**：[G-11 条目](lemma-library.md#g-11) · [G-29 条目](lemma-library.md#g-29) · [G-40 条目](lemma-library.md#g-40)
 
@@ -1575,6 +1612,8 @@
 **hw03 Diff**：[拆解表 (S5)](batches/hw03-diff.md#tbl-s5) · [G-40 卡](batches/hw03-diff.md#g-40) · [G-40 卡 第 5 步](batches/hw03-diff.md#g-40-5) · [专题 F](batches/hw03-diff.md#topic-f) · [附录 (S5)](batches/hw03-diff.md#app-s5)
 
 **hw03 逐步**：[(S5) 第 2 步](batches/hw03-stepwise.md#p-s5-2) · [(S5) 第 5 步](batches/hw03-stepwise.md#p-s5-5)
+
+**hw01 Diff**：[专题 X](batches/hw01-diff.md#topic-x)
 
 </details>
 <!-- gen:end -->
@@ -1601,13 +1640,17 @@
 <!-- gen:start -->
 [↑ 索引](lemma-library.md#g-07)
 
-<details><summary>被引用于 4 处</summary>
+<details><summary>被引用于 7 处</summary>
+
+**索引**：[G-63 条目](lemma-library.md#g-63)
 
 **hw06 Diff**：[G-19 卡](batches/hw06-diff.md#g-19) · [G-19 卡 第 6 步](batches/hw06-diff.md#g-19-6)
 
 **hw03 Diff**：[G-40 卡 第 9 步](batches/hw03-diff.md#g-40-9)
 
 **hw03 逐步**：[(S5) 第 5 步](batches/hw03-stepwise.md#p-s5-5)
+
+**hw01 Diff**：[G-63 卡](batches/hw01-diff.md#g-63) · [专题 X](batches/hw01-diff.md#topic-x)
 
 </details>
 <!-- gen:end -->

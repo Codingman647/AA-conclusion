@@ -253,13 +253,17 @@
 <!-- gen:start -->
 [↑ 索引](../lemma-library.md#g-38)
 
-<details><summary>被引用于 9 处</summary>
+<details><summary>被引用于 16 处</summary>
 
 **索引**：[反例池](../lemma-library.md#pool)
 
 **hw02 Diff**：[拆解表 (6)](#tbl-6) · [拆解表 (7)](#tbl-7) · [反例池补丁](#patch-pool) · [专题 D](#topic-d) · [附录 (6)](#app-6) · [附录 (7)](#app-7)
 
 **hw02 逐步**：[(6)](hw02-stepwise.md#p-6) · [(7)](hw02-stepwise.md#p-7)
+
+**hw01 Diff**：[拆解表 (8)](hw01-diff.md#tbl-8) · [G-38 补丁](hw01-diff.md#patch-g-38) · [G-38 补丁 第 1 步](hw01-diff.md#patch-g-38-1) · [反例池补丁](hw01-diff.md#patch-pool) · [专题 Y](hw01-diff.md#topic-y) · [附录 (8)](hw01-diff.md#app-8)
+
+**hw01 逐步**：[(8)](hw01-stepwise.md#p-8)
 
 </details>
 <!-- gen:end -->

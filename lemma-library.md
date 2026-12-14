@@ -1,8 +1,22 @@
-# 抽象代数中层引理库（v0.8.1 群论基础 + 环论 + 域扩张初步）
+# 抽象代数中层引理库（v0.9 映射与群论基础 + 环论 + 域扩张初步）
 
 > 使用说明：每条包含精确条件、核心复现锚点及已有反例备注。后续做 Diff 时：若发现更一般形式请 `[UPGRADE]`；若补全缺失的边界反例、隐藏验证细节或新触发场景请 `[PATCH]`；若已覆盖请 `[SKIP]`。
-> 本文件即下一批作业的【现有引理库索引】。每批的完整卡片与证明在 `batches/` 目录。标记 *（v0.2 补丁）* 的子条目来自第六次作业，*（v0.3 补丁）* 来自第四次作业，*（v0.4 补丁）* 来自第五次作业，*（v0.5 补丁）* 来自第二次作业，*（v0.6 补丁）* 来自第三次作业，*（v0.7 补丁）* 来自第八次作业，*（v0.8 补丁）* 来自第七次作业（它在第八次作业之后并入），*（v0.8.1 修订）* 来自外部审查后的修订。生成规范见 `conventions.md`。
-> 约定：①"$p$-群"默认指有限 $p$-群（阶为 $p^n$），涉及无限群时另行注明。②反例标为"反例"或"典型反例"时只表示足以否定删条件后的命题，不声称最小。③压缩索引时必须保留有限性、非平凡性、素数互异等全部条件。④（域论）代数元、超越元、不可约、极小多项式、扩张次数都相对于写明的基域；$\sqrt[3]2$ 指实立方根。⑤环论（自 v0.8 起）：环不要求含幺，环同态不要求保幺，零因子指非零元，"理想"指双边理想，素理想与极大理想都是真理想（`conventions.md` C.11）。
+> 本文件即下一批作业的【现有引理库索引】。每批的完整卡片与证明在 `batches/` 目录。标记 *（v0.2 补丁）* 的子条目来自第六次作业，*（v0.3 补丁）* 来自第四次作业，*（v0.4 补丁）* 来自第五次作业，*（v0.5 补丁）* 来自第二次作业，*（v0.6 补丁）* 来自第三次作业，*（v0.7 补丁）* 来自第八次作业，*（v0.8 补丁）* 来自第七次作业（它在第八次作业之后并入），*（v0.9 补丁）* 来自第一次作业（它在第七次作业之后并入），*（v0.8.1 修订）* 来自外部审查后的修订。生成规范见 `conventions.md`。
+> 约定：①"$p$-群"默认指有限 $p$-群（阶为 $p^n$），涉及无限群时另行注明。②反例标为"反例"或"典型反例"时只表示足以否定删条件后的命题，不声称最小。③压缩索引时必须保留有限性、非平凡性、素数互异等全部条件。④（域论）代数元、超越元、不可约、极小多项式、扩张次数都相对于写明的基域；$\sqrt[3]2$ 指实立方根。⑤环论（自 v0.8 起）：环不要求含幺，环同态不要求保幺，零因子指非零元，"理想"指双边理想，素理想与极大理想都是真理想（`conventions.md` C.11）。⑥幺半群语境（自 v0.9 起）：$(\mathbb Z_n,\cdot)$ 等作为幺半群时，可逆元群对一切 $n\ge1$ 有定义，$U(\mathbb Z_1)$ 是平凡群；按环论谈"单位"时仍要求 $1\neq0$（`conventions.md` C.12）。
+
+## [映射 / 单满射 / 单位群]
+- <a id="g-59"></a>**G-59 复合映射的单满射与左、右逆**：$f:A\to B$，$g:B\to C$。$f,g$ 都单（满）⇒ $g\circ f$ 单（满）；$g\circ f$ 单 ⇒ $f$ 单；$g\circ f$ 满 ⇒ $g$ 满（$g\circ f$ 是双射只推出 $f$ 单、$g$ 满）。$A\neq\varnothing$ 时：$f$ 单 $\iff$ 有左逆；$f$ 满 $\iff$ 有右逆（"⇒"用选择公理，$B$ 有限时不需要）。$f$ 是双射 $\iff$ 既有左逆又有右逆，此时二者都等于 $f^{-1}$；$f:A\to A$ 满足 $f\circ f=\mathrm{id}_A$ ⇒ $f$ 是双射且 $f^{-1}=f$。
+  - *锚点*：复合中"单看先作用的，满看后作用的"；左逆把像拉回唯一原像，右逆在每个原像集中挑一个元素；$g=g(fh)=(gf)h=h$。
+  - *反例*：$\mathbb N$ 上 $s(n)=n+1$、$p(n)=\max(n-1,0)$：$p\circ s=\mathrm{id}$ 而 $s\circ p\neq\mathrm{id}$；$\{1\}\to\{1,2\}\to\{1\}$：$g\circ f$ 是双射而 $f$ 不满、$g$ 不单；$A=\varnothing\neq B$ 时空映射单而没有左逆。
+  - *位置*：[卡片（hw01 ADD）](batches/hw01-diff.md#g-59)
+- <a id="g-60"></a>**G-60 有限性下"单 ⇔ 满 ⇔ 双"**：有限集 $A,B$ 满足 $\lvert A\rvert=\lvert B\rvert$ 时，映射 $f:A\to B$ 单 $\iff$ 满 $\iff$ 双；域上有限维空间 $V,W$ 满足 $\dim V=\dim W$ 时，线性映射 $V\to W$ 单 $\iff$ 满 $\iff$ 双。推论：$k$ 为域，$A,B\in M_n(k)$，$AB=I_n$ ⇒ $BA=I_n$；有限非空半群满足左、右消去律 ⇒ 是群；有限整环是域；群的有限非空子集对乘法封闭 ⇒ 是子群。
+  - *锚点*：单射不丢元素，像与全集等大；秩–零度 $\dim\ker+\dim\operatorname{Im}=\dim V$；"消去律 ⇒ $x\mapsto ax$ 单 ⇒（有限）满 ⇒ $ax=b$ 可解"。
+  - *反例*：删"有限"看 $\mathbb N$ 上的 $n\mapsto n+1$（单而不满）、$n\mapsto\max(n-1,0)$（满而不单）；删"有限维"看 $k[x]$（$k$ 为数域）上的求导 $\mathcal D$ 与积分 $\mathcal J$（$\mathcal D\mathcal J=\mathrm{id}\neq\mathcal J\mathcal D$）；消去半群删"有限"看 $(\mathbb Z_{>0},+)$、$(\mathbb Z_{>0},\cdot)$，删"右消去"看右零半群 $xy=y$（$\lvert S\rvert\ge2$）；子群判别删"有限"看 $\mathbb Z_{>0}\subseteq(\mathbb Z,+)$。
+  - *位置*：[卡片（hw01 ADD）](batches/hw01-diff.md#g-60)
+- <a id="g-61"></a>**G-61 幺半群的可逆元群**：幺半群 $M$ 中，同时有左逆 $y$ 与右逆 $z$ 的元素满足 $y=z$，逆唯一；全体可逆元 $U(M)$ 在 $M$ 的运算下是群，$(xy)^{-1}=y^{-1}x^{-1}$，$M$ 交换时 $U(M)$ 交换。实例：$U(\operatorname{Map}(X,X))=\operatorname{Sym}(X)$；$U(M_n(k))=GL_n(k)$（$k$ 为域）；$U(\operatorname{End}A)=\operatorname{Aut}A$（$A$ 为交换群）；$(\mathbb Z_n,\cdot)$（$n\ge1$）是交换幺半群，乘法良定，$[a]$ 可逆 $\iff\gcd(a,n)=1$，$U(\mathbb Z_n)=\{[a]:1\le a\le n,\ \gcd(a,n)=1\}$，$\lvert U(\mathbb Z_n)\rvert=\varphi(n)$（$n\ge2$ 时代表可取 $1\le a<n$；$U(\mathbb Z_1)=\{[0]\}$，C.12）。
+  - *锚点*：$y=y(xz)=(yx)z=z$；$(xy)(y^{-1}x^{-1})=x(yy^{-1})x^{-1}=e$（先穿的后脱）；结合律从 $M$ 继承。
+  - *反例*：只有单侧逆的元素不在 $U(M)$ 中（$\operatorname{Map}(\mathbb N,\mathbb N)$ 中的 $s$）；非交换时 $(xy)^{-1}\neq x^{-1}y^{-1}$（$GL_2(\mathbb R)$ 中 $I+E_{12}$ 与 $I+E_{21}$）；没有单位元的半群（$(2\mathbb Z,\cdot)$）谈不上可逆元。
+  - *位置*：[卡片（hw01 ADD）](batches/hw01-diff.md#g-61)
 
 ## [证正规 / 群作用]
 - <a id="g-01"></a>**G-01 最小素因子指标必正规**：有限群 $G$ 中，若 $[G:H]=p$ 且 $p$ 是整除 $|G|$ 的最小素数，则 $H \trianglelefteq G$。
@@ -36,7 +50,8 @@
 - <a id="g-38"></a>**G-38 第二同构定理（正规化子版）**：$A,B\le G$ 时，$AB\le G\iff AB=BA$。若 $B\le N_G(A)$（特别地 $A\trianglelefteq G$），则 $AB=BA\le G$，$A\trianglelefteq AB$，$A\cap B\trianglelefteq B$，$B/(A\cap B)\cong AB/A$；$[G:A]$ 有限时 $[B:A\cap B]=[AB:A]\le[G:A]$。推论：$A\trianglelefteq G$ 且 $A\le H\le G$ ⇒ $A\trianglelefteq H$；$A,B\trianglelefteq G$ ⇒ $A\cap B$、$AB$ 都是 $G$ 的正规子群。
   - *锚点*：$b\in N_G(A)$ 使 $bA=Ab$，于是 $AB=BA$；$B\to AB/A$，$b\mapsto bA$ 是满同态，核为 $A\cap B$。
   - *反例*：删"$B$ 正规化 $A$"看 $S_3$ 中 $\langle(12)\rangle\langle(13)\rangle$（4 个元素，不是子群）；删"$A$ 正规"看 $G=B=S_3$、$A=\langle(12)\rangle$（$A\cap B$ 在 $B$ 中不正规）；正规性不能跨层传递看 [G-03](#g-03) 的 $D_4$。$B\le N_G(A)$ 对 $A\cap B\trianglelefteq B$ 只是充分条件：$S_3$ 中 $A=\langle(12)\rangle$、$B=\langle(13)\rangle$，$A\cap B=\{e\}\trianglelefteq B$，但 $B$ 不正规化 $A$。
-  - *位置*：[卡片（hw02 ADD）](batches/hw02-diff.md#g-38)
+  - *（v0.9 补丁）$AB=BA$ 是集合相等*：不要求逐元交换（$S_3$ 中 $A_3\langle(12)\rangle=\langle(12)\rangle A_3=S_3$，而 $(123)(12)=(13)\neq(23)=(12)(123)$）；充分性只在把 $b_1b_2^{-1}a_2^{-1}\in BA$ 改写成 $a_3b_3$ 时用到 $AB=BA$。
+  - *位置*：[卡片（hw02 ADD）](batches/hw02-diff.md#g-38) · [补丁（hw01）](batches/hw01-diff.md#patch-g-38)
 
 ## [证交换]
 - <a id="g-04"></a>**G-04 商掉中心子群变循环推全群交换**：若 $H \le Z(G)$ 且 $G/H$ 循环，则 $G$ 交换。（特例：$|G|=p^2$ 必交换。）
@@ -53,6 +68,16 @@
 - <a id="g-07"></a>**G-07 平方恒等（$\forall x,\ x^2=e$）必交换**：若 $\forall x \in G,\; x^2 = e$，则 $G$ 交换。
   - *锚点*：$xy = (xy)^{-1} = y^{-1}x^{-1} = yx$。
   - *位置*：[逐步版](foundations.md#g-07)
+- <a id="g-63"></a>**G-63 交换性的映射刻画**：任意群中 $(ab)^{-1}=b^{-1}a^{-1}$，取逆映射 $\iota:x\mapsto x^{-1}$ 满足 $\iota\circ\iota=\mathrm{id}$，是双射。以下等价：$G$ 交换；$\iota$ 是同态（此时是自同构）；对一切 $a,b$ 有 $(ab)^{-1}=a^{-1}b^{-1}$；$x\mapsto x^2$ 是同态；对一切 $a,b$ 有 $(ab)^2=a^2b^2$。若对某个整数 $k$ 及一切 $a,b$ 有 $(ab)^k=a^kb^k$ 与 $(ab)^{k+1}=a^{k+1}b^{k+1}$，则一切 $b^k\in Z(G)$；对连续三个整数 $k$ 成立 ⇒ $G$ 交换。$\iota=\mathrm{id}\iff$ 一切 $x^2=e$（[G-07](#g-07)）。
+  - *锚点*：把同态条件写成元素等式再消去（$b^{-1}a^{-1}=a^{-1}b^{-1}$ 取逆；$abab=aabb$ 两侧消去）；$b^i,b^{i+1}\in Z(G)$ ⇒ $b=(b^i)^{-1}b^{i+1}\in Z(G)$。
+  - *反例*：$S_3$ 中 $\iota$ 与 $x\mapsto x^2$ 都不是同态；两个连续指数不够：指数为 3 的 27 阶非交换群中 $k=3,4$ 都成立（只举不证）。
+  - *位置*：[卡片（hw01 ADD）](batches/hw01-diff.md#g-63)
+
+## [中心 / 矩阵群]
+- <a id="g-64"></a>**G-64 矩阵群的中心**：$F$ 为域，$n\ge2$ 时与一切 $I_n+E_{ij}$（$i\neq j$）交换的 $M\in M_n(F)$ 是数量矩阵。所以（$n\ge1$）$Z(GL_n(F))=\{\lambda I_n:\lambda\neq0\}\cong F^*$；$M_n(F)$ 的环中心为 $\{\lambda I_n:\lambda\in F\}$；$Z(SL_n(F))=\{\lambda I_n:\lambda^n=1\}$（$F=\mathbb R$ 时 $n$ 奇为 $\{I_n\}$，$n$ 偶为 $\{\pm I_n\}$）；$Z(GL_n(\mathbb Z))=\{\pm I_n\}$。
+  - *锚点*：$E_{ij}$ 不可逆，换成 $I+E_{ij}$（逆为 $I-E_{ij}$，行列式为 1）；由 $ME_{ij}=E_{ij}M$ 比较 $(k,l)$ 元 $m_{ki}\delta_{jl}=\delta_{ki}m_{jl}$；最后用行列式或系数环的单位定出 $\lambda$。
+  - *反例*：$C_{GL_2(\mathbb R)}\big(\operatorname{diag}(1,2)\big)$ 是全体可逆对角矩阵，比中心大；$-I_2\in Z(SL_2(\mathbb R))$（$SL_n$ 的中心不必平凡）。
+  - *位置*：[卡片（hw01 ADD）](batches/hw01-diff.md#g-64)
 
 ## [证循环 / 阶与直积胶水]
 - <a id="g-08"></a>**G-08 内直积识别与子群乘积算阶公式**：若 $H, K \trianglelefteq G$，且 $H \cap K = \{e\}$、$HK = G$，则 $G \cong H \times K$；对任意有限子群 $H, K \le G$，有 $|HK| = \frac{|H||K|}{|H \cap K|}$。
@@ -195,6 +220,10 @@
   - *反例*：只配生成元的阶不够：$S_3\to\mathbb Z_6$，$r=(123)\mapsto2$、$s=(12)\mapsto3$ 违反 $srs^{-1}=r^{-1}$。
   - *（v0.8 补丁）环同态*：$\gcd(m,n)$ 个群同态 $k\mapsto kb$ 中，环同态恰为满足 $b^2=b$ 的那些（[G-55](#g-55)）：$\mathbb Z_{12}\to\mathbb Z_{18}$ 的 6 个群同态中只有 $b=0,9$ 是环同态。
   - *位置*：[卡片（hw03 ADD）](batches/hw03-diff.md#g-41) · [补丁（hw07）](batches/hw07-diff.md#patch-g-41)
+- <a id="g-62"></a>**G-62 证同构与证不同构**：证同构：构造保持运算的双射，或给出双边逆（[G-59](#g-59)）；$\exp:(\mathbb R,+)\to(\mathbb R_{>0},\cdot)$ 是同构，逆为 $\ln$。同构不变量：基数；交换性；各阶元的个数（含阶无限）；"每个元素都是 $n$ 次幂"（加法记号："每个元素都能被 $n$ 整除"）。经典不同构：$(\mathbb Q,+)\not\cong(\mathbb Q_{>0},\cdot)$（$2$ 不是正有理数的平方）；$(\mathbb R,+)\not\cong(\mathbb R^*,\cdot)$（$-1$ 是 2 阶元）；$(\mathbb Q,+)\not\cong(\mathbb Z,+)$（$\operatorname{Hom}(\mathbb Q,\mathbb Z)=0$）。
+  - *锚点*：加法的 $nx$ 对应乘法的 $x^n$，$0$ 对应 $1$；证不同构就找一个同构必保持而两边不同的性质。
+  - *反例*：不变量只是必要条件：$(\mathbb Q,+)$ 与 $(\mathbb Q_{>0},\cdot)$ 都是可数交换群、都没有非单位元的有限阶元，仍不同构。
+  - *位置*：[卡片（hw01 ADD）](batches/hw01-diff.md#g-62)
 
 ## [置换计算 / 生成元]
 - <a id="g-42"></a>**G-42 置换的乘积、阶、逆、奇偶性与相邻对换分解**（乘积从右往左）：不交轮换分解中 $\operatorname{ord}\sigma$ 为各轮换长的 lcm，$\sigma^{-1}$ 为各轮换倒写；$\mathrm{sgn}\,\sigma=(-1)^{n-c(\sigma)}=(-1)^{\text{偶长轮换个数}}$（$c(\sigma)$ 计入 1-轮换）；$\sigma$ 是 $\operatorname{inv}\sigma$ 个相邻对换之积，这是最少个数，$\mathrm{sgn}\,\sigma=(-1)^{\operatorname{inv}\sigma}$；共轭用 [G-25](#g-25) 改名。
@@ -210,7 +239,8 @@
 - <a id="g-50"></a>**G-50 交换群的自同态环**：交换群 $A$ 的 $\operatorname{End}(A)$（逐点加法，复合为乘法）是含幺环，$A\neq\{0\}$ 时单位群为 $\operatorname{Aut}(A)$（$A=\{0\}$ 时是零环，不讨论单位）；$f\mapsto f(1)$ 给出环同构 $\operatorname{End}(\mathbb Z)\cong\mathbb Z$、$\operatorname{End}(\mathbb Z_n)\cong\mathbb Z_n$（所以 $\operatorname{Aut}(\mathbb Z)=\{\pm\mathrm{id}\}$，$n\ge2$ 时 $\operatorname{Aut}(\mathbb Z_n)\cong U(n)$）；$f\mapsto$ 以 $f(e_1),\dots,f(e_r)$ 为各列的矩阵给出 $\operatorname{End}(\mathbb Z^r)\cong M_r(\mathbb Z)$（$r\ge1$；$r\ge2$ 时不交换；单位的行列式为 $\pm1$）。
   - *锚点*：自同态就是"乘以 $f(1)$"，$f(g(1))=g(1)f(1)$ 把复合变成乘法。
   - *反例*：$A$ 不交换时逐点运算不封闭（$S_3$ 上 $x\mapsto x^2$ 不是同态）；$\operatorname{End}(\mathbb Z^2)\cong M_2(\mathbb Z)$ 不交换。
-  - *位置*：[卡片（hw07 ADD）](batches/hw07-diff.md#g-50)
+  - *（v0.9 补丁）可除群 $\mathbb Q$*：$(\mathbb Q,+)$ 的自同态恰为 $x\mapsto cx$（$c=f(1)$），$\operatorname{End}(\mathbb Q,+)\cong\mathbb Q$，$\operatorname{Aut}(\mathbb Q,+)\cong\mathbb Q^\times$，$\operatorname{Hom}(\mathbb Q,\mathbb Z)=0$。锚点：$q\,f(\frac pq)=p\,f(1)$，再在目标群中除以 $q$（目标为 $\mathbb Z$ 时不能除，只得 $f=0$）；群自同构不要求 $f(1)=1$。
+  - *位置*：[卡片（hw07 ADD）](batches/hw07-diff.md#g-50) · [补丁（hw01）](batches/hw01-diff.md#patch-g-50)
 - <a id="g-51"></a>**G-51 子环判别、搬运原理与矩阵实现**：环的非空子集对减法、乘法封闭 ⇒ 是子环；$(R,+)$ 是交换群且 $R$ 上另有乘法，$\phi:R\to S$（$S$ 为环）是保持加法与乘法的单射 ⇒ $R$ 是环且 $R\cong\phi(R)$。$a+bi\mapsto\begin{pmatrix}a&b\\-b&a\end{pmatrix}$ 是环同构 $\mathbb C\cong\Big\{\begin{pmatrix}a&b\\-b&a\end{pmatrix}:a,b\in\mathbb R\Big\}$（$\lvert z\rvert^2=\det$）；$\mathbb H\cong\Big\{\begin{pmatrix}z&w\\-\bar w&\bar z\end{pmatrix}:z,w\in\mathbb C\Big\}$。
   - *锚点*：同构 = 双射 + 保加法 + 保乘法；$M(a,b)M(c,d)=M(ac-bd,ad+bc)$。
   - *反例*：$\Big\{\begin{pmatrix}a&b\\b&a\end{pmatrix}\Big\}\cong\mathbb R\times\mathbb R$ 有零因子；$a+bi\mapsto M(b,a)$ 保加法、是双射，但不保乘法；$2\mathbb Z$ 是不含幺的子环。
@@ -244,7 +274,8 @@
 - <a id="g-57"></a>**G-57 $\mathbb Z_n$ 的元素与理想**（$n\ge2$）：$a$ 是单位 $\iff\gcd(a,n)=1$（$\varphi(n)$ 个）；非零的 $a$ 是零因子 $\iff\gcd(a,n)>1$（$n-1-\varphi(n)$ 个）；$a$ 幂零 $\iff n$ 的每个素因子整除 $a$（$n/\operatorname{rad}(n)$ 个）；理想 = 加法子群 = $\langle d\rangle$（$d\mid n$，共 $\tau(n)$ 个，$\lvert\langle d\rangle\rvert=n/d$）；素理想 = 极大理想 = $\langle p\rangle$（$p$ 为 $n$ 的素因子）；$\mathbb Z_n$ 是整环 $\iff$ 是域 $\iff n$ 是素数。例：$\mathbb Z_{36}$ 有 12 个单位、23 个零因子、6 个幂零元、9 个理想，素（极大）理想为 $\langle2\rangle,\langle3\rangle$。
   - *锚点*：一切看 $g=\gcd(a,n)$：$g=1$ 用 Bézout 求逆，$g>1$ 时 $a\cdot\frac ng=0$。
   - *反例*：$\mathbb Z_6$ 中 $2$ 是零因子但不幂零，$3,4$ 是非平凡幂等元；0 算不算零因子取决于约定（本库不算，$\mathbb Z_{36}$ 计入 0 时为 24 个）。
-  - *位置*：[卡片（hw07 ADD）](batches/hw07-diff.md#g-57)
+  - *（v0.9 补丁）*：乘法良定（$ab-a'b'=(a-a')b+a'(b-b')$）；扩展 Euclid 求逆（模 26：$[11]^{-1}=[19]$）；$d=\gcd(a,n)$ 时 $[a]x=[b]$ 有解 $\iff d\mid b$，有解时恰有 $d$ 个解；$U(\mathbb Z_n)$ 是交换群（[G-61](#g-61)）。幺半群语境下 $U(\mathbb Z_1)=\{[0]\}$、$\varphi(1)=1$；环论语境下 $\mathbb Z_1$ 是零环，不谈单位（C.11、C.12）。
+  - *位置*：[卡片（hw07 ADD）](batches/hw07-diff.md#g-57) · [补丁（hw01）](batches/hw01-diff.md#patch-g-57)
 - <a id="g-58"></a>**G-58 有限交换含幺环**（$1\neq0$）：非零元恰为单位与零因子之一；有限整环是域（$\mathbb Z_p$ 是域）；素理想都是极大理想。
   - *锚点*：$x\mapsto ax$ 单 ⇒ 满 ⇒ $ab=1$；不单 ⇒ $a(x-y)=0$。
   - *反例*：删"有限"看 $\mathbb Z$（$2$ 既不是单位也不是零因子；整环而非域）与 $(x)\subseteq\mathbb Z[x]$（素而不极大）。
@@ -330,6 +361,11 @@
 - *（v0.8.1 修订）* 零乘法环 $R$（加法群 $\mathbb Z_2$，乘法恒为零）：$\{0\}$ 极大而不素，$R/\{0\}$ 不是域（[G-56](#g-56) 的商环判别需要含幺）；$M_2(R)$ 的任意加法子群都是理想，不都形如 $M_2(I)$（[G-54](#g-54) 需要含幺）
 - *（v0.8.1 修订）* $\mathbb Z[i]\to\mathbb Z_5$：$a+bi\mapsto a+2b$ 与 $a+bi\mapsto a+3b$ 的 $f(1)$ 都是 1（出发环不由 1 生成时，环同态不由 $f(1)$ 决定，[G-55](#g-55)）
 - *（v0.8.1 修订）* 零环 $\operatorname{End}(\{0\})=\{0\}$、$\mathbb Z_1$（$1=0$，按 C.11 不讨论单位：[G-50](#g-50) 的单位群结论要求 $A\neq\{0\}$、$n\ge2$）
+- *（v0.9 补丁）* $\mathbb N$ 上的 $s(n)=n+1$、$p(n)=\max(n-1,0)$（$p\circ s=\mathrm{id}$ 而 $s\circ p\neq\mathrm{id}$；$s$ 单而不满，$p$ 满而不单；二者都不在 $\operatorname{Sym}(\mathbb N)$ 中，[G-59](#g-59)、[G-60](#g-60)、[G-61](#g-61)）；$\{1\}\to\{1,2\}\to\{1\}$（$g\circ f$ 是双射而 $f$ 不满、$g$ 不单，[G-59](#g-59)）
+- *（v0.9 补丁）* $k[x]$（$k$ 为数域）上的求导 $\mathcal D$ 与积分 $\mathcal J$（$\mathcal D\mathcal J=\mathrm{id}\neq\mathcal J\mathcal D$：无限维时单、满互不蕴含，[G-60](#g-60)）；$(\mathbb Z_{>0},+)$、$(\mathbb Z_{>0},\cdot)$（满足消去律的无限半群、幺半群，不是群）与右零半群 $xy=y$（$\lvert S\rvert\ge2$，有限、只有左消去律，不是群）（[G-60](#g-60)）
+- *（v0.9 补丁）* $(\mathbb Q,+)$ 与 $(\mathbb Q_{>0},\cdot)$（都是可数交换群、都没有非单位元的有限阶元，仍不同构）；$(\mathbb R,+)$ 与 $(\mathbb R^*,\cdot)$（$-1$ 是 2 阶元）；$\operatorname{Hom}(\mathbb Q,\mathbb Z)=0$（[G-62](#g-62)、[G-50](#g-50)）
+- *（v0.9 补丁）* $S_3$ 中 $A_3\langle(12)\rangle=\langle(12)\rangle A_3=S_3$，而 $(123)(12)\neq(12)(123)$（$AB=BA$ 不是逐元交换，[G-38](#g-38)）；$S_3$ 上 $x\mapsto x^{-1}$ 不是同态（[G-63](#g-63)）；指数为 3 的 27 阶非交换群（$(ab)^k=a^kb^k$ 对 $k=3,4$ 成立而不交换，只举不证，[G-63](#g-63)）
+- *（v0.9 补丁）* $GL_2(\mathbb R)$ 中 $x=I+E_{12}$、$y=I+E_{21}$（$(xy)^{-1}\neq x^{-1}y^{-1}$，[G-61](#g-61)）；$\operatorname{diag}(1,2)$（中心化子是全体可逆对角矩阵，比中心大）与 $-I_2\in Z(SL_2(\mathbb R))$（[G-64](#g-64)）
 
 ## 版本记录
 - **v0.1**：G-01~G-16 + 反例池（初始群论基础版）。
@@ -346,3 +382,4 @@
   - 本次审查的 13 项数学问题：G-44 反例摘要改为"未必"；G-56 区分主理想的单向传递与素、极大理想的双向对应；专题 D 补"$n$ 为奇数"；专题 P 补系数环含幺；专题 R 声明交换含幺；G-38、专题 A、G-53 / 专题 O 中的充分条件不再写成必要条件；专题 G 分开 $\mathbb Z_m$ 与 $\mathbb Z$ 的同态条件；专题 I 补"非平凡"；G-50、F-42 的单位群结论补 $A\neq\{0\}$、$n\ge2$；G-55 复现锚点区分由 1 生成的出发环；G-47 复现锚点补 $\theta\neq0$。另对其余专题做了一遍条件检查，补上专题 D（G-01 需有限群）、专题 G 与 Q（$\lvert\ker\rvert\cdot\lvert\operatorname{im}\rvert$ 需有限）、专题 S（交换含幺、非零元）、专题 E（$n\ge2$）的条件。
   - 补全证明位置：`foundations.md` 第二部分新增 G-01、G-15、G-16 的逐步版；新增 F-45（群的对应定理）。
   - 常驻反例池登记 9 条 *（v0.8.1 修订）*；`conventions.md` 扩充 C.3、C.5 与 E.3~E.5；`tools/linkify.py` 只剥离自己的锚点命名空间、支持三位及以上编号、补丁引用跳转到补丁卡，并新增回归测试 `tools/test_linkify.py`。
+- **v0.9**（第一次作业 + 补充题 S1~S7，详见 `batches/hw01-diff.md`；在第八次、第七次作业之后并入，所以编号接在 v0.8.1 之后）：新增 6 条（G-59~G-64）：新开【映射 / 单满射 / 单位群】（G-59~G-61，排在最前）与【中心 / 矩阵群】（G-64）两节，G-62 入【同态 / 商群 / 自同构】，G-63 入【证交换】；补丁 4 处（G-38、G-50、G-57、常驻反例池）。本批输入带有详细解答：证明以解答为底稿改写成逐步有据的格式并核对（未发现数学错误），题面据解答还原。`foundations.md` 不新增 F；§0 新增"集合、映射与幺半群"一项（映射、有限集计数、选择公理、半群与幺半群），初等数论补剩余类与扩展 Euclid 算法，线性代数补秩–零度定理、线性延拓、$GL_n$ 与 $SL_n$、三角矩阵的行列式，数系补 $\exp$ 与 $\ln$、$\sqrt2\notin\mathbb Q$；正规化子、中心化子的定义推广到任意子集。`conventions.md` 新增 C.12（幺半群语境与 $\mathbb Z_1$），A.3 补充输入带解答时的处理；diff 的"专题小结"为专题 T~Y。
